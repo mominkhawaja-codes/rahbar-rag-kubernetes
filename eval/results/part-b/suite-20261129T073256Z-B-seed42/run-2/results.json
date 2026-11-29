@@ -1,0 +1,402 @@
+{
+  "run_id": "b261129t0732-b-r2",
+  "index": "B",
+  "seed": 42,
+  "levels": [
+    "module",
+    "component"
+  ],
+  "started": "2026-11-29T07:34:03.843588+00:00",
+  "module": {
+    "model": "nomic-embed-text",
+    "query_prefix": "search_query: ",
+    "document_prefix": "search_document: ",
+    "pairs": {
+      "paraphrase": {
+        "n": 17,
+        "mean": 0.8605,
+        "stdev": 0.0715,
+        "min": 0.7264,
+        "max": 0.9701,
+        "pairs": [
+          {
+            "id": "pp01",
+            "a": "what is the GPA that puts in on academic warning",
+            "b": "academic warning CGPA Threshold",
+            "cosine": 0.8515
+          },
+          {
+            "id": "pp02",
+            "a": "academic warning CGPA Threshold",
+            "b": "academic warning CGPA Threshold under current rules",
+            "cosine": 0.9701
+          },
+          {
+            "id": "pp03",
+            "a": "What CGPA do I need to avoid academic warning?",
+            "b": "What is the minimum CGPA to stay off academic warning?",
+            "cosine": 0.9069
+          },
+          {
+            "id": "pp04",
+            "a": "How much absence can the Head of Department condone?",
+            "b": "What percentage of absences can the HoD excuse?",
+            "cosine": 0.7347
+          },
+          {
+            "id": "pp05",
+            "a": "What is the tuition fee per credit hour for BS students?",
+            "b": "How much does one credit hour cost for a BS student?",
+            "cosine": 0.9182
+          },
+          {
+            "id": "pp06",
+            "a": "How long is the summer semester?",
+            "b": "How many weeks does the summer semester last?",
+            "cosine": 0.939
+          },
+          {
+            "id": "pp07",
+            "a": "What SGPA is needed for the Dean's List of Honors?",
+            "b": "Which SGPA range puts a student on the Dean's List?",
+            "cosine": 0.834
+          },
+          {
+            "id": "pp08",
+            "a": "Is the security deposit refundable?",
+            "b": "Do I get my security deposit back?",
+            "cosine": 0.8258
+          },
+          {
+            "id": "pp09",
+            "a": "For how many semesters can I freeze my admission?",
+            "b": "What is the maximum number of semesters I can freeze?",
+            "cosine": 0.9042
+          },
+          {
+            "id": "pp10",
+            "a": "Until when can I drop a course in a regular semester?",
+            "b": "What is the deadline for dropping a course during a regular semester?",
+            "cosine": 0.9275
+          },
+          {
+            "id": "pp11",
+            "a": "How many books can an undergraduate borrow from the library?",
+            "b": "What is the library borrowing limit for BS students?",
+            "cosine": 0.8238
+          },
+          {
+            "id": "pp12",
+            "a": "What is the fine for returning a library book late?",
+            "b": "How much do I pay per day for an overdue library book?",
+            "cosine": 0.7264
+          },
+          {
+            "id": "pp13",
+            "a": "How much does a double room in the hostel cost per semester?",
+            "b": "What is the semester residence fee for a shared two-person hostel room?",
+            "cosine": 0.883
+          },
+          {
+            "id": "pp14",
+            "a": "Within how many days must I appeal my exam result?",
+            "b": "What is the deadline for submitting an examination result appeal?",
+            "cosine": 0.8877
+          },
+          {
+            "id": "pp15",
+            "a": "How much does it cost to replace a lost student card?",
+            "b": "What is the fee for a new ID card if I lose mine?",
+            "cosine": 0.7662
+          },
+          {
+            "id": "pp16",
+            "a": "If I fail the lab but pass the theory, what must I repeat?",
+            "b": "Do I retake only the lab when I pass the theory part but fail the lab?",
+            "cosine": 0.912
+          },
+          {
+            "id": "pp17",
+            "a": "What attendance is required to sit the final exam?",
+            "b": "How many classes must I attend to be allowed into the final examination?",
+            "cosine": 0.8173
+          }
+        ]
+      },
+      "unrelated": {
+        "n": 16,
+        "mean": 0.4807,
+        "stdev": 0.0674,
+        "min": 0.3353,
+        "max": 0.5704,
+        "pairs": [
+          {
+            "id": "un01",
+            "a": "What CGPA do I need to avoid academic warning?",
+            "b": "How much does a double room in the hostel cost per semester?",
+            "cosine": 0.4751
+          },
+          {
+            "id": "un02",
+            "a": "How many books can an undergraduate borrow from the library?",
+            "b": "What is the tuition fee per credit hour for BS students?",
+            "cosine": 0.5545
+          },
+          {
+            "id": "un03",
+            "a": "Within how many days must I appeal my exam result?",
+            "b": "Is the security deposit refundable?",
+            "cosine": 0.4911
+          },
+          {
+            "id": "un04",
+            "a": "How long is the summer semester?",
+            "b": "How much does it cost to replace a lost student card?",
+            "cosine": 0.4814
+          },
+          {
+            "id": "un05",
+            "a": "What SGPA is needed for the Dean's List of Honors?",
+            "b": "By what time must hostel residents return at night?",
+            "cosine": 0.4456
+          },
+          {
+            "id": "un06",
+            "a": "For how many semesters can I freeze my admission?",
+            "b": "What is the fine for returning a library book late?",
+            "cosine": 0.4896
+          },
+          {
+            "id": "un07",
+            "a": "How much absence can the Head of Department condone?",
+            "b": "How long can a faculty start-up use university IP for free?",
+            "cosine": 0.4966
+          },
+          {
+            "id": "un08",
+            "a": "If I fail the lab but pass the theory, what must I repeat?",
+            "b": "When is the counselling centre open?",
+            "cosine": 0.372
+          },
+          {
+            "id": "un09",
+            "a": "What is the admission fee for new students?",
+            "b": "How many weeks does the summer semester last?",
+            "cosine": 0.4937
+          },
+          {
+            "id": "un10",
+            "a": "How are grade points calculated for a B+?",
+            "b": "Can visitors enter the residential floors of the hostel?",
+            "cosine": 0.3353
+          },
+          {
+            "id": "un11",
+            "a": "Until when can I drop a course in a regular semester?",
+            "b": "How long are lost items kept by the security office?",
+            "cosine": 0.5037
+          },
+          {
+            "id": "un12",
+            "a": "What is the annual research output of the university?",
+            "b": "How much does an official transcript cost?",
+            "cosine": 0.5609
+          },
+          {
+            "id": "un13",
+            "a": "Who approves a faculty member's start-up application?",
+            "b": "What attendance is required to sit the final exam?",
+            "cosine": 0.5585
+          },
+          {
+            "id": "un14",
+            "a": "Is the appeal fee refunded when the grade changes?",
+            "b": "Which courses can be repeated to improve the CGPA?",
+            "cosine": 0.5704
+          },
+          {
+            "id": "un15",
+            "a": "How many students graduated in 2023?",
+            "b": "Can I cook in my hostel room?",
+            "cosine": 0.3996
+          },
+          {
+            "id": "un16",
+            "a": "What is the deadline to pay the semester fee?",
+            "b": "Can I access e-journals from home?",
+            "cosine": 0.4638
+          }
+        ]
+      },
+      "origin": "mixed: 10 paraphrase pairs from eval/cache_pairs.yaml; the rest synthetic (AI-drafted, unreviewed)",
+      "gap": 0.3798,
+      "overlap": {
+        "lowest_paraphrase": 0.7264,
+        "highest_unrelated": 0.5704,
+        "separated": true
+      }
+    },
+    "timing": {
+      "sample": {
+        "seed": 42,
+        "chunks": 64,
+        "ids": [
+          "annual-report-2019-20-pdf-0040",
+          "academic-rules-handbook-jun-2026-pdf-0025",
+          "annual-report-2023-24-pdf-0126",
+          "annual-report-2023-24-pdf-0095",
+          "annual-report-2023-24-pdf-0073",
+          "annual-report-2019-20-pdf-0068",
+          "annual-report-2019-20-pdf-0030",
+          "student-handbook-jun-2026-pdf-0021",
+          "annual-report-2019-20-pdf-0015",
+          "student-handbook-jun-2026-pdf-0067",
+          "annual-report-2023-24-pdf-0277",
+          "academic-rules-handbook-jun-2026-pdf-0032",
+          "academic-rules-handbook-jun-2026-pdf-0030",
+          "annual-report-2019-20-pdf-0021",
+          "annual-report-2023-24-pdf-0068",
+          "annual-report-2023-24-pdf-0083",
+          "prospectus-2026-academic-rules-and-regulations-pdf-0020",
+          "student-handbook-jun-2026-pdf-0079",
+          "academic-rules-handbook-jun-2026-pdf-0027",
+          "student-handbook-jun-2026-pdf-0037",
+          "annual-report-2023-24-pdf-0048",
+          "annual-report-2023-24-pdf-0274",
+          "annual-report-2023-24-pdf-0070",
+          "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0001",
+          "student-handbook-jun-2026-pdf-0066",
+          "annual-report-2023-24-pdf-0129",
+          "academic-rules-handbook-jun-2026-pdf-0006",
+          "annual-report-2023-24-pdf-0008",
+          "annual-report-2023-24-pdf-0193",
+          "annual-report-2023-24-pdf-0004",
+          "annual-report-2023-24-pdf-0065",
+          "annual-report-2023-24-pdf-0189",
+          "annual-report-2019-20-pdf-0020",
+          "annual-report-2023-24-pdf-0234",
+          "annual-report-2019-20-pdf-0025",
+          "annual-report-2023-24-pdf-0212",
+          "annual-report-2023-24-pdf-0197",
+          "student-handbook-jun-2026-pdf-0081",
+          "annual-report-2023-24-pdf-0115",
+          "academic-rules-handbook-jun-2026-pdf-0044",
+          "faculty-entrepreneurship-policy-2026-revision-pdf-0005",
+          "student-handbook-jun-2026-pdf-0012",
+          "annual-report-2019-20-pdf-0053",
+          "annual-report-2023-24-pdf-0232",
+          "annual-report-2019-20-pdf-0006",
+          "student-handbook-jun-2026-pdf-0028",
+          "annual-report-2023-24-pdf-0145",
+          "undergraduate-academic-rules-aug-2023-pdf-0007",
+          "annual-report-2023-24-pdf-0215",
+          "student-handbook-jun-2026-pdf-0054",
+          "annual-report-2023-24-pdf-0041",
+          "academic-rules-handbook-jun-2026-pdf-0071",
+          "academic-rules-handbook-jun-2026-pdf-0046",
+          "annual-report-2023-24-pdf-0078",
+          "annual-report-2023-24-pdf-0141",
+          "annual-report-2019-20-pdf-0007",
+          "annual-report-2019-20-pdf-0029",
+          "faculty-entrepreneurship-and-technical-start-ups-policy-pdf-0006",
+          "annual-report-2023-24-pdf-0218",
+          "annual-report-2023-24-pdf-0011",
+          "annual-report-2023-24-pdf-0224",
+          "annual-report-2023-24-pdf-0208",
+          "annual-report-2023-24-pdf-0059",
+          "annual-report-2023-24-pdf-0118"
+        ]
+      },
+      "batched_ms_per_chunk": 127.66,
+      "batch_size": 32,
+      "single_call_ms": {
+        "n": 16,
+        "mean": 433.46,
+        "p50": 394.65,
+        "max": 714.77
+      },
+      "chars_per_chunk_mean": 875.8,
+      "note": "wall-clock on this machine, model already loaded; includes the HTTP round trip"
+    },
+    "determinism": {
+      "texts": 10,
+      "max_abs_difference": 0.0,
+      "identical_vectors": 10,
+      "min_cosine_between_repeats": 1.0,
+      "dimension": 768
+    }
+  },
+  "component": {
+    "k_retrieved": 10,
+    "noise": {
+      "kind": "seeded typos",
+      "rate": 0.15,
+      "seed": 42
+    },
+    "clean": {
+      "recall@3": 0.9444,
+      "recall@5": 0.9444,
+      "mrr": 0.8225,
+      "ndcg@5": 0.8522,
+      "questions": 36
+    },
+    "noisy": {
+      "recall@3": 0.8889,
+      "recall@5": 0.9444,
+      "mrr": 0.7995,
+      "ndcg@5": 0.8362,
+      "questions": 36
+    },
+    "delta_noisy_minus_clean": {
+      "recall@3": -0.0555,
+      "recall@5": 0.0,
+      "mrr": -0.023,
+      "ndcg@5": -0.016
+    },
+    "unanswerable_top1_similarity": {
+      "n": 3,
+      "max": 0.7277
+    },
+    "by_difficulty": {
+      "hard": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9583,
+        "ndcg@5": 0.9692,
+        "questions": 12
+      },
+      "standard": {
+        "recall@3": 0.8571,
+        "recall@5": 0.8571,
+        "mrr": 0.7857,
+        "ndcg@5": 0.8044,
+        "questions": 7
+      }
+    }
+  },
+  "provenance": {
+    "data_kind": "real",
+    "data_kind_reason": "embeddings from Ollama and retrieval from Chroma; no generation",
+    "embedding_model": "nomic-embed-text",
+    "ollama_url": "http://127.0.0.1:11434",
+    "chroma": "localhost:8806",
+    "collection": "rahbar",
+    "index_id": "93481e3de295",
+    "chunks": 642,
+    "built_at": "2026-11-27T16:20:45Z",
+    "api": null,
+    "git_commit": "9396c8c55e2d6de8c298587044b3650cdb1ddf33",
+    "golden": {
+      "file": "eval\\golden.jsonl",
+      "questions_for_index": 39,
+      "origin": {
+        "human": 8,
+        "synthetic": 14,
+        "None": 17
+      },
+      "synthetic_reviewed": 8
+    }
+  },
+  "finished": "2026-11-29T07:34:57.374877+00:00",
+  "problems": []
+}

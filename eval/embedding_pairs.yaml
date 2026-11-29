@@ -1,0 +1,47 @@
+# B2 module-level evaluation: question pairs for the embedding model alone.
+#
+# paraphrase: two wordings of the same question (the same answer).
+# unrelated:  two questions about different topics of the corpus.
+#
+# Provenance: the pairs with a `from` field are copied unchanged from eval/cache_pairs.yaml
+# (Assignment 02); every other pair was drafted for this file by an AI assistant (Claude) and
+# has not been reviewed by a person. They test the model's geometry, not the golden set, so
+# they are not counted as golden questions.
+origin: "mixed: 10 paraphrase pairs from eval/cache_pairs.yaml; the rest synthetic (AI-drafted, unreviewed)"
+
+paraphrase:
+  - {id: pp01, from: cache_pairs.yaml#live-paraphrase, a: "what is the GPA that puts in on academic warning", b: "academic warning CGPA Threshold"}
+  - {id: pp02, from: cache_pairs.yaml#current-scope, a: "academic warning CGPA Threshold", b: "academic warning CGPA Threshold under current rules"}
+  - {id: pp03, from: cache_pairs.yaml#p1, a: "What CGPA do I need to avoid academic warning?", b: "What is the minimum CGPA to stay off academic warning?"}
+  - {id: pp04, from: cache_pairs.yaml#p2, a: "How much absence can the Head of Department condone?", b: "What percentage of absences can the HoD excuse?"}
+  - {id: pp05, from: cache_pairs.yaml#p3, a: "What is the tuition fee per credit hour for BS students?", b: "How much does one credit hour cost for a BS student?"}
+  - {id: pp06, from: cache_pairs.yaml#p4, a: "How long is the summer semester?", b: "How many weeks does the summer semester last?"}
+  - {id: pp07, from: cache_pairs.yaml#p5, a: "What SGPA is needed for the Dean's List of Honors?", b: "Which SGPA range puts a student on the Dean's List?"}
+  - {id: pp08, from: cache_pairs.yaml#p6, a: "Is the security deposit refundable?", b: "Do I get my security deposit back?"}
+  - {id: pp09, from: cache_pairs.yaml#p7, a: "For how many semesters can I freeze my admission?", b: "What is the maximum number of semesters I can freeze?"}
+  - {id: pp10, from: cache_pairs.yaml#p8, a: "Until when can I drop a course in a regular semester?", b: "What is the deadline for dropping a course during a regular semester?"}
+  - {id: pp11, a: "How many books can an undergraduate borrow from the library?", b: "What is the library borrowing limit for BS students?"}
+  - {id: pp12, a: "What is the fine for returning a library book late?", b: "How much do I pay per day for an overdue library book?"}
+  - {id: pp13, a: "How much does a double room in the hostel cost per semester?", b: "What is the semester residence fee for a shared two-person hostel room?"}
+  - {id: pp14, a: "Within how many days must I appeal my exam result?", b: "What is the deadline for submitting an examination result appeal?"}
+  - {id: pp15, a: "How much does it cost to replace a lost student card?", b: "What is the fee for a new ID card if I lose mine?"}
+  - {id: pp16, a: "If I fail the lab but pass the theory, what must I repeat?", b: "Do I retake only the lab when I pass the theory part but fail the lab?"}
+  - {id: pp17, a: "What attendance is required to sit the final exam?", b: "How many classes must I attend to be allowed into the final examination?"}
+
+unrelated:
+  - {id: un01, a: "What CGPA do I need to avoid academic warning?", b: "How much does a double room in the hostel cost per semester?"}
+  - {id: un02, a: "How many books can an undergraduate borrow from the library?", b: "What is the tuition fee per credit hour for BS students?"}
+  - {id: un03, a: "Within how many days must I appeal my exam result?", b: "Is the security deposit refundable?"}
+  - {id: un04, a: "How long is the summer semester?", b: "How much does it cost to replace a lost student card?"}
+  - {id: un05, a: "What SGPA is needed for the Dean's List of Honors?", b: "By what time must hostel residents return at night?"}
+  - {id: un06, a: "For how many semesters can I freeze my admission?", b: "What is the fine for returning a library book late?"}
+  - {id: un07, a: "How much absence can the Head of Department condone?", b: "How long can a faculty start-up use university IP for free?"}
+  - {id: un08, a: "If I fail the lab but pass the theory, what must I repeat?", b: "When is the counselling centre open?"}
+  - {id: un09, a: "What is the admission fee for new students?", b: "How many weeks does the summer semester last?"}
+  - {id: un10, a: "How are grade points calculated for a B+?", b: "Can visitors enter the residential floors of the hostel?"}
+  - {id: un11, a: "Until when can I drop a course in a regular semester?", b: "How long are lost items kept by the security office?"}
+  - {id: un12, a: "What is the annual research output of the university?", b: "How much does an official transcript cost?"}
+  - {id: un13, a: "Who approves a faculty member's start-up application?", b: "What attendance is required to sit the final exam?"}
+  - {id: un14, a: "Is the appeal fee refunded when the grade changes?", b: "Which courses can be repeated to improve the CGPA?"}
+  - {id: un15, a: "How many students graduated in 2023?", b: "Can I cook in my hostel room?"}
+  - {id: un16, a: "What is the deadline to pay the semester fee?", b: "Can I access e-journals from home?"}

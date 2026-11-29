@@ -32,6 +32,8 @@ class OllamaProvider:
         options = {"temperature": self.settings.temperature}
         if self.settings.ollama_num_threads > 0:
             options["num_thread"] = self.settings.ollama_num_threads
+        if self.settings.llm_seed is not None:   # evaluation only
+            options["seed"] = self.settings.llm_seed
         payload = {
             "model": self.settings.llm_model,
             "messages": messages,

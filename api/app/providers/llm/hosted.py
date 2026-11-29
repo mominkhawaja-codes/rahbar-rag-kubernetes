@@ -74,6 +74,8 @@ class HostedProvider:
             "temperature": self.settings.temperature,
             "response_format": self._response_format(),
         }
+        if self.settings.llm_seed is not None:   # evaluation only; providers treat it as a hint
+            payload["seed"] = self.settings.llm_seed
         headers = {"Authorization": f"Bearer {self.settings.llm_api_key}"}
         response = httpx.post(self.url, json=payload, headers=headers,
                               timeout=self.settings.llm_timeout)

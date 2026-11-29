@@ -1,0 +1,110 @@
+{
+  "same_seed": true,
+  "seed": 42,
+  "runs": [
+    "b261128t1157-b-r1",
+    "b261128t1157-b-r2"
+  ],
+  "metrics": [
+    {
+      "metric": "B2 paraphrase pairs, mean cosine",
+      "run_1": 0.8605,
+      "run_2": 0.8605,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B2 unrelated pairs, mean cosine",
+      "run_1": 0.4807,
+      "run_2": 0.4807,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B2 similarity gap",
+      "run_1": 0.3798,
+      "run_2": 0.3798,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B2 embedding ms per chunk (batched)",
+      "run_1": 126.05,
+      "run_2": 127.67,
+      "difference": 1.62,
+      "identical": false
+    },
+    {
+      "metric": "B2 embedding ms per call (single chunk, p50)",
+      "run_1": 370.53,
+      "run_2": 356.49,
+      "difference": -14.04,
+      "identical": false
+    },
+    {
+      "metric": "B2 determinism: max abs difference",
+      "run_1": 0.0,
+      "run_2": 0.0,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 recall@3",
+      "run_1": 0.9643,
+      "run_2": 0.9643,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 recall@5",
+      "run_1": 0.9643,
+      "run_2": 0.9643,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 MRR",
+      "run_1": 0.8433,
+      "run_2": 0.8433,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 nDCG@5",
+      "run_1": 0.872,
+      "run_2": 0.872,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 recall@5 with typos",
+      "run_1": 1.0,
+      "run_2": 1.0,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 MRR with typos",
+      "run_1": 0.8405,
+      "run_2": 0.8405,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 nDCG@5 with typos",
+      "run_1": 0.8812,
+      "run_2": 0.8812,
+      "difference": 0.0,
+      "identical": true
+    }
+  ],
+  "e2e_answers_identical": 0,
+  "e2e_outcomes_identical": 0,
+  "e2e_questions_compared": 0,
+  "differing_answers": [],
+  "possible_sources_of_variation": [
+    "B2 and B3 use the embedding model and the index only; with the same seed and model the inputs are identical, so any difference comes from the model server (e.g. a different thread count or hardware path changing floating-point summation order).",
+    "B4 generation is not guaranteed deterministic: the seed is passed to the provider as a best-effort hint (hosted APIs document it as such), and temperature 0 still allows different tokens when the provider batches requests differently.",
+    "Latency always varies (network, provider load, machine load); it is reported, never expected to match."
+  ]
+}

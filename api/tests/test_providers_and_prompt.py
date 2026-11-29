@@ -179,3 +179,29 @@ def test_hosted_error_never_contains_the_key(monkeypatch: pytest.MonkeyPatch) ->
 def test_hosted_refuses_to_start_without_a_key() -> None:
     with pytest.raises(ValueError):
         get_provider(Settings(llm_provider="hosted", hosted_base_url="https://llm.example/v1"))
+
+
+def test_seed_is_sent_only_when_configured(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Part B evaluation: LLM_SEED reaches both providers; unset, no seed is sent (production)."""
+    from app.providers.llm import hosted, ollama
+
+    calls = _capture(monkeypatch, ollama, {"message": {"content": VALID}})
+    OllamaProvider(Settings(llm_provider="ollama-host")).generate("Q?", [passage(1, 0.9)])
+    OllamaProvider(Settings(llm_provider="ollama-host", llm_seed=7)).generate("Q?", [passage(1, 0.9)])
+    assert "seed" not in calls[0]["json"]["options"] and calls[1]["json"]["options"]["seed"] == 7
+
+    calls = _capture(monkeypatch, hosted, {"choices": [{"message": {"content": VALID}}]})
+    base = {"llm_provider": "hosted", "hosted_base_url": "https://llm.example/v1",
+            "llm_api_key": "test-key-not-real"}
+    HostedProvider(Settings(**base)).generate("Q?", [passage(1, 0.9)])
+    HostedProvider(Settings(**base, llm_seed=7)).generate("Q?", [passage(1, 0.9)])
+    assert "seed" not in calls[0]["json"] and calls[1]["json"]["seed"] == 7
+
+
+def test_llm_seed_setting_reads_the_environment(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.config import get_settings
+
+    monkeypatch.delenv("LLM_SEED", raising=False)
+    assert get_settings().llm_seed is None
+    monkeypatch.setenv("LLM_SEED", "42")
+    assert get_settings().llm_seed == 42

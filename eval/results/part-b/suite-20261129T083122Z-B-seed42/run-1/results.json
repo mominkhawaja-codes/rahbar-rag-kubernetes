@@ -1,0 +1,173 @@
+{
+  "run_id": "b261129t0831-b-r1",
+  "index": "B",
+  "seed": 42,
+  "levels": [
+    "e2e"
+  ],
+  "started": "2026-11-29T08:31:22.424714+00:00",
+  "e2e": {
+    "questions": 1,
+    "errors": 0,
+    "error_ids": [],
+    "generation_failed_ids": [],
+    "providers": [
+      "hosted"
+    ],
+    "cached_answers": [],
+    "outcomes": {
+      "answered": 1
+    },
+    "grounded_answer_rate": 1.0,
+    "expected_answer_found_rate": 1.0,
+    "citation_validity": 1.0,
+    "citations": 1,
+    "abstention_correctness": null,
+    "false_abstention_rate": 0.0,
+    "faithfulness": {
+      "computed": true,
+      "scored_answers": 1,
+      "answered": 1,
+      "faithful": 1,
+      "uncertain": 0,
+      "unfaithful": 0,
+      "faithful_rate": 1.0,
+      "unfaithful_rate": 0.0
+    },
+    "latency_seconds": {
+      "n": 1,
+      "p50": 3.309,
+      "p95": 3.309,
+      "max": 3.309,
+      "measured": "client wall-clock per request"
+    },
+    "latency_ms_by_stage": {
+      "citation_check": {
+        "n": 1,
+        "p50": 0.07,
+        "p95": 0.07
+      },
+      "generation": {
+        "n": 1,
+        "p50": 1403.99,
+        "p95": 1403.99
+      },
+      "relevance_floor": {
+        "n": 1,
+        "p50": 0.0,
+        "p95": 0.0
+      },
+      "retrieval": {
+        "n": 1,
+        "p50": 1868.12,
+        "p95": 1868.12
+      },
+      "total": {
+        "n": 1,
+        "p50": 3277.61,
+        "p95": 3277.61
+      }
+    },
+    "traces_found": 1,
+    "per_question": [
+      {
+        "id": "h01",
+        "request_id": "b261129t0831-b-r1-h01",
+        "answerable": true,
+        "seconds": 3.309,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Rs. 1,000 for each copy.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t0831-b-r1-h01",
+          "answer": "Rs. 1,000 for each copy. [student-affairs-faq-2026.md / 2. Certificates and transcripts [2.1-2.2]]",
+          "citations": [
+            {
+              "source": "student-affairs-faq-2026.md",
+              "section": "2. Certificates and transcripts [2.1-2.2]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "student-affairs-faq-2026-md-0002",
+              "source": "student-affairs-faq-2026.md",
+              "section": "2. Certificates and transcripts [2.1-2.2]",
+              "page": 1,
+              "score": 0.7603
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0004",
+              "source": "fee-structure-page.html",
+              "section": "Miscellaneous Fees",
+              "page": 1,
+              "score": 0.7057
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0002",
+              "source": "fee-structure-page.html",
+              "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+              "page": 1,
+              "score": 0.6552
+            },
+            {
+              "chunk_id": "examination-appeals-procedure-2026-md-0003",
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "3. Appeal fee [3.1-3.2]",
+              "page": 1,
+              "score": 0.63
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0028",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "4. Registration [4.1-4.3]",
+              "page": 19,
+              "score": 0.6045
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      }
+    ]
+  },
+  "provenance": {
+    "data_kind": "real",
+    "data_kind_reason": "generation by ['hosted']",
+    "embedding_model": "nomic-embed-text",
+    "ollama_url": "http://127.0.0.1:11434",
+    "chroma": "localhost:8806",
+    "collection": "rahbar",
+    "index_id": null,
+    "chunks": null,
+    "built_at": null,
+    "api": "http://127.0.0.1:8096",
+    "git_commit": "9396c8c55e2d6de8c298587044b3650cdb1ddf33",
+    "golden": {
+      "file": "eval\\golden.jsonl",
+      "questions_for_index": 1,
+      "origin": {
+        "human": 1,
+        "synthetic": 0,
+        "None": 0
+      },
+      "synthetic_reviewed": 0
+    }
+  },
+  "finished": "2026-11-29T08:31:27.060378+00:00",
+  "problems": []
+}
