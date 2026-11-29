@@ -68,6 +68,10 @@ def parse(argv: list[str] | None = None) -> argparse.Namespace:
                     default=Path(env("EVAL_RESULTS_DIR", str(REPO / "eval" / "results" / "part-b"))))
     ap.add_argument("--only", default="",
                     help="comma-separated golden ids to run (e.g. h01 for a one-question smoke test)")
+    ap.add_argument("--top-k", type=int, default=None,
+                    help="the pipeline's TOP_K under test (Part C). Component level retrieves exactly this "
+                         "many passages (default 10, the Part B setting); end to end it must equal the "
+                         "API's TOP_K, which the traces are checked against")
     ap.add_argument("--noise-rate", type=float, default=0.15)
     ap.add_argument("--sample-size", type=int, default=64, help="B2 chunks timed")
     ap.add_argument("--timeout", type=float, default=150.0)
@@ -77,6 +81,8 @@ def parse(argv: list[str] | None = None) -> argparse.Namespace:
     args.levels = [x.strip() for x in args.levels.split(",") if x.strip()]
     if not args.levels or set(args.levels) - set(LEVELS):
         ap.error(f"--levels must be a subset of {LEVELS}")
+    if args.top_k is not None and args.top_k < 1:
+        ap.error("--top-k must be at least 1")
     if args.repeat < 1:
         ap.error("--repeat must be at least 1")
     return args
@@ -97,6 +103,17 @@ def retriever_for(args: argparse.Namespace) -> Any:
     return ChromaRetriever(Settings(retriever="chroma", chroma_host=args.chroma_host,
                                     chroma_port=args.chroma_port, collection=args.collection,
                                     embed_model=args.embed_model, ollama_url=args.ollama_url))
+
+
+def observed_top_k(traces: Any) -> list[int]:
+    """The top_k the API says it used, and that the retrieval trace really holds that many (or fewer
+    only when the index has fewer chunks): one value means every request used the same setting."""
+    seen = set()
+    for t in traces:
+        k = (t.get("pipeline") or {}).get("top_k")
+        if isinstance(k, int):
+            seen.add(k)
+    return sorted(seen)
 
 
 def trace_index_identity(traces: list[dict]) -> dict[str, Any] | None:
@@ -145,7 +162,8 @@ def run_once(args: argparse.Namespace, rows: list[dict], run_id: str, run_dir: P
     if "component" in args.levels:
         from suite import component_level
         try:
-            comp = component_level.run(retriever, questions, args.seed, noise_rate=args.noise_rate)
+            comp = component_level.run(retriever, questions, args.seed, noise_rate=args.noise_rate,
+                                       k=args.top_k or 10)
             extra["component-per-question.jsonl"] = comp.pop("per_question")
             results["component"] = comp
         except Exception as exc:  # noqa: BLE001
@@ -177,6 +195,13 @@ def run_once(args: argparse.Namespace, rows: list[dict], run_id: str, run_dir: P
         if e2e["cached_answers"]:
             problems.append(f"answers came from the cache ({e2e['cached_answers']}): run the API "
                             "with CACHE_BACKEND=none")
+        observed = observed_top_k((traces or {}).values())
+        e2e["top_k_observed"] = observed
+        e2e["passages_retrieved_per_request"] = sorted(
+            {len((t.get("retrieval") or {}).get("results") or []) for t in (traces or {}).values()})
+        if args.top_k is not None and traces and observed != [args.top_k]:
+            problems.append(f"the API's traces report top_k {observed}, not the requested {args.top_k}: "
+                            "start the API with TOP_K set to the value under test")
         if args.trace_dir and e2e["traces_found"] < len(rows_e2e):
             problems.append(f"only {e2e['traces_found']} of {len(rows_e2e)} traces found in {args.trace_dir}")
 
@@ -197,6 +222,8 @@ def run_once(args: argparse.Namespace, rows: list[dict], run_id: str, run_dir: P
         "chroma": f"{args.chroma_host}:{args.chroma_port}", "collection": args.collection,
         "index_id": index_id, "chunks": count, "built_at": meta.get("built_at"),
         "index_identity_from": index_source,
+        "top_k": args.top_k if args.top_k is not None else (10 if "component" in args.levels else None),
+        "top_k_set_by": "--top-k" if args.top_k is not None else "default",
         "api": args.api if "e2e" in args.levels else None,
         "git_commit": git_commit(),
         "golden": {"file": str(args.golden.relative_to(REPO) if args.golden.is_relative_to(REPO) else args.golden),

@@ -1,0 +1,95 @@
+# Release gate thresholds (Assignment 03, C2). Read by eval/release_gate.py.
+#
+# In Kubernetes this file is the `release-gate.yaml` key of a ConfigMap mounted at the path given
+# to --config, so a threshold can be changed without rebuilding the image.
+#
+# How a rule reads (candidate = the pipeline change under test, baseline = the current one):
+#   max_drop      candidate >= baseline - value   (absolute points; a drop of exactly `value` passes)
+#   max_increase  candidate <= baseline + value
+#   min           candidate >= value               (no baseline needed)
+#   max           candidate <= value
+# A metric that is absent from the evidence fails the rule when `required: true` (the default).
+# Values are calibrated on the Part B baseline of 29 Nov 2026 (Batch B index 93481e3de295, 38 golden
+# questions, seed 42, top_k 5): see docs/RELEASE-GATE.md for the numbers behind each choice.
+
+version: 1
+
+# The one controlled variable. Baseline and candidate must differ in it and agree on everything else
+# that is checked below (seed, embedding model, index id, number of golden questions).
+variable: top_k
+require_variable_changed: true
+
+rules:
+  # ---- component level (retrieval) -------------------------------------------------------------
+  - id: recall_at_5
+    level: component
+    metric: clean.recall@5
+    rule: max_drop
+    value: 0.02
+    why: "The assignment's own example. With 35 answerable questions one lost question is 0.029, so in practice no question may be lost."
+  - id: recall_at_5_with_typos
+    level: component
+    metric: noisy.recall@5
+    rule: max_drop
+    value: 0.05
+    why: "Looser than the clean rule because typo runs are noisier; still stops a candidate that loses two questions under noise."
+  - id: mrr
+    level: component
+    metric: clean.mrr
+    rule: max_drop
+    value: 0.05
+    why: "Rank quality must not slip even when recall@5 holds; Part B MRR is 0.82, so 0.05 is about 6 percent."
+
+  # ---- end to end (answers) --------------------------------------------------------------------
+  - id: grounded_answer_rate
+    level: e2e
+    metric: grounded_answer_rate
+    rule: max_drop
+    value: 0.05
+    why: "Baseline 0.8286 (29 of 35). One extra failed answer is 0.029, two is 0.057, so at most one more answerable question may go unanswered."
+  - id: abstention_correctness
+    level: e2e
+    metric: abstention_correctness
+    rule: max_drop
+    value: 0.0
+    why: "The assignment requires it not to fall below the baseline. Baseline 1.0 on the 3 unanswerable questions; any wrong answer to an unanswerable question blocks the release."
+  - id: faithful_rate
+    level: e2e
+    metric: faithfulness.faithful_rate
+    rule: min
+    value: 0.90
+    why: "Baseline 29 of 29 by the rule-based proxy. 0.90 allows 2 of 29 answers to be only \"uncertain\" while a single unsupported sentence is caught by the next rule. The proxy is coarse (docs/EVALUATION.md), so the floor is not set at 1.0."
+  - id: unfaithful_rate
+    level: e2e
+    metric: faithfulness.unfaithful_rate
+    rule: max
+    value: 0.05
+    why: "At most 1 unsupported answer in 29 (0.034). Baseline 0.0."
+  - id: citation_rejection_rate
+    level: e2e
+    metric: citation_rejection_rate
+    rule: max_increase
+    value: 0.05
+    why: "citation_failed / (answered + citation_failed); baseline 5 of 34 = 0.147. Citation validity stays 1.0 even when answers are rejected (rejected answers carry no citations), so rejections are gated on their own."
+  - id: latency_p95_seconds
+    level: e2e
+    metric: latency_seconds.p95
+    rule: max
+    value: 3.5
+    why: "Baseline p95 2.19 s on a cold run (hosted Groq, 31 s request spacing). 3.5 s is about 1.6 times that, a margin for provider load without accepting a visibly slower service."
+
+  # ---- module level (embedding model) ----------------------------------------------------------
+  # The embedding model is not changed by top_k, so the baseline's module results are reused for the
+  # candidate (the gate reports the reuse). These rules still stop a release whose embedding changed.
+  - id: embedding_gap
+    level: module
+    metric: pairs.gap
+    rule: max_drop
+    value: 0.01
+    why: "Paraphrase minus unrelated cosine (baseline 0.3798): the embedding must still separate the two."
+  - id: embedding_determinism
+    level: module
+    metric: determinism.max_abs_difference
+    rule: max
+    value: 0.000001
+    why: "The same text embedded twice must give the same vector (baseline 0.0)."

@@ -1,0 +1,85 @@
+{
+  "run_id": "b261129t1014-b-r1",
+  "index": "B",
+  "seed": 42,
+  "levels": [
+    "component"
+  ],
+  "started": "2026-11-29T10:14:56.912471+00:00",
+  "component": {
+    "k_retrieved": 3,
+    "noise": {
+      "kind": "seeded typos",
+      "rate": 0.15,
+      "seed": 42
+    },
+    "clean": {
+      "recall@3": 0.9429,
+      "recall@5": 0.9429,
+      "mrr": 0.8143,
+      "ndcg@5": 0.8479,
+      "questions": 35
+    },
+    "noisy": {
+      "recall@3": 0.8857,
+      "recall@5": 0.8857,
+      "mrr": 0.781,
+      "ndcg@5": 0.8082,
+      "questions": 35
+    },
+    "delta_noisy_minus_clean": {
+      "recall@3": -0.0572,
+      "recall@5": -0.0572,
+      "mrr": -0.0333,
+      "ndcg@5": -0.0397
+    },
+    "unanswerable_top1_similarity": {
+      "n": 3,
+      "max": 0.7277
+    },
+    "by_difficulty": {
+      "hard": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.9545,
+        "ndcg@5": 0.9664,
+        "questions": 11
+      },
+      "standard": {
+        "recall@3": 0.8571,
+        "recall@5": 0.8571,
+        "mrr": 0.7857,
+        "ndcg@5": 0.8044,
+        "questions": 7
+      }
+    }
+  },
+  "provenance": {
+    "data_kind": "real",
+    "data_kind_reason": "embeddings from Ollama and retrieval from Chroma; no generation",
+    "embedding_model": "nomic-embed-text",
+    "ollama_url": "http://127.0.0.1:11434",
+    "chroma": "localhost:8806",
+    "collection": "rahbar",
+    "index_id": "93481e3de295",
+    "chunks": 642,
+    "built_at": "2026-11-27T16:20:45Z",
+    "index_identity_from": "chroma",
+    "top_k": 3,
+    "top_k_set_by": "--top-k",
+    "api": null,
+    "git_commit": "15cfbb28e0cc85bc0a05c034dabf18f4da79e6e3",
+    "golden": {
+      "file": "eval\\golden.jsonl",
+      "questions_for_index": 38,
+      "origin": {
+        "human": 8,
+        "synthetic": 13,
+        "None": 17
+      },
+      "synthetic_reviewed": 8
+    }
+  },
+  "finished": "2026-11-29T10:15:27.955454+00:00",
+  "problems": []
+}

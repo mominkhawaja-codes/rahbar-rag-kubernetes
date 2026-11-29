@@ -110,6 +110,10 @@ def main() -> int:
     ap.add_argument("--repeat", type=int, default=1)
     ap.add_argument("--min-request-interval", type=float, default=31.0)
     ap.add_argument("--require-golden", action="store_true")
+    ap.add_argument("--top-k", type=int, default=None,
+                    help="TOP_K under test (Part C): given to the API and to the suite")
+    ap.add_argument("--results-dir", default="",
+                    help="where run_suite writes results (default eval/results/part-b); Part C uses eval/results/part-c")
     ap.add_argument("--only", default="", help="golden ids to run, e.g. h01 for a one-question smoke test")
     args = ap.parse_args()
     e2e = "e2e" in args.levels
@@ -155,6 +159,10 @@ def main() -> int:
             suite_args.append("--require-golden")
         if args.only:
             suite_args += ["--only", args.only]
+        if args.results_dir:
+            suite_args += ["--results-dir", args.results_dir]
+        if args.top_k is not None:
+            suite_args += ["--top-k", str(args.top_k)]
         if e2e:
             traces.mkdir(parents=True, exist_ok=True)
             api_env = {**os.environ, "RETRIEVER": "chroma", "CHROMA_HOST": "localhost",
@@ -163,6 +171,7 @@ def main() -> int:
                        "LLM_MODEL": "openai/gpt-oss-20b", "HOSTED_JSON_MODE": "json_schema",
                        "LLM_TIMEOUT": "60", "OLLAMA_URL": OLLAMA, "EMBED_MODEL": "nomic-embed-text",
                        "TEMPERATURE": "0", "LLM_SEED": str(args.seed), "CACHE_BACKEND": "none",
+                       **({"TOP_K": str(args.top_k)} if args.top_k is not None else {}),
                        "TRACE_DIR": str(traces), "LOG_LEVEL": "INFO", "LLM_API_KEY": key}
             api = subprocess.Popen([sys.executable, "-m", "uvicorn", "app.main:app", "--port", str(PORT_API)],
                                    stdout=(logs / "api-stdout.log").open("w", encoding="utf-8"),
@@ -180,7 +189,7 @@ def main() -> int:
     finally:
         stop_all()
     if key:
-        leaked = [str(p) for d in (REPO / "eval" / "results" / "part-b", traces) if d.exists()
+        leaked = [str(p) for d in (REPO / "eval" / "results" / "part-b", REPO / "eval" / "results" / "part-c", traces) if d.exists()
                   for p in d.rglob("*") if p.is_file() and key in p.read_text(encoding="utf-8", errors="replace")]
         if leaked:
             return fail(f"the API key appears in: {leaked}")
