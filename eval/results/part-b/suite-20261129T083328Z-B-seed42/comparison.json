@@ -1,0 +1,96 @@
+{
+  "same_seed": true,
+  "seed": 42,
+  "runs": [
+    "b261129t0833-b-r1",
+    "b261129t0833-b-r2"
+  ],
+  "metrics": [
+    {
+      "metric": "B4 grounded answer rate (answerable)",
+      "run_1": 0.8286,
+      "run_2": 0.8286,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B4 expected answer found (answerable)",
+      "run_1": 0.7143,
+      "run_2": 0.7143,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B4 citation validity",
+      "run_1": 1.0,
+      "run_2": 1.0,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B4 abstention correctness (unanswerable)",
+      "run_1": 1.0,
+      "run_2": 1.0,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B4 false abstention rate (answerable)",
+      "run_1": 0.1714,
+      "run_2": 0.1714,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B4 faithful rate (proxy)",
+      "run_1": 1.0,
+      "run_2": 1.0,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B4 unfaithful rate (proxy)",
+      "run_1": 0.0,
+      "run_2": 0.0,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B4 latency p50 (s)",
+      "run_1": 1.8625,
+      "run_2": 1.2475,
+      "difference": -0.615,
+      "identical": false
+    },
+    {
+      "metric": "B4 latency p95 (s)",
+      "run_1": 2.1907,
+      "run_2": 1.5584,
+      "difference": -0.6323,
+      "identical": false
+    }
+  ],
+  "e2e_answers_identical": 25,
+  "e2e_outcomes_identical": 34,
+  "e2e_questions_compared": 38,
+  "differing_answers": [
+    "q05",
+    "q08",
+    "q12",
+    "q14",
+    "q16",
+    "s02",
+    "s09",
+    "s11",
+    "s13",
+    "s14",
+    "h06",
+    "h07",
+    "h08"
+  ],
+  "possible_sources_of_variation": [
+    "B2 and B3 use the embedding model and the index only; with the same seed and model the inputs are identical, so any difference comes from the model server (e.g. a different thread count or hardware path changing floating-point summation order).",
+    "B4 generation is not guaranteed deterministic: the seed is passed to the provider as a best-effort hint (hosted APIs document it as such), and temperature 0 still allows different tokens when the provider batches requests differently.",
+    "Latency always varies (network, provider load, machine load); it is reported, never expected to match."
+  ]
+}

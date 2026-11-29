@@ -64,6 +64,9 @@ class Settings:
     # Traces (Assignment 03, Part D1): one JSON line per query on stdout, and appended to
     # TRACE_DIR/traces-<date>.jsonl when TRACE_DIR is set (a PersistentVolume in the cluster).
     trace_dir: str = ""
+    # Evaluation only (Assignment 03, Part B): a best-effort seed passed to the model provider.
+    # Unset (the default) sends no seed, which is the production behaviour.
+    llm_seed: int | None = None
     trace_stdout: bool = True
 
 
@@ -93,5 +96,6 @@ def get_settings() -> Settings:
         cache_max_entries=_int("CACHE_MAX_ENTRIES", 2000),
         log_level=os.environ.get("LOG_LEVEL", "INFO"),
         trace_dir=os.environ.get("TRACE_DIR", ""),
+        llm_seed=int(os.environ["LLM_SEED"]) if os.environ.get("LLM_SEED", "").strip() else None,
         trace_stdout=_bool("TRACE_STDOUT", True),
     )

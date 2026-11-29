@@ -66,12 +66,12 @@ def generation_parameters(provider: LLMProvider, settings: Settings) -> dict[str
         return {"model": settings.llm_model, "temperature": settings.temperature,
                 "output_format": "Answer JSON schema (Ollama structured output)",
                 "num_thread": settings.ollama_num_threads or "Ollama default",
-                "timeout_s": settings.llm_timeout, "seed": "not set"}
+                "timeout_s": settings.llm_timeout, "seed": settings.llm_seed if settings.llm_seed is not None else "not set"}
     if provider.name == "hosted":
         return {"model": settings.llm_model, "temperature": settings.temperature,
                 "response_format": settings.hosted_json_mode,
                 "endpoint": settings.hosted_base_url, "timeout_s": settings.llm_timeout,
-                "seed": "not set"}
+                "seed": settings.llm_seed if settings.llm_seed is not None else "not set"}
     return {"note": f"provider {provider.name!r} calls no model"}
 
 

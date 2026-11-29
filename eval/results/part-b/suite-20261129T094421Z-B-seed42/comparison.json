@@ -1,0 +1,68 @@
+{
+  "same_seed": true,
+  "seed": 42,
+  "runs": [
+    "b261129t0944-b-r1",
+    "b261129t0944-b-r2"
+  ],
+  "metrics": [
+    {
+      "metric": "B3 recall@3",
+      "run_1": 0.9429,
+      "run_2": 0.9429,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 recall@5",
+      "run_1": 0.9429,
+      "run_2": 0.9429,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 MRR",
+      "run_1": 0.8175,
+      "run_2": 0.8175,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 nDCG@5",
+      "run_1": 0.8479,
+      "run_2": 0.8479,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 recall@5 with typos",
+      "run_1": 0.9429,
+      "run_2": 0.9429,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 MRR with typos",
+      "run_1": 0.7938,
+      "run_2": 0.7938,
+      "difference": 0.0,
+      "identical": true
+    },
+    {
+      "metric": "B3 nDCG@5 with typos",
+      "run_1": 0.8315,
+      "run_2": 0.8315,
+      "difference": 0.0,
+      "identical": true
+    }
+  ],
+  "e2e_answers_identical": 0,
+  "e2e_outcomes_identical": 0,
+  "e2e_questions_compared": 0,
+  "differing_answers": [],
+  "possible_sources_of_variation": [
+    "B2 and B3 use the embedding model and the index only; with the same seed and model the inputs are identical, so any difference comes from the model server (e.g. a different thread count or hardware path changing floating-point summation order).",
+    "B4 generation is not guaranteed deterministic: the seed is passed to the provider as a best-effort hint (hosted APIs document it as such), and temperature 0 still allows different tokens when the provider batches requests differently.",
+    "Latency always varies (network, provider load, machine load); it is reported, never expected to match."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "run_id": "b261128t1200-b-r1",
+  "index": "B",
+  "seed": 42,
+  "levels": [
+    "component"
+  ],
+  "started": "2026-11-28T12:00:21.939201+00:00",
+  "component": {
+    "k_retrieved": 10,
+    "noise": {
+      "kind": "seeded typos",
+      "rate": 0.15,
+      "seed": 42
+    },
+    "clean": {
+      "recall@3": 0.9643,
+      "recall@5": 0.9643,
+      "mrr": 0.8433,
+      "ndcg@5": 0.872,
+      "questions": 28
+    },
+    "noisy": {
+      "recall@3": 0.9643,
+      "recall@5": 1.0,
+      "mrr": 0.8405,
+      "ndcg@5": 0.8812,
+      "questions": 28
+    },
+    "delta_noisy_minus_clean": {
+      "recall@3": 0.0,
+      "recall@5": 0.0357,
+      "mrr": -0.0028,
+      "ndcg@5": 0.0092
+    },
+    "unanswerable_top1_similarity": {
+      "n": 3,
+      "max": 0.7277
+    },
+    "by_difficulty": {
+      "hard": {
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0,
+        "questions": 11
+      }
+    }
+  },
+  "provenance": {
+    "data_kind": "real",
+    "data_kind_reason": "embeddings from Ollama and retrieval from Chroma; no generation",
+    "embedding_model": "nomic-embed-text",
+    "ollama_url": "http://127.0.0.1:11434",
+    "chroma": "localhost:8806",
+    "collection": "rahbar",
+    "index_id": "93481e3de295",
+    "chunks": 642,
+    "built_at": "2026-11-27T16:20:45Z",
+    "api": null,
+    "git_commit": "9396c8c55e2d6de8c298587044b3650cdb1ddf33",
+    "golden": {
+      "file": "eval\\golden.jsonl",
+      "questions_for_index": 31,
+      "origin": {
+        "human": 0,
+        "synthetic": 14,
+        "None": 17
+      },
+      "synthetic_reviewed": 0
+    }
+  },
+  "finished": "2026-11-28T12:00:44.314283+00:00",
+  "problems": []
+}
