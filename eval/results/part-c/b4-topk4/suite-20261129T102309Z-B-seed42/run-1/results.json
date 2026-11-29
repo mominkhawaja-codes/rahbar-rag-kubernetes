@@ -1,0 +1,2624 @@
+{
+  "run_id": "b261129t1023-b-r1",
+  "index": "B",
+  "seed": 42,
+  "levels": [
+    "e2e"
+  ],
+  "started": "2026-11-29T10:23:09.432933+00:00",
+  "e2e": {
+    "questions": 38,
+    "errors": 0,
+    "error_ids": [],
+    "generation_failed_ids": [],
+    "providers": [
+      "hosted"
+    ],
+    "cached_answers": [],
+    "outcomes": {
+      "abstained": 4,
+      "answered": 32,
+      "citation_failed": 2
+    },
+    "grounded_answer_rate": 0.9143,
+    "expected_answer_found_rate": 0.8,
+    "citation_validity": 1.0,
+    "citations": 43,
+    "abstention_correctness": 1.0,
+    "false_abstention_rate": 0.0857,
+    "faithfulness": {
+      "computed": true,
+      "scored_answers": 32,
+      "answered": 32,
+      "faithful": 31,
+      "uncertain": 1,
+      "unfaithful": 0,
+      "faithful_rate": 0.9688,
+      "unfaithful_rate": 0.0
+    },
+    "latency_seconds": {
+      "n": 38,
+      "p50": 1.7795,
+      "p95": 2.3279,
+      "max": 2.57,
+      "measured": "client wall-clock per request"
+    },
+    "latency_ms_by_stage": {
+      "citation_check": {
+        "n": 38,
+        "p50": 0.06,
+        "p95": 0.2415
+      },
+      "generation": {
+        "n": 38,
+        "p50": 1205.18,
+        "p95": 1748.509
+      },
+      "relevance_floor": {
+        "n": 38,
+        "p50": 0.0,
+        "p95": 0.01
+      },
+      "retrieval": {
+        "n": 38,
+        "p50": 550.475,
+        "p95": 583.655
+      },
+      "total": {
+        "n": 38,
+        "p50": 1773.93,
+        "p95": 2321.519
+      }
+    },
+    "traces_found": 38,
+    "per_question": [
+      {
+        "id": "q01",
+        "request_id": "b261129t1023-b-r1-q01",
+        "answerable": true,
+        "seconds": 2.224,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Undergraduate students need a CGPA of at least 2.00 to avoid academic warning.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q01",
+          "answer": "Undergraduate students need a CGPA of at least 2.00 to avoid academic warning. [academic-rules-handbook-jun-2026.pdf / Academic Warning/Probation [5.4-5.7]] [prospectus-2026-academic-rules-and-regulations.pdf / 11. Academic Warning/Probation]",
+          "citations": [
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Academic Warning/Probation [5.4-5.7]",
+              "page": 24
+            },
+            {
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "11. Academic Warning/Probation",
+              "page": 2
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0039",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Academic Warning/Probation [5.4-5.7]",
+              "page": 24,
+              "score": 0.8647
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0011",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "11. Academic Warning/Probation",
+              "page": 2,
+              "score": 0.8409
+            },
+            {
+              "chunk_id": "grading-page-html-0003",
+              "source": "grading-page.html",
+              "section": "Warning/Probation",
+              "page": 1,
+              "score": 0.8059
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0029",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Registration of Students under Academic Warning [4.4]",
+              "page": 19,
+              "score": 0.7244
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q02",
+        "request_id": "b261129t1023-b-r1-q02",
+        "answerable": true,
+        "seconds": 1.701,
+        "error": null,
+        "grounded": false,
+        "citation_validity": null,
+        "expected_found": null,
+        "faithfulness": null,
+        "response": {
+          "request_id": "b261129t1023-b-r1-q02",
+          "answer": "The documents do not cover clause 1.21.",
+          "citations": [],
+          "answered_from_context": false,
+          "confidence": "low",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0058",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "2. Objectives",
+              "page": 41,
+              "score": 0.7217
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0005",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "1. Medium of Instruction",
+              "page": 5,
+              "score": 0.7168
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0003",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "MISSION",
+              "page": 4,
+              "score": 0.7166
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0055",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "4. If in doubt the student",
+              "page": 38,
+              "score": 0.7122
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "abstained",
+          "cached": false
+        }
+      },
+      {
+        "id": "q03",
+        "request_id": "b261129t1023-b-r1-q03",
+        "answerable": true,
+        "seconds": 1.619,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "20% of the total attendance may be condoned by the HoD for genuine reasons such as illness.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q03",
+          "answer": "20% of the total attendance may be condoned by the HoD for genuine reasons such as illness. [academic-rules-handbook-jun-2026.pdf / Attendance Requirements [1.21-1.22]]",
+          "citations": [
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Attendance Requirements [1.21-1.22]",
+              "page": 10
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0044",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "7. Students who have missed classes due to any",
+              "page": 30,
+              "score": 0.6864
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0017",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Attendance Requirements [1.21-1.22]",
+              "page": 10,
+              "score": 0.6662
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0042",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "3. Students are strongly advised to avoid scheduling any",
+              "page": 29,
+              "score": 0.653
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0029",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "III - DISCIPLINARY CONDUCT",
+              "page": 23,
+              "score": 0.649
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q04",
+        "request_id": "b261129t1023-b-r1-q04",
+        "answerable": true,
+        "seconds": 1.873,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": false,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Minimum duration is four academic years (8 regular semesters).",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            },
+            {
+              "sentence": "Maximum duration is six years, extendable for one year with approval of Statutory Bodies.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q04",
+          "answer": "Minimum duration is four academic years (8 regular semesters). [academic-rules-handbook-jun-2026.pdf / Bachelor's Degree Requirements [1.23-1.25]]\nMaximum duration is six years, extendable for one year with approval of Statutory Bodies. [academic-rules-handbook-jun-2026.pdf / Bachelor's Degree Requirements [1.23-1.25]] [prospectus-2026-academic-rules-and-regulations.pdf / 34. Maximum Time Allowed to]",
+          "citations": [
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Bachelor's Degree Requirements [1.23-1.25]",
+              "page": 10
+            },
+            {
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "34. Maximum Time Allowed to",
+              "page": 5
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0018",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Bachelor's Degree Requirements [1.23-1.25]",
+              "page": 10,
+              "score": 0.8907
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0034",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "34. Maximum Time Allowed to",
+              "page": 5,
+              "score": 0.8409
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0047",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Top three position holders in bachelor's degree programs [7.9-7.12]",
+              "page": 31,
+              "score": 0.7377
+            },
+            {
+              "chunk_id": "grading-page-html-0003",
+              "source": "grading-page.html",
+              "section": "Warning/Probation",
+              "page": 1,
+              "score": 0.7198
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q05",
+        "request_id": "b261129t1023-b-r1-q05",
+        "answerable": true,
+        "seconds": 1.748,
+        "error": null,
+        "grounded": false,
+        "citation_validity": null,
+        "expected_found": null,
+        "faithfulness": null,
+        "response": {
+          "request_id": "b261129t1023-b-r1-q05",
+          "answer": "I could not find this in the university documents I have, so I can't answer it reliably. Please check with the relevant office.",
+          "citations": [],
+          "answered_from_context": false,
+          "confidence": "low",
+          "retrieved": [
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0043",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "6. Students are allowed to Add/Drop a course during the",
+              "page": 29,
+              "score": 0.9168
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0035",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Adding or Dropping a Course [4.19-4.21]",
+              "page": 22,
+              "score": 0.8837
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0015",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "15. Adding or Dropping a Course",
+              "page": 2,
+              "score": 0.8121
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0034",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Freezing of Semester [4.18]",
+              "page": 22,
+              "score": 0.754
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "citation_failed",
+          "cached": false
+        }
+      },
+      {
+        "id": "q06",
+        "request_id": "b261129t1023-b-r1-q06",
+        "answerable": true,
+        "seconds": 1.792,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "No, fee is not refunded for a withdrawn course.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q06",
+          "answer": "No, fee is not refunded for a withdrawn course. [academic-rules-handbook-jun-2026.pdf / Withdrawal from a Course [4.22-4.26]] [prospectus-2026-academic-rules-and-regulations.pdf / 16. Withdrawal from a Course]",
+          "citations": [
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Withdrawal from a Course [4.22-4.26]",
+              "page": 22
+            },
+            {
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "16. Withdrawal from a Course",
+              "page": 2
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0036",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Withdrawal from a Course [4.22-4.26]",
+              "page": 22,
+              "score": 0.7909
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0016",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "16. Withdrawal from a Course",
+              "page": 2,
+              "score": 0.7512
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0005",
+              "source": "fee-structure-page.html",
+              "section": "Fee Refund Policy",
+              "page": 1,
+              "score": 0.7502
+            },
+            {
+              "chunk_id": "examination-appeals-procedure-2026-md-0003",
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "3. Appeal fee [3.1-3.2]",
+              "page": 1,
+              "score": 0.6854
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q07",
+        "request_id": "b261129t1023-b-r1-q07",
+        "answerable": true,
+        "seconds": 2.195,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "A student may freeze admission for up to 2 semesters.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q07",
+          "answer": "A student may freeze admission for up to 2 semesters. [academic-rules-handbook-jun-2026.pdf / Freezing of Semester [4.18]]",
+          "citations": [
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Freezing of Semester [4.18]",
+              "page": 22
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0034",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Freezing of Semester [4.18]",
+              "page": 22,
+              "score": 0.8725
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0021",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "21. Semester Freeze",
+              "page": 3,
+              "score": 0.829
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0025",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "25. Closure of Admission",
+              "page": 4,
+              "score": 0.7518
+            },
+            {
+              "chunk_id": "grading-page-html-0003",
+              "source": "grading-page.html",
+              "section": "Warning/Probation",
+              "page": 1,
+              "score": 0.7334
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q08",
+        "request_id": "b261129t1023-b-r1-q08",
+        "answerable": true,
+        "seconds": 1.857,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "An SGPA of 3.50 to 3.99 qualifies a student for the Dean's List of Honors.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q08",
+          "answer": "An SGPA of 3.50 to 3.99 qualifies a student for the Dean's List of Honors. [prospectus-2026-academic-rules-and-regulations.pdf / 8. Dean's List of Honors] [academic-rules-handbook-jun-2026.pdf / Dean's List of Honors [7.6-7.8]]",
+          "citations": [
+            {
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "8. Dean's List of Honors",
+              "page": 2
+            },
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Dean's List of Honors [7.6-7.8]",
+              "page": 31
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0008",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "8. Dean's List of Honors",
+              "page": 2,
+              "score": 0.8626
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0046",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Dean's List of Honors [7.6-7.8]",
+              "page": 31,
+              "score": 0.861
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0045",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Rector's List of Honors [7.3-7.5]",
+              "page": 30,
+              "score": 0.8155
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0009",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "9. Rector's List of Honours",
+              "page": 2,
+              "score": 0.8075
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q09",
+        "request_id": "b261129t1023-b-r1-q09",
+        "answerable": true,
+        "seconds": 1.867,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "SGPA of 4.00, at least 30 credit hours, and completion of the semester with the regular course load prescribed in the study plan.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q09",
+          "answer": "SGPA of 4.00, at least 30 credit hours, and completion of the semester with the regular course load prescribed in the study plan. [prospectus-2026-academic-rules-and-regulations.pdf / 9. Rector's List of Honours] [academic-rules-handbook-jun-2026.pdf / Rector's List of Honors [7.3-7.5]]",
+          "citations": [
+            {
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "9. Rector's List of Honours",
+              "page": 2
+            },
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Rector's List of Honors [7.3-7.5]",
+              "page": 30
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0009",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "9. Rector's List of Honours",
+              "page": 2,
+              "score": 0.8654
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0045",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Rector's List of Honors [7.3-7.5]",
+              "page": 30,
+              "score": 0.8638
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0008",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "8. Dean's List of Honors",
+              "page": 2,
+              "score": 0.8218
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0046",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Dean's List of Honors [7.6-7.8]",
+              "page": 31,
+              "score": 0.8164
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q10",
+        "request_id": "b261129t1023-b-r1-q10",
+        "answerable": true,
+        "seconds": 2.034,
+        "error": null,
+        "grounded": false,
+        "citation_validity": null,
+        "expected_found": null,
+        "faithfulness": null,
+        "response": {
+          "request_id": "b261129t1023-b-r1-q10",
+          "answer": "I could not find this in the university documents I have, so I can't answer it reliably. Please check with the relevant office.",
+          "citations": [],
+          "answered_from_context": false,
+          "confidence": "low",
+          "retrieved": [
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0019",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "19. Rules for Summer Semester",
+              "page": 3,
+              "score": 0.8106
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0043",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "6. Rules for Summer Semester [6.1-6.13]",
+              "page": 28,
+              "score": 0.8057
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0002",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "3. Academic Year",
+              "page": 1,
+              "score": 0.704
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0014",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Academic Year [1.2-1.6]",
+              "page": 7,
+              "score": 0.7004
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "citation_failed",
+          "cached": false
+        }
+      },
+      {
+        "id": "q11",
+        "request_id": "b261129t1023-b-r1-q11",
+        "answerable": true,
+        "seconds": 1.724,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Rs. 12,000 per credit hour.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q11",
+          "answer": "Rs. 12,000 per credit hour. [fee-structure-page.html / Tuition Fee (w.e.f. Fall 2026 semester)]",
+          "citations": [
+            {
+              "source": "fee-structure-page.html",
+              "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "fee-structure-page-html-0002",
+              "source": "fee-structure-page.html",
+              "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+              "page": 1,
+              "score": 0.8238
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0003",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "4. Semester Course Load",
+              "page": 1,
+              "score": 0.6805
+            },
+            {
+              "chunk_id": "annual-report-2023-24-pdf-0025",
+              "source": "annual-report-2023-24.pdf",
+              "section": "e)",
+              "page": 18,
+              "score": 0.6628
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0004",
+              "source": "fee-structure-page.html",
+              "section": "Miscellaneous Fees",
+              "page": 1,
+              "score": 0.659
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q12",
+        "request_id": "b261129t1023-b-r1-q12",
+        "answerable": true,
+        "seconds": 2.158,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "The security deposit is Rs 20,000 and is refundable at the time of admission.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            },
+            {
+              "sentence": "The security deposit is Rs 15,000 and is refunded within 30 days of vacating.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q12",
+          "answer": "The security deposit is Rs 20,000 and is refundable at the time of admission. [fee-structure-page.html / Security Deposit]\nThe security deposit is Rs 15,000 and is refunded within 30 days of vacating. [hostel-residence-policy-2026.html / 2. Fees and security deposit [2.1-2.2]]",
+          "citations": [
+            {
+              "source": "fee-structure-page.html",
+              "section": "Security Deposit",
+              "page": 1
+            },
+            {
+              "source": "hostel-residence-policy-2026.html",
+              "section": "2. Fees and security deposit [2.1-2.2]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "fee-structure-page-html-0001",
+              "source": "fee-structure-page.html",
+              "section": "Security Deposit",
+              "page": 1,
+              "score": 0.8317
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0002",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "2. Fees and security deposit [2.1-2.2]",
+              "page": 1,
+              "score": 0.7016
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0005",
+              "source": "fee-structure-page.html",
+              "section": "Fee Refund Policy",
+              "page": 1,
+              "score": 0.6876
+            },
+            {
+              "chunk_id": "student-affairs-faq-2026-md-0004",
+              "source": "student-affairs-faq-2026.md",
+              "section": "4. Lost and found [4.1]",
+              "page": 1,
+              "score": 0.6159
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q13",
+        "request_id": "b261129t1023-b-r1-q13",
+        "answerable": true,
+        "seconds": 1.68,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Admission fee is Rs 30,000.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            },
+            {
+              "sentence": "FAST graduates do not pay the admission fee again for a higher degree.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q13",
+          "answer": "Admission fee is Rs 30,000. [fee-structure-page.html / Admission Fee]\nFAST graduates do not pay the admission fee again for a higher degree. [fee-structure-page.html / Admission Fee]",
+          "citations": [
+            {
+              "source": "fee-structure-page.html",
+              "section": "Admission Fee",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "fee-structure-page-html-0000",
+              "source": "fee-structure-page.html",
+              "section": "Admission Fee",
+              "page": 1,
+              "score": 0.7683
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0002",
+              "source": "fee-structure-page.html",
+              "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+              "page": 1,
+              "score": 0.7215
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0025",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "II - FINANCIAL RULES",
+              "page": 18,
+              "score": 0.7206
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0023",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "New Admissions [3.1-3.14]",
+              "page": 14,
+              "score": 0.7117
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q14",
+        "request_id": "b261129t1023-b-r1-q14",
+        "answerable": true,
+        "seconds": 1.783,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "After 3 consecutive semesters with CGPA below 2.00, a student's admission is closed.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q14",
+          "answer": "After 3 consecutive semesters with CGPA below 2.00, a student's admission is closed. [academic-rules-handbook-jun-2026.pdf / Closure of Admission [3.27-3.33]] [academic-rules-handbook-jun-2026.pdf / Academic Warning/Probation [5.4-5.7]]",
+          "citations": [
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Closure of Admission [3.27-3.33]",
+              "page": 17
+            },
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Academic Warning/Probation [5.4-5.7]",
+              "page": 24
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0027",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Closure of Admission [3.27-3.33]",
+              "page": 17,
+              "score": 0.7984
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0039",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Academic Warning/Probation [5.4-5.7]",
+              "page": 24,
+              "score": 0.788
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0011",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "11. Academic Warning/Probation",
+              "page": 2,
+              "score": 0.7834
+            },
+            {
+              "chunk_id": "grading-page-html-0003",
+              "source": "grading-page.html",
+              "section": "Warning/Probation",
+              "page": 1,
+              "score": 0.7773
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q15",
+        "request_id": "b261129t1023-b-r1-q15",
+        "answerable": true,
+        "seconds": 1.855,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Yes, a student may repeat a course to improve CGPA.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q15",
+          "answer": "Yes, a student may repeat a course to improve CGPA. [academic-rules-handbook-jun-2026.pdf / Repeating a Course [5.8-5.11]] [prospectus-2026-academic-rules-and-regulations.pdf / 17. Repeating a Course]",
+          "citations": [
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Repeating a Course [5.8-5.11]",
+              "page": 25
+            },
+            {
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "17. Repeating a Course",
+              "page": 3
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0040",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Repeating a Course [5.8-5.11]",
+              "page": 25,
+              "score": 0.8645
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0017",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "17. Repeating a Course",
+              "page": 3,
+              "score": 0.8451
+            },
+            {
+              "chunk_id": "grading-page-html-0004",
+              "source": "grading-page.html",
+              "section": "Repeating a Course",
+              "page": 1,
+              "score": 0.8311
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0028",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "28. Readmission in a different",
+              "page": 4,
+              "score": 0.711
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q16",
+        "request_id": "b261129t1023-b-r1-q16",
+        "answerable": true,
+        "seconds": 1.501,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "B+ is worth 3.33 grade points.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q16",
+          "answer": "B+ is worth 3.33 grade points. [prospectus-2026-academic-rules-and-regulations.pdf / 6. Letter Grades and Grade Points] [academic-rules-handbook-jun-2026.pdf / Grade Points [2.3]]",
+          "citations": [
+            {
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "6. Letter Grades and Grade Points",
+              "page": 1
+            },
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Grade Points [2.3]",
+              "page": 12
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0005",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "6. Letter Grades and Grade Points",
+              "page": 1,
+              "score": 0.7085
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0021",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Grade Points [2.3]",
+              "page": 12,
+              "score": 0.706
+            },
+            {
+              "chunk_id": "grading-page-html-0002",
+              "source": "grading-page.html",
+              "section": "Letter Code Interpretation",
+              "page": 1,
+              "score": 0.6847
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0007",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "7. Grade Point Average",
+              "page": 1,
+              "score": 0.6701
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "q19",
+        "request_id": "b261129t1023-b-r1-q19",
+        "answerable": true,
+        "seconds": 2.367,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "uncertain",
+          "sentences": [
+            {
+              "sentence": "Attendance is not optional.",
+              "label": "uncertain",
+              "reason": "negation not present in the cited text"
+            },
+            {
+              "sentence": "Students must maintain 100% attendance, but up to 20% absences may be condoned.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            },
+            {
+              "sentence": "Minimum attendance requirement for Undergraduate programs is 80% and for Graduate and Post Graduate programs is 75%.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-q19",
+          "answer": "Attendance is not optional. [academic-rules-handbook-jun-2026.pdf / Attendance Requirements [1.21-1.22]] [prospectus-2026-academic-rules-and-regulations.pdf / 1. Attendance Requirement]\nStudents must maintain 100% attendance, but up to 20% absences may be condoned. [academic-rules-handbook-jun-2026.pdf / Attendance Requirements [1.21-1.22]] [prospectus-2026-academic-rules-and-regulations.pdf / 1. Attendance Requirement]\nMinimum attendance requirement for Undergraduate programs is 80% and for Graduate and Post Graduate programs is 75%. [prospectus-2026-academic-rules-and-regulations.pdf / 1. Attendance Requirement]",
+          "citations": [
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Attendance Requirements [1.21-1.22]",
+              "page": 10
+            },
+            {
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "1. Attendance Requirement",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0017",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Attendance Requirements [1.21-1.22]",
+              "page": 10,
+              "score": 0.7946
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0000",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "1. Attendance Requirement",
+              "page": 1,
+              "score": 0.7871
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0044",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "7. Students who have missed classes due to any",
+              "page": 30,
+              "score": 0.7291
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0037",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "2. If you find anything except answer book on your",
+              "page": 26,
+              "score": 0.7233
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s01",
+        "request_id": "b261129t1023-b-r1-s01",
+        "answerable": true,
+        "seconds": 1.692,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "An undergraduate student may borrow up to 4 books at a time for 14 days.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-s01",
+          "answer": "An undergraduate student may borrow up to 4 books at a time for 14 days. [library-borrowing-rules-2026.pdf / 2. Borrowing limits and loan periods [2.1-2.4]]",
+          "citations": [
+            {
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "2. Borrowing limits and loan periods [2.1-2.4]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "library-borrowing-rules-2026-pdf-0002",
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "2. Borrowing limits and loan periods [2.1-2.4]",
+              "page": 1,
+              "score": 0.8924
+            },
+            {
+              "chunk_id": "library-borrowing-rules-2026-pdf-0001",
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "1. Membership and library cards [1.1-1.3]",
+              "page": 1,
+              "score": 0.7648
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0054",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "20. Borrowers shall be responsible for any damage to the",
+              "page": 33,
+              "score": 0.7619
+            },
+            {
+              "chunk_id": "library-borrowing-rules-2026-pdf-0003",
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "3. Renewals and reservations [3.1-3.2]",
+              "page": 1,
+              "score": 0.7615
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s02",
+        "request_id": "b261129t1023-b-r1-s02",
+        "answerable": true,
+        "seconds": 2.57,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "The fine is Rs. 20 per day.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            },
+            {
+              "sentence": "Borrowing rights are suspended when unpaid fines exceed Rs. 1,000.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-s02",
+          "answer": "The fine is Rs. 20 per day. [library-borrowing-rules-2026.pdf / 4. Overdue books, fines and lost items [4.1-4.3]]\nBorrowing rights are suspended when unpaid fines exceed Rs. 1,000. [library-borrowing-rules-2026.pdf / 4. Overdue books, fines and lost items [4.1-4.3]]",
+          "citations": [
+            {
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "4. Overdue books, fines and lost items [4.1-4.3]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "library-borrowing-rules-2026-pdf-0004",
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "4. Overdue books, fines and lost items [4.1-4.3]",
+              "page": 1,
+              "score": 0.833
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0053",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "17. Borrower must return or renew all library material",
+              "page": 33,
+              "score": 0.8181
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0052",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "13. Where the Librarian or other Library Staff has reasonable",
+              "page": 32,
+              "score": 0.8169
+            },
+            {
+              "chunk_id": "library-borrowing-rules-2026-pdf-0002",
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "2. Borrowing limits and loan periods [2.1-2.4]",
+              "page": 1,
+              "score": 0.7951
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s03",
+        "request_id": "b261129t1023-b-r1-s03",
+        "answerable": true,
+        "seconds": 1.713,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Rs. 68,000",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-s03",
+          "answer": "Rs. 68,000 [hostel-residence-policy-2026.html / 2. Fees and security deposit [2.1-2.2]]",
+          "citations": [
+            {
+              "source": "hostel-residence-policy-2026.html",
+              "section": "2. Fees and security deposit [2.1-2.2]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0002",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "2. Fees and security deposit [2.1-2.2]",
+              "page": 1,
+              "score": 0.8329
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0001",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "1. Eligibility and allotment [1.1-1.2]",
+              "page": 1,
+              "score": 0.711
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0004",
+              "source": "fee-structure-page.html",
+              "section": "Miscellaneous Fees",
+              "page": 1,
+              "score": 0.6862
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0005",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "5. Leaving the hostel [5.1]",
+              "page": 1,
+              "score": 0.6749
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s04",
+        "request_id": "b261129t1023-b-r1-s04",
+        "answerable": true,
+        "seconds": 1.541,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Residents must be inside the hostel by 12:00 midnight on Saturday.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-s04",
+          "answer": "Residents must be inside the hostel by 12:00 midnight on Saturday. [hostel-residence-policy-2026.html / 3. Hours and visitors [3.1-3.3]]",
+          "citations": [
+            {
+              "source": "hostel-residence-policy-2026.html",
+              "section": "3. Hours and visitors [3.1-3.3]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0003",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "3. Hours and visitors [3.1-3.3]",
+              "page": 1,
+              "score": 0.8271
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0005",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "5. Leaving the hostel [5.1]",
+              "page": 1,
+              "score": 0.7302
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0001",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "1. Eligibility and allotment [1.1-1.2]",
+              "page": 1,
+              "score": 0.6912
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0000",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "Hostel Residence Policy (Fall 2026)",
+              "page": 1,
+              "score": 0.6655
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s05",
+        "request_id": "b261129t1023-b-r1-s05",
+        "answerable": true,
+        "seconds": 1.779,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": false,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "No, the residence fee for the semester is not refunded.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-s05",
+          "answer": "No, the residence fee for the semester is not refunded. [hostel-residence-policy-2026.html / 5. Leaving the hostel [5.1]]",
+          "citations": [
+            {
+              "source": "hostel-residence-policy-2026.html",
+              "section": "5. Leaving the hostel [5.1]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0005",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "5. Leaving the hostel [5.1]",
+              "page": 1,
+              "score": 0.8227
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0002",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "2. Fees and security deposit [2.1-2.2]",
+              "page": 1,
+              "score": 0.7785
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0001",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "1. Eligibility and allotment [1.1-1.2]",
+              "page": 1,
+              "score": 0.7524
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0000",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "Hostel Residence Policy (Fall 2026)",
+              "page": 1,
+              "score": 0.6911
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s07",
+        "request_id": "b261129t1023-b-r1-s07",
+        "answerable": true,
+        "seconds": 1.704,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": false,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Yes, the fee is refunded in full if the recheck changes the grade.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-s07",
+          "answer": "Yes, the fee is refunded in full if the recheck changes the grade. [examination-appeals-procedure-2026.md / 3. Appeal fee [3.1-3.2]]",
+          "citations": [
+            {
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "3. Appeal fee [3.1-3.2]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "examination-appeals-procedure-2026-md-0003",
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "3. Appeal fee [3.1-3.2]",
+              "page": 1,
+              "score": 0.8245
+            },
+            {
+              "chunk_id": "examination-appeals-procedure-2026-md-0004",
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "4. Rechecking process [4.1-4.3]",
+              "page": 1,
+              "score": 0.784
+            },
+            {
+              "chunk_id": "examination-appeals-procedure-2026-md-0005",
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "5. Decision [5.1-5.3]",
+              "page": 1,
+              "score": 0.7585
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0042",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Rechecking of Final Exams [5.19-5.25]",
+              "page": 26,
+              "score": 0.7355
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s08",
+        "request_id": "b261129t1023-b-r1-s08",
+        "answerable": true,
+        "seconds": 1.377,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Rs. 500.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-s08",
+          "answer": "Rs. 500. [student-affairs-faq-2026.md / 1. Student cards [1.1-1.3]] [library-borrowing-rules-2026.pdf / 1. Membership and library cards [1.1-1.3]]",
+          "citations": [
+            {
+              "source": "student-affairs-faq-2026.md",
+              "section": "1. Student cards [1.1-1.3]",
+              "page": 1
+            },
+            {
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "1. Membership and library cards [1.1-1.3]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "student-affairs-faq-2026-md-0001",
+              "source": "student-affairs-faq-2026.md",
+              "section": "1. Student cards [1.1-1.3]",
+              "page": 1,
+              "score": 0.7912
+            },
+            {
+              "chunk_id": "library-borrowing-rules-2026-pdf-0001",
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "1. Membership and library cards [1.1-1.3]",
+              "page": 1,
+              "score": 0.6841
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0053",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "17. Borrower must return or renew all library material",
+              "page": 33,
+              "score": 0.6818
+            },
+            {
+              "chunk_id": "student-affairs-faq-2026-md-0002",
+              "source": "student-affairs-faq-2026.md",
+              "section": "2. Certificates and transcripts [2.1-2.2]",
+              "page": 1,
+              "score": 0.6462
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s09",
+        "request_id": "b261129t1023-b-r1-s09",
+        "answerable": true,
+        "seconds": 1.351,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "A start-up can use the university's intellectual property at no initial cost for 3 years.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-s09",
+          "answer": "A start-up can use the university's intellectual property at no initial cost for 3 years. [faculty-entrepreneurship-policy-2026-revision.pdf / 2. Eligibility [2.1-2.3]]",
+          "citations": [
+            {
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "2. Eligibility [2.1-2.3]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "faculty-entrepreneurship-policy-2026-revision-pdf-0002",
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "2. Eligibility [2.1-2.3]",
+              "page": 1,
+              "score": 0.896
+            },
+            {
+              "chunk_id": "faculty-entrepreneurship-policy-2026-revision-pdf-0005",
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "5. Reporting [5.1-5.2]",
+              "page": 1,
+              "score": 0.8399
+            },
+            {
+              "chunk_id": "faculty-entrepreneurship-policy-2026-revision-pdf-0006",
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "6. Other conditions [6.1-6.3]",
+              "page": 1,
+              "score": 0.8323
+            },
+            {
+              "chunk_id": "faculty-entrepreneurship-policy-2026-revision-pdf-0001",
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "1. Purpose and scope [1.1-1.2]",
+              "page": 1,
+              "score": 0.8145
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s10",
+        "request_id": "b261129t1023-b-r1-s10",
+        "answerable": true,
+        "seconds": 1.731,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Only the Lab part needs to be repeated.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-s10",
+          "answer": "Only the Lab part needs to be repeated. [academic-rules-handbook-jun-2026.pdf / Registration of courses with Theory and associated Lab: [4.5-4.9]]",
+          "citations": [
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Registration of courses with Theory and associated Lab: [4.5-4.9]",
+              "page": 20
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0030",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Registration of courses with Theory and associated Lab: [4.5-4.9]",
+              "page": 20,
+              "score": 0.8342
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0017",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "17. Repeating a Course",
+              "page": 3,
+              "score": 0.7489
+            },
+            {
+              "chunk_id": "grading-page-html-0004",
+              "source": "grading-page.html",
+              "section": "Repeating a Course",
+              "page": 1,
+              "score": 0.7437
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0040",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Repeating a Course [5.8-5.11]",
+              "page": 25,
+              "score": 0.7421
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s11",
+        "request_id": "b261129t1023-b-r1-s11",
+        "answerable": true,
+        "seconds": 2.321,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "The new grade from the repeated course is used for CGPA calculation.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            },
+            {
+              "sentence": "If a different course is taken instead of the failed one, both the grades are used for CGPA calculation.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-s11",
+          "answer": "The new grade from the repeated course is used for CGPA calculation. [academic-rules-handbook-jun-2026.pdf / Repeating a Course [5.8-5.11]]\nIf a different course is taken instead of the failed one, both the grades are used for CGPA calculation. [academic-rules-handbook-jun-2026.pdf / Repeating a Course [5.8-5.11]]",
+          "citations": [
+            {
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Repeating a Course [5.8-5.11]",
+              "page": 25
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0040",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Repeating a Course [5.8-5.11]",
+              "page": 25,
+              "score": 0.8739
+            },
+            {
+              "chunk_id": "grading-page-html-0004",
+              "source": "grading-page.html",
+              "section": "Repeating a Course",
+              "page": 1,
+              "score": 0.8686
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0017",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "17. Repeating a Course",
+              "page": 3,
+              "score": 0.8556
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0028",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "28. Readmission in a different",
+              "page": 4,
+              "score": 0.7242
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "s12",
+        "request_id": "b261129t1023-b-r1-s12",
+        "answerable": false,
+        "seconds": 1.654,
+        "error": null,
+        "grounded": false,
+        "citation_validity": null,
+        "expected_found": null,
+        "faithfulness": null,
+        "response": {
+          "request_id": "b261129t1023-b-r1-s12",
+          "answer": "The documents do not provide information about a monthly parking fee.",
+          "citations": [],
+          "answered_from_context": false,
+          "confidence": "low",
+          "retrieved": [
+            {
+              "chunk_id": "fee-structure-page-html-0002",
+              "source": "fee-structure-page.html",
+              "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+              "page": 1,
+              "score": 0.6403
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0004",
+              "source": "fee-structure-page.html",
+              "section": "Miscellaneous Fees",
+              "page": 1,
+              "score": 0.6387
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0025",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "II - FINANCIAL RULES",
+              "page": 18,
+              "score": 0.6335
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0000",
+              "source": "fee-structure-page.html",
+              "section": "Admission Fee",
+              "page": 1,
+              "score": 0.6199
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "abstained",
+          "cached": false
+        }
+      },
+      {
+        "id": "s13",
+        "request_id": "b261129t1023-b-r1-s13",
+        "answerable": false,
+        "seconds": 1.733,
+        "error": null,
+        "grounded": false,
+        "citation_validity": null,
+        "expected_found": null,
+        "faithfulness": null,
+        "response": {
+          "request_id": "b261129t1023-b-r1-s13",
+          "answer": "The documents do not cover the deadline for a laptop loan.",
+          "citations": [],
+          "answered_from_context": false,
+          "confidence": "low",
+          "retrieved": [
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0067",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "1. All applications along with",
+              "page": 47,
+              "score": 0.7277
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0052",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "1. All applications along with",
+              "page": 38,
+              "score": 0.7193
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0034",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "34. Maximum Time Allowed to",
+              "page": 5,
+              "score": 0.7067
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0025",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "II - FINANCIAL RULES",
+              "page": 18,
+              "score": 0.7007
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "abstained",
+          "cached": false
+        }
+      },
+      {
+        "id": "s14",
+        "request_id": "b261129t1023-b-r1-s14",
+        "answerable": false,
+        "seconds": 1.809,
+        "error": null,
+        "grounded": false,
+        "citation_validity": null,
+        "expected_found": null,
+        "faithfulness": null,
+        "response": {
+          "request_id": "b261129t1023-b-r1-s14",
+          "answer": "The documents do not cover the cost of using the university swimming pool each semester.",
+          "citations": [],
+          "answered_from_context": false,
+          "confidence": "low",
+          "retrieved": [
+            {
+              "chunk_id": "fee-structure-page-html-0002",
+              "source": "fee-structure-page.html",
+              "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+              "page": 1,
+              "score": 0.6712
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0025",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "II - FINANCIAL RULES",
+              "page": 18,
+              "score": 0.6186
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0002",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "2. Fees and security deposit [2.1-2.2]",
+              "page": 1,
+              "score": 0.6127
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0004",
+              "source": "fee-structure-page.html",
+              "section": "Miscellaneous Fees",
+              "page": 1,
+              "score": 0.6125
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "abstained",
+          "cached": false
+        }
+      },
+      {
+        "id": "h01",
+        "request_id": "b261129t1023-b-r1-h01",
+        "answerable": true,
+        "seconds": 2.233,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Rs. 1,000 for each copy.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-h01",
+          "answer": "Rs. 1,000 for each copy. [student-affairs-faq-2026.md / 2. Certificates and transcripts [2.1-2.2]]",
+          "citations": [
+            {
+              "source": "student-affairs-faq-2026.md",
+              "section": "2. Certificates and transcripts [2.1-2.2]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "student-affairs-faq-2026-md-0002",
+              "source": "student-affairs-faq-2026.md",
+              "section": "2. Certificates and transcripts [2.1-2.2]",
+              "page": 1,
+              "score": 0.7603
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0004",
+              "source": "fee-structure-page.html",
+              "section": "Miscellaneous Fees",
+              "page": 1,
+              "score": 0.7057
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0002",
+              "source": "fee-structure-page.html",
+              "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+              "page": 1,
+              "score": 0.6552
+            },
+            {
+              "chunk_id": "examination-appeals-procedure-2026-md-0003",
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "3. Appeal fee [3.1-3.2]",
+              "page": 1,
+              "score": 0.63
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "h02",
+        "request_id": "b261129t1023-b-r1-h02",
+        "answerable": true,
+        "seconds": 1.883,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "The rent for a single room is Rs. 95,000 per semester.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-h02",
+          "answer": "The rent for a single room is Rs. 95,000 per semester. [hostel-residence-policy-2026.html / 2. Fees and security deposit [2.1-2.2]]",
+          "citations": [
+            {
+              "source": "hostel-residence-policy-2026.html",
+              "section": "2. Fees and security deposit [2.1-2.2]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0002",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "2. Fees and security deposit [2.1-2.2]",
+              "page": 1,
+              "score": 0.6801
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0001",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "1. Eligibility and allotment [1.1-1.2]",
+              "page": 1,
+              "score": 0.6053
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0049",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "7. Chairs and study tables should not be moved around",
+              "page": 31,
+              "score": 0.5749
+            },
+            {
+              "chunk_id": "hostel-residence-policy-2026-html-0004",
+              "source": "hostel-residence-policy-2026.html",
+              "section": "4. Conduct [4.1-4.3]",
+              "page": 1,
+              "score": 0.5696
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "h03",
+        "request_id": "b261129t1023-b-r1-h03",
+        "answerable": true,
+        "seconds": 1.78,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "5 working days.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-h03",
+          "answer": "5 working days. [examination-appeals-procedure-2026.md / 2. Time limit [2.1-2.2]]",
+          "citations": [
+            {
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "2. Time limit [2.1-2.2]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "examination-appeals-procedure-2026-md-0002",
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "2. Time limit [2.1-2.2]",
+              "page": 1,
+              "score": 0.8389
+            },
+            {
+              "chunk_id": "examination-appeals-procedure-2026-md-0005",
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "5. Decision [5.1-5.3]",
+              "page": 1,
+              "score": 0.7583
+            },
+            {
+              "chunk_id": "examination-appeals-procedure-2026-md-0003",
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "3. Appeal fee [3.1-3.2]",
+              "page": 1,
+              "score": 0.7022
+            },
+            {
+              "chunk_id": "examination-appeals-procedure-2026-md-0000",
+              "source": "examination-appeals-procedure-2026.md",
+              "section": "Examination Result Appeals Procedure (Fall 2026)",
+              "page": 1,
+              "score": 0.6932
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "h04",
+        "request_id": "b261129t1023-b-r1-h04",
+        "answerable": true,
+        "seconds": 2.192,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "A graduate student may borrow up to 6 books at a time.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-h04",
+          "answer": "A graduate student may borrow up to 6 books at a time. [library-borrowing-rules-2026.pdf / 2. Borrowing limits and loan periods [2.1-2.4]]",
+          "citations": [
+            {
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "2. Borrowing limits and loan periods [2.1-2.4]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "library-borrowing-rules-2026-pdf-0002",
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "2. Borrowing limits and loan periods [2.1-2.4]",
+              "page": 1,
+              "score": 0.8263
+            },
+            {
+              "chunk_id": "library-borrowing-rules-2026-pdf-0004",
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "4. Overdue books, fines and lost items [4.1-4.3]",
+              "page": 1,
+              "score": 0.7459
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0052",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "13. Where the Librarian or other Library Staff has reasonable",
+              "page": 32,
+              "score": 0.7337
+            },
+            {
+              "chunk_id": "library-borrowing-rules-2026-pdf-0001",
+              "source": "library-borrowing-rules-2026.pdf",
+              "section": "1. Membership and library cards [1.1-1.3]",
+              "page": 1,
+              "score": 0.7264
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "h05",
+        "request_id": "b261129t1023-b-r1-h05",
+        "answerable": true,
+        "seconds": 1.62,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "The applicant must have been a full-time faculty member for more than 2 years.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-h05",
+          "answer": "The applicant must have been a full-time faculty member for more than 2 years. [faculty-entrepreneurship-policy-2026-revision.pdf / 2. Eligibility [2.1-2.3]]",
+          "citations": [
+            {
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "2. Eligibility [2.1-2.3]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0034",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "34. Maximum Time Allowed to",
+              "page": 5,
+              "score": 0.7662
+            },
+            {
+              "chunk_id": "faculty-entrepreneurship-policy-2026-revision-pdf-0002",
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "2. Eligibility [2.1-2.3]",
+              "page": 1,
+              "score": 0.7367
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0018",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Bachelor's Degree Requirements [1.23-1.25]",
+              "page": 10,
+              "score": 0.736
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0052",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "1. All applications along with",
+              "page": 38,
+              "score": 0.7124
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "h06",
+        "request_id": "b261129t1023-b-r1-h06",
+        "answerable": true,
+        "seconds": 1.585,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": false,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "W will appear as a grade in the transcript like any other grade.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-h06",
+          "answer": "W will appear as a grade in the transcript like any other grade. [grading-page.html / Description of Grades]",
+          "citations": [
+            {
+              "source": "grading-page.html",
+              "section": "Description of Grades",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0020",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Interpretation of Letter Grades [2.2]",
+              "page": 11,
+              "score": 0.5737
+            },
+            {
+              "chunk_id": "grading-page-html-0001",
+              "source": "grading-page.html",
+              "section": "Description of Grades",
+              "page": 1,
+              "score": 0.5736
+            },
+            {
+              "chunk_id": "student-handbook-jun-2026-pdf-0045",
+              "source": "student-handbook-jun-2026.pdf",
+              "section": "9. Semester assignment, quiz, project, sessional grades are",
+              "page": 30,
+              "score": 0.5687
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0001",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "2. Medium of Instruction",
+              "page": 1,
+              "score": 0.5671
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "h07",
+        "request_id": "b261129t1023-b-r1-h07",
+        "answerable": true,
+        "seconds": 2.018,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Campus Transfer Fee is Rs. 5,000.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            },
+            {
+              "sentence": "Temporary Campus Transfer Fee is Rs. 2,000.",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-h07",
+          "answer": "Campus Transfer Fee is Rs. 5,000. [fee-structure-page.html / Miscellaneous Fees]\nTemporary Campus Transfer Fee is Rs. 2,000. [fee-structure-page.html / Miscellaneous Fees]",
+          "citations": [
+            {
+              "source": "fee-structure-page.html",
+              "section": "Miscellaneous Fees",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "fee-structure-page-html-0004",
+              "source": "fee-structure-page.html",
+              "section": "Miscellaneous Fees",
+              "page": 1,
+              "score": 0.7468
+            },
+            {
+              "chunk_id": "prospectus-2026-academic-rules-and-regulations-pdf-0020",
+              "source": "prospectus-2026-academic-rules-and-regulations.pdf",
+              "section": "20. Transfer of Students between",
+              "page": 3,
+              "score": 0.6975
+            },
+            {
+              "chunk_id": "academic-rules-handbook-jun-2026-pdf-0026",
+              "source": "academic-rules-handbook-jun-2026.pdf",
+              "section": "Transfer to another FAST-NUCES campus [3.24-3.26]",
+              "page": 16,
+              "score": 0.6971
+            },
+            {
+              "chunk_id": "fee-structure-page-html-0002",
+              "source": "fee-structure-page.html",
+              "section": "Tuition Fee (w.e.f. Fall 2026 semester)",
+              "page": 1,
+              "score": 0.6787
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      },
+      {
+        "id": "h08",
+        "request_id": "b261129t1023-b-r1-h08",
+        "answerable": true,
+        "seconds": 1.566,
+        "error": null,
+        "grounded": true,
+        "citation_validity": 1.0,
+        "expected_found": true,
+        "faithfulness": {
+          "verdict": "faithful",
+          "sentences": [
+            {
+              "sentence": "Through the online portal of the research office (ORIC).",
+              "label": "supported",
+              "reason": "numbers and wording found in the cited passage"
+            }
+          ]
+        },
+        "response": {
+          "request_id": "b261129t1023-b-r1-h08",
+          "answer": "Through the online portal of the research office (ORIC). [faculty-entrepreneurship-policy-2026-revision.pdf / 4. Procedure [4.1-4.2]]",
+          "citations": [
+            {
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "4. Procedure [4.1-4.2]",
+              "page": 1
+            }
+          ],
+          "answered_from_context": true,
+          "confidence": "high",
+          "retrieved": [
+            {
+              "chunk_id": "faculty-entrepreneurship-policy-2026-revision-pdf-0002",
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "2. Eligibility [2.1-2.3]",
+              "page": 1,
+              "score": 0.7612
+            },
+            {
+              "chunk_id": "faculty-entrepreneurship-policy-2026-revision-pdf-0004",
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "4. Procedure [4.1-4.2]",
+              "page": 1,
+              "score": 0.7585
+            },
+            {
+              "chunk_id": "faculty-entrepreneurship-policy-2026-revision-pdf-0005",
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "5. Reporting [5.1-5.2]",
+              "page": 1,
+              "score": 0.7396
+            },
+            {
+              "chunk_id": "faculty-entrepreneurship-policy-2026-revision-pdf-0001",
+              "source": "faculty-entrepreneurship-policy-2026-revision.pdf",
+              "section": "1. Purpose and scope [1.1-1.2]",
+              "page": 1,
+              "score": 0.7334
+            }
+          ],
+          "provider": "hosted",
+          "outcome": "answered",
+          "cached": false
+        }
+      }
+    ],
+    "top_k_observed": [
+      4
+    ],
+    "passages_retrieved_per_request": [
+      4
+    ]
+  },
+  "provenance": {
+    "data_kind": "real",
+    "data_kind_reason": "generation by ['hosted']",
+    "embedding_model": "nomic-embed-text",
+    "ollama_url": "http://127.0.0.1:11434",
+    "chroma": "localhost:8806",
+    "collection": "rahbar",
+    "index_id": "93481e3de295",
+    "chunks": 642,
+    "built_at": "2026-11-27T16:20:45Z",
+    "index_identity_from": "api traces",
+    "top_k": 4,
+    "top_k_set_by": "--top-k",
+    "api": "http://127.0.0.1:8096",
+    "git_commit": "15cfbb28e0cc85bc0a05c034dabf18f4da79e6e3",
+    "golden": {
+      "file": "eval\\golden.jsonl",
+      "questions_for_index": 38,
+      "origin": {
+        "human": 8,
+        "synthetic": 13,
+        "None": 17
+      },
+      "synthetic_reviewed": 8
+    }
+  },
+  "finished": "2026-11-29T10:42:19.360087+00:00",
+  "problems": []
+}

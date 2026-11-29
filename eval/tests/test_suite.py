@@ -392,3 +392,17 @@ def test_index_identity_comes_from_traces_only_when_they_agree() -> None:
     assert run_suite.trace_index_identity([one, other]) is None      # mixed indexes: record nothing
     assert run_suite.trace_index_identity([]) is None
     assert run_suite.trace_index_identity([{"collection": {}}]) is None   # no id: never invented
+
+
+def test_observed_top_k_reads_what_the_api_traces_say() -> None:
+    traces = [{"pipeline": {"top_k": 4}}, {"pipeline": {"top_k": 4}}, {"pipeline": {}}]
+    assert run_suite.observed_top_k(traces) == [4]
+    assert run_suite.observed_top_k([{"pipeline": {"top_k": 5}}, {"pipeline": {"top_k": 4}}]) == [4, 5]
+    assert run_suite.observed_top_k([]) == []
+
+
+def test_top_k_flag_is_validated_and_defaults_to_none() -> None:
+    assert run_suite.parse(["--index", "B"]).top_k is None
+    assert run_suite.parse(["--index", "B", "--top-k", "4"]).top_k == 4
+    with pytest.raises(SystemExit):
+        run_suite.parse(["--index", "B", "--top-k", "0"])
