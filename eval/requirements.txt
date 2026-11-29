@@ -1,0 +1,8 @@
+# Dependencies of the Part B/C evaluator image (eval/Dockerfile): the same pins as api/ and indexer/.
+# run_suite.py and release_gate.py need only these; no web framework, no OCR, no model runtime.
+httpx==0.28.1
+pydantic==2.11.4
+pyyaml==6.0.2
+# Thin HTTP client for the Chroma server (component level); keep the server version, 1.0.12.
+chromadb-client==1.0.12
+posthog==5.4.0

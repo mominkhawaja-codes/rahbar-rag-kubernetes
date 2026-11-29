@@ -1,0 +1,15 @@
+# Allow-list for `docker build -f eval/Dockerfile .`: everything is excluded except what the Dockerfile copies.
+*
+!api/app
+!indexer/pipeline
+!eval/requirements.txt
+!eval/*.py
+!eval/release-gate.yaml
+!eval/embedding_pairs.yaml
+!eval/cache_pairs.yaml
+!eval/suite
+!eval/tools
+!eval/golden.jsonl
+!eval/results/part-e/e3-drift/golden-pre-e4.jsonl
+**/__pycache__
+**/*.pyc
