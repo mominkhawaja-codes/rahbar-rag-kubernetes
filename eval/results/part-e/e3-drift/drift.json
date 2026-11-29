@@ -1,0 +1,875 @@
+{
+  "documents": {
+    "chunks_a": 612,
+    "chunks_b": 642,
+    "added_by_source": {
+      "library-borrowing-rules-2026.pdf": 6,
+      "hostel-residence-policy-2026.html": 6,
+      "examination-appeals-procedure-2026.md": 6,
+      "faculty-entrepreneurship-policy-2026-revision.pdf": 7,
+      "student-affairs-faq-2026.md": 5
+    },
+    "removed_by_source": {},
+    "kept_with_identical_id_and_embedding": 612,
+    "superseded_flag_changed": {
+      "faculty-entrepreneurship-and-technical-start-ups-policy.pdf": {
+        "chunks": 7,
+        "superseded": "False -> True"
+      }
+    },
+    "source": "eval/results/a3-batch-validation/step06-batch-b-audit/audit.json"
+  },
+  "coverage": [
+    {
+      "label": "A, pre-E4 golden (26 questions)",
+      "index": "A",
+      "golden_questions": 26,
+      "golden_file": "eval\\results\\part-e\\e3-drift\\golden-pre-e4.jsonl",
+      "queries": 40,
+      "covered": 19,
+      "borderline": 16,
+      "uncovered": 5,
+      "coverage": 0.475,
+      "target_met": false,
+      "report": "eval\\results\\part-e\\e3-drift\\coverage-A-pre-e4",
+      "statuses": {
+        "L01": "covered",
+        "L02": "borderline",
+        "L03": "covered",
+        "L04": "covered",
+        "L05": "covered",
+        "L06": "covered",
+        "L07": "covered",
+        "L08": "covered",
+        "L09": "covered",
+        "L10": "covered",
+        "L11": "covered",
+        "L12": "covered",
+        "L13": "borderline",
+        "L14": "uncovered",
+        "L15": "covered",
+        "L16": "covered",
+        "L17": "covered",
+        "L18": "covered",
+        "L19": "covered",
+        "L20": "borderline",
+        "L21": "uncovered",
+        "L22": "borderline",
+        "L23": "borderline",
+        "L24": "borderline",
+        "L25": "borderline",
+        "L26": "borderline",
+        "L27": "borderline",
+        "L28": "covered",
+        "L29": "uncovered",
+        "L30": "borderline",
+        "L31": "covered",
+        "L32": "uncovered",
+        "L33": "borderline",
+        "L34": "borderline",
+        "L35": "covered",
+        "L36": "borderline",
+        "L37": "uncovered",
+        "L38": "borderline",
+        "L39": "borderline",
+        "L40": "borderline"
+      }
+    },
+    {
+      "label": "B, pre-E4 golden (38 questions)",
+      "index": "B",
+      "golden_questions": 38,
+      "golden_file": "eval\\results\\part-e\\e3-drift\\golden-pre-e4.jsonl",
+      "queries": 40,
+      "covered": 28,
+      "borderline": 9,
+      "uncovered": 3,
+      "coverage": 0.7,
+      "target_met": false,
+      "report": "eval\\results\\part-e\\e3-drift\\coverage-B-pre-e4",
+      "statuses": {
+        "L01": "covered",
+        "L02": "borderline",
+        "L03": "covered",
+        "L04": "covered",
+        "L05": "covered",
+        "L06": "covered",
+        "L07": "covered",
+        "L08": "covered",
+        "L09": "covered",
+        "L10": "covered",
+        "L11": "covered",
+        "L12": "covered",
+        "L13": "borderline",
+        "L14": "covered",
+        "L15": "covered",
+        "L16": "covered",
+        "L17": "covered",
+        "L18": "covered",
+        "L19": "covered",
+        "L20": "covered",
+        "L21": "covered",
+        "L22": "covered",
+        "L23": "borderline",
+        "L24": "covered",
+        "L25": "covered",
+        "L26": "covered",
+        "L27": "covered",
+        "L28": "covered",
+        "L29": "uncovered",
+        "L30": "borderline",
+        "L31": "borderline",
+        "L32": "borderline",
+        "L33": "covered",
+        "L34": "covered",
+        "L35": "covered",
+        "L36": "borderline",
+        "L37": "uncovered",
+        "L38": "uncovered",
+        "L39": "borderline",
+        "L40": "borderline"
+      }
+    },
+    {
+      "label": "A, matched pre-E4 questions (24)",
+      "index": "A",
+      "golden_questions": 24,
+      "golden_file": "eval\\results\\part-e\\e3-drift\\golden-matched-AB-pre-e4.jsonl",
+      "queries": 40,
+      "covered": 15,
+      "borderline": 16,
+      "uncovered": 9,
+      "coverage": 0.375,
+      "target_met": false,
+      "report": "eval\\results\\part-e\\e3-drift\\coverage-A-matched",
+      "statuses": {
+        "L01": "covered",
+        "L02": "borderline",
+        "L03": "covered",
+        "L04": "covered",
+        "L05": "covered",
+        "L06": "covered",
+        "L07": "covered",
+        "L08": "covered",
+        "L09": "covered",
+        "L10": "covered",
+        "L11": "covered",
+        "L12": "covered",
+        "L13": "borderline",
+        "L14": "uncovered",
+        "L15": "covered",
+        "L16": "covered",
+        "L17": "uncovered",
+        "L18": "borderline",
+        "L19": "borderline",
+        "L20": "borderline",
+        "L21": "uncovered",
+        "L22": "borderline",
+        "L23": "borderline",
+        "L24": "borderline",
+        "L25": "borderline",
+        "L26": "borderline",
+        "L27": "borderline",
+        "L28": "covered",
+        "L29": "uncovered",
+        "L30": "borderline",
+        "L31": "uncovered",
+        "L32": "uncovered",
+        "L33": "borderline",
+        "L34": "borderline",
+        "L35": "covered",
+        "L36": "borderline",
+        "L37": "uncovered",
+        "L38": "uncovered",
+        "L39": "borderline",
+        "L40": "uncovered"
+      }
+    },
+    {
+      "label": "B, matched pre-E4 questions (24)",
+      "index": "B",
+      "golden_questions": 24,
+      "golden_file": "eval\\results\\part-e\\e3-drift\\golden-matched-AB-pre-e4.jsonl",
+      "queries": 40,
+      "covered": 15,
+      "borderline": 16,
+      "uncovered": 9,
+      "coverage": 0.375,
+      "target_met": false,
+      "report": "eval\\results\\part-e\\e3-drift\\coverage-B-matched",
+      "statuses": {
+        "L01": "covered",
+        "L02": "borderline",
+        "L03": "covered",
+        "L04": "covered",
+        "L05": "covered",
+        "L06": "covered",
+        "L07": "covered",
+        "L08": "covered",
+        "L09": "covered",
+        "L10": "covered",
+        "L11": "covered",
+        "L12": "covered",
+        "L13": "borderline",
+        "L14": "uncovered",
+        "L15": "covered",
+        "L16": "covered",
+        "L17": "uncovered",
+        "L18": "borderline",
+        "L19": "borderline",
+        "L20": "borderline",
+        "L21": "uncovered",
+        "L22": "borderline",
+        "L23": "borderline",
+        "L24": "borderline",
+        "L25": "borderline",
+        "L26": "borderline",
+        "L27": "borderline",
+        "L28": "covered",
+        "L29": "uncovered",
+        "L30": "borderline",
+        "L31": "uncovered",
+        "L32": "uncovered",
+        "L33": "borderline",
+        "L34": "borderline",
+        "L35": "covered",
+        "L36": "borderline",
+        "L37": "uncovered",
+        "L38": "uncovered",
+        "L39": "borderline",
+        "L40": "uncovered"
+      }
+    },
+    {
+      "label": "A, expanded golden (30 questions)",
+      "index": "A",
+      "golden_questions": 30,
+      "golden_file": "eval\\golden.jsonl",
+      "queries": 40,
+      "covered": 22,
+      "borderline": 14,
+      "uncovered": 4,
+      "coverage": 0.55,
+      "target_met": false,
+      "report": "eval\\results\\part-e\\e3-drift\\coverage-A-expanded",
+      "statuses": {
+        "L01": "covered",
+        "L02": "borderline",
+        "L03": "covered",
+        "L04": "covered",
+        "L05": "covered",
+        "L06": "covered",
+        "L07": "covered",
+        "L08": "covered",
+        "L09": "covered",
+        "L10": "covered",
+        "L11": "covered",
+        "L12": "covered",
+        "L13": "borderline",
+        "L14": "uncovered",
+        "L15": "covered",
+        "L16": "covered",
+        "L17": "covered",
+        "L18": "covered",
+        "L19": "covered",
+        "L20": "borderline",
+        "L21": "uncovered",
+        "L22": "borderline",
+        "L23": "borderline",
+        "L24": "borderline",
+        "L25": "borderline",
+        "L26": "borderline",
+        "L27": "borderline",
+        "L28": "covered",
+        "L29": "uncovered",
+        "L30": "borderline",
+        "L31": "covered",
+        "L32": "borderline",
+        "L33": "borderline",
+        "L34": "borderline",
+        "L35": "covered",
+        "L36": "covered",
+        "L37": "uncovered",
+        "L38": "borderline",
+        "L39": "covered",
+        "L40": "covered"
+      }
+    },
+    {
+      "label": "B, expanded golden (48 questions)",
+      "index": "B",
+      "golden_questions": 48,
+      "golden_file": "eval\\golden.jsonl",
+      "queries": 40,
+      "covered": 35,
+      "borderline": 4,
+      "uncovered": 1,
+      "coverage": 0.875,
+      "target_met": true,
+      "report": "eval\\results\\part-e\\coverage-B-expanded",
+      "statuses": {
+        "L01": "covered",
+        "L02": "borderline",
+        "L03": "covered",
+        "L04": "covered",
+        "L05": "covered",
+        "L06": "covered",
+        "L07": "covered",
+        "L08": "covered",
+        "L09": "covered",
+        "L10": "covered",
+        "L11": "covered",
+        "L12": "covered",
+        "L13": "borderline",
+        "L14": "covered",
+        "L15": "covered",
+        "L16": "covered",
+        "L17": "covered",
+        "L18": "covered",
+        "L19": "covered",
+        "L20": "covered",
+        "L21": "covered",
+        "L22": "covered",
+        "L23": "borderline",
+        "L24": "covered",
+        "L25": "covered",
+        "L26": "covered",
+        "L27": "covered",
+        "L28": "covered",
+        "L29": "covered",
+        "L30": "covered",
+        "L31": "covered",
+        "L32": "covered",
+        "L33": "covered",
+        "L34": "covered",
+        "L35": "covered",
+        "L36": "covered",
+        "L37": "uncovered",
+        "L38": "borderline",
+        "L39": "covered",
+        "L40": "covered"
+      }
+    }
+  ],
+  "retrieval": {
+    "matched_answerable": 21,
+    "batch_a": {
+      "questions": 21,
+      "clean": {
+        "recall@3": 0.9048,
+        "recall@5": 0.9048,
+        "mrr": 0.7434,
+        "ndcg@5": 0.7817
+      },
+      "noisy": {
+        "recall@3": 0.9048,
+        "recall@5": 0.9524,
+        "mrr": 0.7397,
+        "ndcg@5": 0.7939
+      }
+    },
+    "batch_b": {
+      "questions": 21,
+      "clean": {
+        "recall@3": 0.9048,
+        "recall@5": 0.9048,
+        "mrr": 0.7434,
+        "ndcg@5": 0.7817
+      },
+      "noisy": {
+        "recall@3": 0.9048,
+        "recall@5": 0.9524,
+        "mrr": 0.7397,
+        "ndcg@5": 0.7939
+      }
+    },
+    "changes": [
+      {
+        "id": "q01",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q02",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "reciprocal_rank": 0.1111,
+          "ndcg@5": 0.0
+        },
+        "clean_b": {
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "reciprocal_rank": 0.1111,
+          "ndcg@5": 0.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q03",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q04",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q05",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q06",
+        "answerable": true,
+        "top5_changed": true,
+        "order_only": false,
+        "entered_from_added_documents": [
+          "examination-appeals-procedure-2026-md-0003"
+        ],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q07",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q08",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q09",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q10",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q11",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q12",
+        "answerable": true,
+        "top5_changed": true,
+        "order_only": false,
+        "entered_from_added_documents": [
+          "hostel-residence-policy-2026-html-0002",
+          "student-affairs-faq-2026-md-0004",
+          "student-affairs-faq-2026-md-0002"
+        ],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q13",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q14",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q15",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q16",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 0.5,
+          "ndcg@5": 0.6309
+        },
+        "score_changed": false
+      },
+      {
+        "id": "q19",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "s10",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "s11",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "s12",
+        "answerable": false,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": null,
+        "clean_b": null,
+        "score_changed": false
+      },
+      {
+        "id": "s13",
+        "answerable": false,
+        "top5_changed": true,
+        "order_only": false,
+        "entered_from_added_documents": [
+          "library-borrowing-rules-2026-pdf-0002"
+        ],
+        "entered_other": [],
+        "clean_a": null,
+        "clean_b": null,
+        "score_changed": false
+      },
+      {
+        "id": "s14",
+        "answerable": false,
+        "top5_changed": true,
+        "order_only": false,
+        "entered_from_added_documents": [
+          "hostel-residence-policy-2026-html-0002"
+        ],
+        "entered_other": [],
+        "clean_a": null,
+        "clean_b": null,
+        "score_changed": false
+      },
+      {
+        "id": "h06",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg@5": 0.0
+        },
+        "clean_b": {
+          "recall@3": 0.0,
+          "recall@5": 0.0,
+          "reciprocal_rank": 0.0,
+          "ndcg@5": 0.0
+        },
+        "score_changed": false
+      },
+      {
+        "id": "h07",
+        "answerable": true,
+        "top5_changed": false,
+        "order_only": false,
+        "entered_from_added_documents": [],
+        "entered_other": [],
+        "clean_a": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "clean_b": {
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "reciprocal_rank": 1.0,
+          "ndcg@5": 1.0
+        },
+        "score_changed": false
+      }
+    ],
+    "a_run": "eval\\results\\part-e\\e3-drift\\b2b3-A\\suite-20261129T122101Z-A-seed42\\run-1\\component-per-question.jsonl",
+    "b_run": "eval\\results\\part-b\\suite-20261129T094421Z-B-seed42\\run-1\\component-per-question.jsonl"
+  }
+}

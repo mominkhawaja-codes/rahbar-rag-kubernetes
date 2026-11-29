@@ -1,0 +1,33 @@
+{
+  "model": "nomic-embed-text",
+  "threshold": 0.7,
+  "borderline_floor": 0.6,
+  "paraphrase_pairs": {
+    "n": 17,
+    "min": 0.7264,
+    "max": 0.9701,
+    "below_threshold": 0
+  },
+  "unrelated_pairs": {
+    "n": 16,
+    "min": 0.3353,
+    "max": 0.5704,
+    "at_or_above_threshold": 0
+  },
+  "near_miss_pairs": {
+    "n": 12,
+    "min": 0.6197,
+    "max": 0.9957,
+    "at_or_above_threshold": 11,
+    "note": "same topic, different answer (a number, direction or negation): no cosine threshold separates these from paraphrases"
+  },
+  "sources": {
+    "paraphrase_unrelated": "eval/embedding_pairs.yaml (10 paraphrase pairs from Assignment 02, the rest AI-drafted and unreviewed)",
+    "near_miss": "eval/cache_pairs.yaml (Assignment 02)"
+  },
+  "threshold_between_groups": true,
+  "margins": {
+    "above_highest_unrelated": 0.1296,
+    "below_lowest_paraphrase": 0.0264
+  }
+}

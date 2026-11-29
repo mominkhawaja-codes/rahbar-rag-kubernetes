@@ -1,0 +1,26 @@
+# Query-coverage settings (Assignment 03, E2). Read by eval/coverage.py.
+# The threshold was fixed from the Part B pair evidence BEFORE any live query was scored; it must not
+# be changed to move a result. Method and numbers: docs/COVERAGE-DRIFT.md and `coverage.py calibrate`.
+version: 1
+
+model: nomic-embed-text            # the model the API uses; the query prefix is applied to both sides
+
+# A query is covered when its best golden question scores at least this cosine similarity.
+# Rule: the largest multiple of 0.05 that does not exceed the lowest labelled paraphrase pair
+# (0.7264), which also lies far above every different-topic pair (highest 0.5704).
+similarity_threshold: 0.70
+
+# Scores from here up to the threshold are reported as "borderline" for a human to judge. They are NOT
+# counted as covered. 0.60 sits just above the highest different-topic pair.
+borderline_floor: 0.60
+
+# The assignment says a gap is flagged when under 85 percent of the queries reach the score. We read that as
+# the coverage TARGET (the share of queries that must be covered), separate from the similarity threshold.
+coverage_target: 0.85
+
+# Shape of the query set (E1): at least 40 live queries, about 28 intended covered and at least 12 uncovered.
+min_queries: 40
+intended_covered_range: [26, 30]
+min_intended_uncovered: 12
+
+top_n: 3                           # nearest golden questions recorded per query
