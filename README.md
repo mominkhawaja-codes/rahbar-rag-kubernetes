@@ -245,6 +245,29 @@ make dry-run        # extract, clean and chunk the real corpus; prints statistic
 make check          # the submission checker
 ```
 
+## Assignment 03: RAGOps (Parts A to F)
+
+Assignment 03 adds a data-management and evaluation layer to RAHBAR. The Assignment 02 instructions above are
+unchanged. Parts A to E run natively on Windows (Python 3.12, `.venv`) and their results are committed; **Part F
+(Kubernetes) is Rafay's integration and is not yet verified**, see the last row. Commands are from the repository root.
+Details: `docs/EVALUATION.md`, `docs/RELEASE-GATE.md`, `docs/COVERAGE-DRIFT.md`, `docs/D5-ANALYSIS.md`, `docs/PIPELINE.md`.
+
+| Part | What | Command | Results |
+| --- | --- | --- | --- |
+| A1, A2 | Verification, quarantine, incremental update, supersession, restore; Batch A then Batch B | `bash scripts/a3_batch_validation.sh /e/rahbar-a3-work` (needs Ollama, Tesseract, Poppler, a Chroma 1.0.12 binary and `corpus/raw/`); the indexer alone: `cd indexer && python -m pipeline.run` (`--verify-only` for the report only; `--restore FILE`, `--archive FILE`) | `eval/results/a3-batch-validation/` |
+| B1 | Golden set (48 questions, human and synthetic, reviewed) | `python eval/golden_tool.py validate` (`add`, `review`, `pages`, `evidence`) | `eval/golden.jsonl` |
+| B2 to B4 | Embedding, retrieval and end-to-end levels, seeded, twice | `.\.venv\Scripts\python.exe scripts\run_part_b_native.py --index B --levels module,component,e2e --seed 42 --repeat 2` (asks for the Groq key at a hidden prompt); without the key: `--levels module,component` | `eval/results/part-b/` |
+| C1, C2 | One change (`top_k`) and the release gate | `... run_part_b_native.py --index B --levels component --seed 42 --top-k 4 --results-dir eval/results/part-c/<name>`, then `python eval/release_gate.py --config eval/release-gate.yaml --baseline <results.json> ... --candidate <results.json> ... --report <report.json>` (exit 0 PASS, 1 FAIL, 2 ERROR) | `eval/results/part-c/` (`gate/gate-topk4.json` PASS, `gate-topk1.json` FAIL) |
+| D1 to D5 | Traces, trace tool, metrics, guardrail log, root cause | `python eval/tools/trace_show.py <trace id> --dir <TRACE_DIR>`; `python eval/tools/trace_summary.py --dir <TRACE_DIR> --last 1h` | `traces/`, `eval/results/d-observability*/`, `docs/D5-ANALYSIS.md` |
+| E1 to E4 | Query coverage and drift | `python eval/coverage.py validate --require-reviewed`, `calibrate`, `score --index B --require-reviewed --out-dir <dir>` (exit 0 target met, 1 below, 2 invalid); `python eval/e3_drift.py --out-dir eval/results/part-e/e3-drift` | `eval/results/part-e/` |
+| F2, F3 (evaluation Job) | The suite and the gate as a Job | image `eval/Dockerfile`, entrypoint `eval/job.py run` / `gate`; see `docs/EVALUATION-JOB.md` | **pending: not built or run in a cluster** |
+| F1, F4, F5, jobs, rollout, rollback | Deployments, ingestion Jobs, CronJob, rolling update, `rollout undo`, resources | Rafay's `k8s/` and `k8s/README.md` on branch `feature/assignment-03-k8s-integration` | **pending Rafay's integration** |
+
+Notes: the Part B and C results are on the 38 B-applicable questions of the frozen file
+`eval/results/part-e/e3-drift/golden-pre-e4.jsonl`; `eval/golden.jsonl` now has 48 for index B (Part E added ten).
+A release-gate comparison uses one golden set on both sides. Part A, D and E need Ollama with `nomic-embed-text`;
+only the end-to-end level (B4) needs the Groq key, passed at a hidden prompt and never written.
+
 ## API
 
 | Method | Path | Purpose |

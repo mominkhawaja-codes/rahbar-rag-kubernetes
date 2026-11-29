@@ -406,3 +406,18 @@ def test_top_k_flag_is_validated_and_defaults_to_none() -> None:
     assert run_suite.parse(["--index", "B", "--top-k", "4"]).top_k == 4
     with pytest.raises(SystemExit):
         run_suite.parse(["--index", "B", "--top-k", "0"])
+
+
+def test_index_conflict_between_the_api_and_the_measured_collection_is_a_problem() -> None:
+    trace = {"collection": {"index_id": "api111", "chunks": 642, "built_at": "t"}}
+    assert "api111" in run_suite.index_conflict("chroma222", [trace])
+    assert run_suite.index_conflict("api111", [trace]) is None
+    assert run_suite.index_conflict(None, [trace]) is None            # no component level: nothing to compare
+    assert run_suite.index_conflict("chroma222", []) is None          # no traces: unknown, not a conflict
+
+
+def test_a_baked_commit_is_used_when_there_is_no_git_checkout(monkeypatch) -> None:
+    monkeypatch.setenv("GIT_COMMIT", "abc1234")
+    assert run_suite.git_commit() == "abc1234"
+    monkeypatch.setenv("GIT_COMMIT", "unknown")
+    assert run_suite.git_commit() != "unknown"

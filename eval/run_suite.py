@@ -89,6 +89,9 @@ def parse(argv: list[str] | None = None) -> argparse.Namespace:
 
 
 def git_commit() -> str | None:
+    baked = os.environ.get("GIT_COMMIT")           # set in the evaluator image, which has no .git
+    if baked and baked != "unknown":
+        return baked
     try:
         return subprocess.run(["git", "rev-parse", "HEAD"], cwd=REPO, capture_output=True,
                               text=True, timeout=10).stdout.strip() or None
@@ -114,6 +117,17 @@ def observed_top_k(traces: Any) -> list[int]:
         if isinstance(k, int):
             seen.add(k)
     return sorted(seen)
+
+
+def index_conflict(measured_index_id: str | None, traces: list[dict]) -> str | None:
+    """A problem text when the API's traces name a different index from the Chroma collection measured at the
+    component or module level (the two levels must look at the same collection); None when they agree or
+    either side is unknown."""
+    recorded = trace_index_identity(traces)
+    if measured_index_id and recorded and recorded["index_id"] != measured_index_id:
+        return (f"the API answered from index {recorded['index_id']} but the Chroma collection measured at the "
+                f"component level is {measured_index_id}: they must be the same collection")
+    return None
 
 
 def trace_index_identity(traces: list[dict]) -> dict[str, Any] | None:
@@ -199,6 +213,9 @@ def run_once(args: argparse.Namespace, rows: list[dict], run_id: str, run_dir: P
         e2e["top_k_observed"] = observed
         e2e["passages_retrieved_per_request"] = sorted(
             {len((t.get("retrieval") or {}).get("results") or []) for t in (traces or {}).values()})
+        conflict = index_conflict(index_id if collection is not None else None, list((traces or {}).values()))
+        if conflict:
+            problems.append(conflict)
         if args.top_k is not None and traces and observed != [args.top_k]:
             problems.append(f"the API's traces report top_k {observed}, not the requested {args.top_k}: "
                             "start the API with TOP_K set to the value under test")
