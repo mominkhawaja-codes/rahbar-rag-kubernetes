@@ -1,0 +1,9 @@
+
+[kubectl top pod -l job-name=indexer --containers]
+No resources found in rahbar-a3 namespace.
+
+[kubectl top pod -l job-name=a3-retrieval-k5-01 --containers]
+error: Metrics not available for pod rahbar-a3/a3-retrieval-k5-01-wrflx, age: 1h30m11.0088274s
+
+[kubectl top pod -l job-name=a3-hosted-reference-k5 --containers]
+error: Metrics not available for pod rahbar-a3/a3-hosted-reference-k5-gt45n, age: 35m56.2479286s

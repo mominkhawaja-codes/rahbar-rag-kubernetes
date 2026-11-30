@@ -1,0 +1,153 @@
+[
+    {
+        "resource":  "deployment/a3-cache-api",
+        "containers":  [
+                           {
+                               "name":  "api",
+                               "resources":  {
+                                                 "limits":  {
+                                                                "cpu":  "500m",
+                                                                "memory":  "512Mi"
+                                                            },
+                                                 "requests":  {
+                                                                  "cpu":  "200m",
+                                                                  "memory":  "192Mi"
+                                                              }
+                                             }
+                           }
+                       ],
+        "mounts":  [
+                       {
+                           "name":  "traces",
+                           "claim":  "a3-traces",
+                           "readOnly":  null
+                       }
+                   ]
+    },
+    {
+        "resource":  "deployment/a3-cache-api-candidate",
+        "containers":  [
+                           {
+                               "name":  "api",
+                               "resources":  {
+                                                 "limits":  {
+                                                                "cpu":  "500m",
+                                                                "memory":  "512Mi"
+                                                            },
+                                                 "requests":  {
+                                                                  "cpu":  "200m",
+                                                                  "memory":  "192Mi"
+                                                              }
+                                             }
+                           }
+                       ],
+        "mounts":  [
+                       {
+                           "name":  "traces",
+                           "claim":  "a3-traces-candidate",
+                           "readOnly":  null
+                       }
+                   ]
+    },
+    {
+        "resource":  "statefulset/chroma",
+        "containers":  [
+                           {
+                               "name":  "chroma",
+                               "resources":  {
+                                                 "limits":  {
+                                                                "cpu":  "1",
+                                                                "memory":  "1Gi"
+                                                            },
+                                                 "requests":  {
+                                                                  "cpu":  "100m",
+                                                                  "memory":  "256Mi"
+                                                              }
+                                             }
+                           }
+                       ],
+        "mounts":  [
+
+                   ]
+    },
+    {
+        "resource":  "job/indexer",
+        "containers":  [
+                           {
+                               "name":  "indexer",
+                               "resources":  {
+                                                 "limits":  {
+                                                                "cpu":  "1",
+                                                                "memory":  "1536Mi"
+                                                            },
+                                                 "requests":  {
+                                                                  "cpu":  "250m",
+                                                                  "memory":  "512Mi"
+                                                              }
+                                             }
+                           }
+                       ],
+        "mounts":  [
+                       {
+                           "name":  "ragops-data",
+                           "claim":  "ragops-data",
+                           "readOnly":  null
+                       }
+                   ]
+    },
+    {
+        "resource":  "cronjob/reindex",
+        "containers":  [
+                           {
+                               "name":  "indexer",
+                               "resources":  {
+                                                 "limits":  {
+                                                                "cpu":  "1",
+                                                                "memory":  "1536Mi"
+                                                            },
+                                                 "requests":  {
+                                                                  "cpu":  "250m",
+                                                                  "memory":  "512Mi"
+                                                              }
+                                             }
+                           }
+                       ],
+        "mounts":  [
+                       {
+                           "name":  "ragops-data",
+                           "claim":  "ragops-data",
+                           "readOnly":  null
+                       }
+                   ]
+    },
+    {
+        "resource":  "job/a3-hosted-reference-k5",
+        "containers":  [
+                           {
+                               "name":  "evaluator",
+                               "resources":  {
+                                                 "limits":  {
+                                                                "cpu":  "500m",
+                                                                "memory":  "512Mi"
+                                                            },
+                                                 "requests":  {
+                                                                  "cpu":  "100m",
+                                                                  "memory":  "128Mi"
+                                                              }
+                                             }
+                           }
+                       ],
+        "mounts":  [
+                       {
+                           "name":  "results",
+                           "claim":  "a3-eval-results",
+                           "readOnly":  null
+                       },
+                       {
+                           "name":  "traces",
+                           "claim":  "a3-traces-candidate-k5",
+                           "readOnly":  true
+                       }
+                   ]
+    }
+]

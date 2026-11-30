@@ -1,0 +1,336 @@
+{
+    "gate":  "release-gate",
+    "gate_version":  1,
+    "decision":  "PASS",
+    "exit_code":  0,
+    "generated_at":  "2026-11-30T17:41:16.309980+00:00",
+    "config":  {
+                   "path":  "/etc/rahbar/release-gate/release-gate.yaml",
+                   "sha256":  "bd63c2b42d26954a1e0d08ded40cfa03ce7a7ba8cde727b394bab1ae6b8d3405",
+                   "rules":  [
+                                 {
+                                     "id":  "recall_at_5",
+                                     "level":  "component",
+                                     "metric":  "clean.recall@5",
+                                     "rule":  "max_drop",
+                                     "value":  0.04,
+                                     "why":  "The assignment\u0027s own example. With 35 answerable questions one lost question is 0.029, so in practice no question may be lost."
+                                 },
+                                 {
+                                     "id":  "recall_at_5_with_typos",
+                                     "level":  "component",
+                                     "metric":  "noisy.recall@5",
+                                     "rule":  "max_drop",
+                                     "value":  0.05,
+                                     "why":  "Looser than the clean rule because typo runs are noisier; still stops a candidate that loses two questions under noise."
+                                 },
+                                 {
+                                     "id":  "mrr",
+                                     "level":  "component",
+                                     "metric":  "clean.mrr",
+                                     "rule":  "max_drop",
+                                     "value":  0.05,
+                                     "why":  "Rank quality must not slip even when recall@5 holds; Part B MRR is 0.82, so 0.05 is about 6 percent."
+                                 },
+                                 {
+                                     "id":  "grounded_answer_rate",
+                                     "level":  "e2e",
+                                     "metric":  "grounded_answer_rate",
+                                     "rule":  "max_drop",
+                                     "value":  0.05,
+                                     "why":  "Baseline 0.8286 (29 of 35). One extra failed answer is 0.029, two is 0.057, so at most one more answerable question may go unanswered."
+                                 },
+                                 {
+                                     "id":  "abstention_correctness",
+                                     "level":  "e2e",
+                                     "metric":  "abstention_correctness",
+                                     "rule":  "max_drop",
+                                     "value":  0.0,
+                                     "why":  "The assignment requires it not to fall below the baseline. Baseline 1.0 on the 3 unanswerable questions; any wrong answer to an unanswerable question blocks the release."
+                                 },
+                                 {
+                                     "id":  "faithful_rate",
+                                     "level":  "e2e",
+                                     "metric":  "faithfulness.faithful_rate",
+                                     "rule":  "min",
+                                     "value":  0.9,
+                                     "why":  "Baseline 29 of 29 by the rule-based proxy. 0.90 allows 2 of 29 answers to be only \"uncertain\" while a single unsupported sentence is caught by the next rule. The proxy is coarse (docs/EVALUATION.md), so the floor is not set at 1.0."
+                                 },
+                                 {
+                                     "id":  "unfaithful_rate",
+                                     "level":  "e2e",
+                                     "metric":  "faithfulness.unfaithful_rate",
+                                     "rule":  "max",
+                                     "value":  0.05,
+                                     "why":  "At most 1 unsupported answer in 29 (0.034). Baseline 0.0."
+                                 },
+                                 {
+                                     "id":  "citation_rejection_rate",
+                                     "level":  "e2e",
+                                     "metric":  "citation_rejection_rate",
+                                     "rule":  "max_increase",
+                                     "value":  0.05,
+                                     "why":  "citation_failed / (answered + citation_failed); baseline 5 of 34 = 0.147. Citation validity stays 1.0 even when answers are rejected (rejected answers carry no citations), so rejections are gated on their own."
+                                 },
+                                 {
+                                     "id":  "latency_p95_seconds",
+                                     "level":  "e2e",
+                                     "metric":  "latency_seconds.p95",
+                                     "rule":  "max",
+                                     "value":  3.5,
+                                     "why":  "Baseline p95 2.19 s on a cold run (hosted Groq, 31 s request spacing). 3.5 s is about 1.6 times that, a margin for provider load without accepting a visibly slower service."
+                                 },
+                                 {
+                                     "id":  "embedding_gap",
+                                     "level":  "module",
+                                     "metric":  "pairs.gap",
+                                     "rule":  "max_drop",
+                                     "value":  0.01,
+                                     "why":  "Paraphrase minus unrelated cosine (baseline 0.3798): the embedding must still separate the two."
+                                 },
+                                 {
+                                     "id":  "embedding_determinism",
+                                     "level":  "module",
+                                     "metric":  "determinism.max_abs_difference",
+                                     "rule":  "max",
+                                     "value":  1E-06,
+                                     "why":  "The same text embedded twice must give the same vector (baseline 0.0)."
+                                 }
+                             ]
+               },
+    "baseline":  {
+                     "files":  [
+                                   {
+                                       "path":  "/tmp/synthetic-gate-results/baseline/synthetic-suite/run-1/results.json",
+                                       "sha256":  "07e878236d2be6565e3b38a4ef5d4b1ec59d242955719e82c84d15830a34e378",
+                                       "levels":  [
+                                                      "module",
+                                                      "component",
+                                                      "e2e"
+                                                  ],
+                                       "run_id":  "synthetic-offline-baseline"
+                                   }
+                               ],
+                     "level_sources":  {
+                                           "module":  "/tmp/synthetic-gate-results/baseline/synthetic-suite/run-1/results.json",
+                                           "component":  "/tmp/synthetic-gate-results/baseline/synthetic-suite/run-1/results.json",
+                                           "e2e":  "/tmp/synthetic-gate-results/baseline/synthetic-suite/run-1/results.json"
+                                       },
+                     "settings":  {
+                                      "seed":  42,
+                                      "embedding_model":  "synthetic-embedding-metadata",
+                                      "index_id":  "synthetic-no-collection",
+                                      "top_k":  5,
+                                      "questions":  1
+                                  }
+                 },
+    "candidate":  {
+                      "files":  [
+                                    {
+                                        "path":  "/tmp/synthetic-gate-results/candidate-recall-drop/synthetic-suite/run-1/results.json",
+                                        "sha256":  "108a5b9dbbac05c314394ec169c7fe855146e11523825fc7a0e2311c8d561965",
+                                        "levels":  [
+                                                       "module",
+                                                       "component",
+                                                       "e2e"
+                                                   ],
+                                        "run_id":  "synthetic-offline-candidate-recall-drop"
+                                    }
+                                ],
+                      "level_sources":  {
+                                            "module":  "/tmp/synthetic-gate-results/candidate-recall-drop/synthetic-suite/run-1/results.json",
+                                            "component":  "/tmp/synthetic-gate-results/candidate-recall-drop/synthetic-suite/run-1/results.json",
+                                            "e2e":  "/tmp/synthetic-gate-results/candidate-recall-drop/synthetic-suite/run-1/results.json"
+                                        },
+                      "settings":  {
+                                       "seed":  42,
+                                       "embedding_model":  "synthetic-embedding-metadata",
+                                       "index_id":  "synthetic-no-collection",
+                                       "top_k":  4,
+                                       "questions":  1
+                                   }
+                  },
+    "checks":  [
+                   {
+                       "id":  "recall_at_5",
+                       "level":  "component",
+                       "metric":  "clean.recall@5",
+                       "rule":  "max_drop",
+                       "threshold":  0.04,
+                       "baseline":  0.94,
+                       "candidate":  0.91,
+                       "why":  "The assignment\u0027s own example. With 35 answerable questions one lost question is 0.029, so in practice no question may be lost.",
+                       "limit":  0.9,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 0.91 must be at least 0.9000 (baseline 0.94 minus 0.04)"
+                   },
+                   {
+                       "id":  "recall_at_5_with_typos",
+                       "level":  "component",
+                       "metric":  "noisy.recall@5",
+                       "rule":  "max_drop",
+                       "threshold":  0.05,
+                       "baseline":  0.9,
+                       "candidate":  0.9,
+                       "why":  "Looser than the clean rule because typo runs are noisier; still stops a candidate that loses two questions under noise.",
+                       "limit":  0.85,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 0.9 must be at least 0.8500 (baseline 0.9 minus 0.05)"
+                   },
+                   {
+                       "id":  "mrr",
+                       "level":  "component",
+                       "metric":  "clean.mrr",
+                       "rule":  "max_drop",
+                       "threshold":  0.05,
+                       "baseline":  0.8,
+                       "candidate":  0.8,
+                       "why":  "Rank quality must not slip even when recall@5 holds; Part B MRR is 0.82, so 0.05 is about 6 percent.",
+                       "limit":  0.75,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 0.8 must be at least 0.7500 (baseline 0.8 minus 0.05)"
+                   },
+                   {
+                       "id":  "grounded_answer_rate",
+                       "level":  "e2e",
+                       "metric":  "grounded_answer_rate",
+                       "rule":  "max_drop",
+                       "threshold":  0.05,
+                       "baseline":  1.0,
+                       "candidate":  1.0,
+                       "why":  "Baseline 0.8286 (29 of 35). One extra failed answer is 0.029, two is 0.057, so at most one more answerable question may go unanswered.",
+                       "limit":  0.95,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 1 must be at least 0.9500 (baseline 1 minus 0.05)"
+                   },
+                   {
+                       "id":  "abstention_correctness",
+                       "level":  "e2e",
+                       "metric":  "abstention_correctness",
+                       "rule":  "max_drop",
+                       "threshold":  0.0,
+                       "baseline":  1.0,
+                       "candidate":  1.0,
+                       "why":  "The assignment requires it not to fall below the baseline. Baseline 1.0 on the 3 unanswerable questions; any wrong answer to an unanswerable question blocks the release.",
+                       "limit":  1.0,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 1 must be at least 1.0000 (baseline 1 minus 0)"
+                   },
+                   {
+                       "id":  "faithful_rate",
+                       "level":  "e2e",
+                       "metric":  "faithfulness.faithful_rate",
+                       "rule":  "min",
+                       "threshold":  0.9,
+                       "baseline":  1.0,
+                       "candidate":  1.0,
+                       "why":  "Baseline 29 of 29 by the rule-based proxy. 0.90 allows 2 of 29 answers to be only \"uncertain\" while a single unsupported sentence is caught by the next rule. The proxy is coarse (docs/EVALUATION.md), so the floor is not set at 1.0.",
+                       "limit":  0.9,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 1 must be at least 0.9"
+                   },
+                   {
+                       "id":  "unfaithful_rate",
+                       "level":  "e2e",
+                       "metric":  "faithfulness.unfaithful_rate",
+                       "rule":  "max",
+                       "threshold":  0.05,
+                       "baseline":  0.0,
+                       "candidate":  0.0,
+                       "why":  "At most 1 unsupported answer in 29 (0.034). Baseline 0.0.",
+                       "limit":  0.05,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 0 must be at most 0.05"
+                   },
+                   {
+                       "id":  "citation_rejection_rate",
+                       "level":  "e2e",
+                       "metric":  "citation_rejection_rate",
+                       "rule":  "max_increase",
+                       "threshold":  0.05,
+                       "baseline":  0.0,
+                       "candidate":  0.0,
+                       "why":  "citation_failed / (answered + citation_failed); baseline 5 of 34 = 0.147. Citation validity stays 1.0 even when answers are rejected (rejected answers carry no citations), so rejections are gated on their own.",
+                       "limit":  0.05,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 0 must be at most 0.0500 (baseline 0 plus 0.05)"
+                   },
+                   {
+                       "id":  "latency_p95_seconds",
+                       "level":  "e2e",
+                       "metric":  "latency_seconds.p95",
+                       "rule":  "max",
+                       "threshold":  3.5,
+                       "baseline":  1.0,
+                       "candidate":  1.0,
+                       "why":  "Baseline p95 2.19 s on a cold run (hosted Groq, 31 s request spacing). 3.5 s is about 1.6 times that, a margin for provider load without accepting a visibly slower service.",
+                       "limit":  3.5,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 1 must be at most 3.5"
+                   },
+                   {
+                       "id":  "embedding_gap",
+                       "level":  "module",
+                       "metric":  "pairs.gap",
+                       "rule":  "max_drop",
+                       "threshold":  0.01,
+                       "baseline":  0.4,
+                       "candidate":  0.4,
+                       "why":  "Paraphrase minus unrelated cosine (baseline 0.3798): the embedding must still separate the two.",
+                       "limit":  0.39,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 0.4 must be at least 0.3900 (baseline 0.4 minus 0.01)"
+                   },
+                   {
+                       "id":  "embedding_determinism",
+                       "level":  "module",
+                       "metric":  "determinism.max_abs_difference",
+                       "rule":  "max",
+                       "threshold":  1E-06,
+                       "baseline":  0.0,
+                       "candidate":  0.0,
+                       "why":  "The same text embedded twice must give the same vector (baseline 0.0).",
+                       "limit":  1E-06,
+                       "status":  "PASS",
+                       "passed":  true,
+                       "kind":  null,
+                       "reason":  "candidate 0 must be at most 1e-06"
+                   }
+               ],
+    "reused_levels":  [
+
+                      ],
+    "errors":  [
+
+               ],
+    "failed_rules":  [
+
+                     ],
+    "violated_rules":  [
+
+                       ],
+    "missing_evidence_rules":  [
+
+                               ],
+    "evidence_label":  "SYNTHETIC / OFFLINE DEMONSTRATION"
+}

@@ -1,0 +1,35 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+nameSuffix: -k4
+resources:
+  - ../a3-hosted-eval
+patches:
+  - target:
+      kind: Service
+    patch: |-
+      - op: add
+        path: /spec/selector/eval-top-k
+        value: "4"
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: add
+        path: /spec/selector/matchLabels/eval-top-k
+        value: "4"
+      - op: add
+        path: /spec/template/metadata/labels/eval-top-k
+        value: "4"
+  - target:
+      kind: Deployment
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: a3-cache-api
+      spec:
+        template:
+          spec:
+            containers:
+              - name: api
+                env:
+                  - {name: TOP_K, value: "4"}

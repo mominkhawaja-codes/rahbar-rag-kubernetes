@@ -1,0 +1,17 @@
+{
+    "evidence_label":  "SYNTHETIC / OFFLINE DEMONSTRATION",
+    "job":  "a3-synthetic-gate-after-edit",
+    "pod":  "a3-synthetic-gate-after-edit-wc2jr",
+    "job_condition":  "Complete",
+    "container_exit_code":  0,
+    "restarts":  0,
+    "decision":  "PASS",
+    "gate_exit_code":  0,
+    "checks":  11,
+    "failed_rules":  [
+
+                     ],
+    "config_sha256":  "bd63c2b42d26954a1e0d08ded40cfa03ce7a7ba8cde727b394bab1ae6b8d3405",
+    "baseline_sha256":  "07e878236d2be6565e3b38a4ef5d4b1ec59d242955719e82c84d15830a34e378",
+    "candidate_sha256":  "108a5b9dbbac05c314394ec169c7fe855146e11523825fc7a0e2311c8d561965"
+}

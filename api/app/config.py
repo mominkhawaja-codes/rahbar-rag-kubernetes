@@ -44,6 +44,7 @@ class Settings:
     ollama_num_threads: int = 0     # zero lets Ollama choose
     hosted_base_url: str = ""        # e.g. an OpenAI-compatible endpoint
     hosted_json_mode: str = "json_object"   # HOSTED_JSON_MODE: json_object | json_schema
+    hosted_single_attempt: bool = False    # opt in on isolated hosted evaluation APIs
     llm_api_key: str = field(default="", repr=False)   # from the Secret; never log it
     llm_timeout: float = 60.0        # Ollama shares this budget across validation attempts
     embed_timeout: float = 20.0      # EMBED_TIMEOUT seconds
@@ -85,6 +86,7 @@ def get_settings() -> Settings:
         ollama_num_threads=_int("OLLAMA_NUM_THREADS", 0),
         hosted_base_url=os.environ.get("HOSTED_BASE_URL", ""),
         hosted_json_mode=os.environ.get("HOSTED_JSON_MODE", "json_object"),
+        hosted_single_attempt=_bool("HOSTED_SINGLE_ATTEMPT", False),
         llm_api_key=os.environ.get("LLM_API_KEY", ""),
         llm_timeout=_float("LLM_TIMEOUT", 60.0),
         embed_timeout=_float("EMBED_TIMEOUT", 20.0),

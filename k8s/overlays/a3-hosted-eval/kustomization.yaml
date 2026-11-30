@@ -1,0 +1,31 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../a3-candidate
+images:
+  - {name: rahbar-api, newTag: a3-hosted-eval}
+patches:
+  - target:
+      kind: Service
+    patch: |-
+      - op: replace
+        path: /spec/selector/validation
+        value: part-c-hosted
+  - target:
+      kind: Deployment
+    patch: |-
+      - op: replace
+        path: /spec/selector/matchLabels/validation
+        value: part-c-hosted
+      - op: replace
+        path: /spec/template/metadata/labels/validation
+        value: part-c-hosted
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: HOSTED_SINGLE_ATTEMPT, value: "true"}
+  - target:
+      kind: NetworkPolicy
+    patch: |-
+      - op: replace
+        path: /spec/podSelector/matchLabels/validation
+        value: part-c-hosted

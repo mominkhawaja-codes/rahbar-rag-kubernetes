@@ -1,0 +1,54 @@
+UTC capture time 2026-11-30T16:53:47.8041027Z
+
+[Minikube API readiness]
+ok
+command_exit=0
+
+[Existing API deployments and Chroma]
+NAME                                     READY   UP-TO-DATE   AVAILABLE   AGE     CONTAINERS   IMAGES               SELECTOR
+deployment.apps/a3-cache-api             1/1     1            1           2d10h   api          rahbar-api:a3        app=api,validation=cache-invalidation
+deployment.apps/a3-cache-api-candidate   1/1     1            1           90m     api          rahbar-api:a3-eval   app=api,validation=part-c-candidate
+
+NAME                      READY   AGE     CONTAINERS   IMAGES
+statefulset.apps/chroma   1/1     2d20h   chroma       chromadb/chroma:1.0.12
+command_exit=0
+
+[Stable, candidate and Chroma endpoint pod identities]
+SERVICE         READY   POD                                      UID
+api             true    a3-cache-api-949b9684c-jhbh5             0a06593a-32cc-4c80-8ce8-a219ad81b857
+api-candidate   true    a3-cache-api-candidate-675587989-gd67v   c4b98919-7829-4e7e-a658-e8cdbcfa91fe
+chroma          true    chroma-0                                 f515e4f9-5d0b-4646-8872-a0a4d3fbac00
+command_exit=0
+
+[Persistent volume claims]
+NAME                     STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+a3-eval-results          Bound    pvc-4f63bca0-adb2-48c2-a173-a0347aa3f38a   128Mi      RWO            standard       <unset>                 90m
+a3-traces                Bound    pvc-2dd27490-8178-49b5-a361-950890da3323   128Mi      RWO            standard       <unset>                 2d7h
+a3-traces-candidate      Bound    pvc-6cd58251-61d2-4b8c-b403-122236d4284f   128Mi      RWO            standard       <unset>                 90m
+a3-traces-candidate-k4   Bound    pvc-d4bb8be1-2258-4c9a-a201-a14cf4b1c1d0   128Mi      RWO            standard       <unset>                 38m
+a3-traces-candidate-k5   Bound    pvc-0ba75e54-e38a-44cc-98b3-373e50229dfd   128Mi      RWO            standard       <unset>                 38m
+data-chroma-0            Bound    pvc-25e1741f-5038-492e-b4c1-c23b90f9f786   2Gi        RWO            standard       <unset>                 2d20h
+ragops-candidate-data    Bound    pvc-83077f04-56fc-4a81-a56c-10914f765118   1Gi        RWO            standard       <unset>                 107m
+ragops-data              Bound    pvc-9335c82e-c1f5-45af-848a-7aa5cfe48293   1Gi        RWO            standard       <unset>                 2d20h
+command_exit=0
+
+[Weekly ingestion CronJob]
+NAME      SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+reindex   0 3 * * 0   <none>     True      0        <none>          2d20h
+command_exit=0
+
+[Initial, recovered ingestion and evaluator Jobs]
+NAME                       ACTIVE   SUCCEEDED   FAILED   DEADLINE
+indexer                    <none>   <none>      1        3600
+a3-cache-index-change-01   <none>   1           <none>   3600
+candidate-index-01         <none>   1           <none>   300
+a3-retrieval-k5-01         <none>   1           <none>   420
+a3-hosted-reference-k5     <none>   <none>      1        <none>
+command_exit=0
+
+[Final endpoint identities, compared to initial snapshot]
+SERVICE         READY   POD                                      UID
+api             true    a3-cache-api-949b9684c-jhbh5             0a06593a-32cc-4c80-8ce8-a219ad81b857
+api-candidate   true    a3-cache-api-candidate-675587989-gd67v   c4b98919-7829-4e7e-a658-e8cdbcfa91fe
+chroma          true    chroma-0                                 f515e4f9-5d0b-4646-8872-a0a4d3fbac00
+All three Ready endpoints retained their original pod UIDs.

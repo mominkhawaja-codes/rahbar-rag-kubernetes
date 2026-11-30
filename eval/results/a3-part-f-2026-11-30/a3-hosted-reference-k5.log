@@ -1,0 +1,95 @@
+MET     questions in total: 40 of 25  (5 of these are synthetic candidates still pending review)
+MET     answerable, with document and page: 34 of 15  (35 answerable; pages checked against the source by a person: 0; 4 of these are synthetic candidates still pending review)
+MET     unanswerable (correct behaviour is to abstain): 5 of 5  (1 of these are synthetic candidates still pending review)
+MET     hard (paraphrased, several chunks, or Batch B): 11 of 5  (4 of these are synthetic candidates still pending review)
+PENDING Batch B coverage (evidence in a Batch B document): 0 of 1
+MET     written by hand by the group (origin human): 8 of 8
+MET     synthetic questions reviewed by hand: 8 of 8  (13 synthetic; pending review: 5)
+INFO    origin not recorded (neither human nor synthetic): 19  labelled only by someone who knows who wrote them
+
+=== run 1 of 1: b261130t1624-b-r1 (module, component, e2e)
+  e2e q01      2.05s answered
+  e2e q02      1.90s abstained
+  e2e q03      2.07s answered
+  e2e q04      4.56s answered
+  e2e q05      1.93s answered
+  e2e q06      1.78s answered
+  e2e q07      1.58s answered
+  e2e q08      2.67s answered
+  e2e q09      1.76s answered
+  e2e q10      2.14s citation_failed
+  e2e q11      1.99s answered
+  e2e q12      2.55s citation_failed
+  e2e q13      2.11s citation_failed
+  e2e q14      1.74s answered
+  e2e q15      1.57s answered
+  e2e q16      1.59s answered
+  e2e q19      6.19s citation_failed
+  e2e s01      1.74s answered
+  e2e s02      1.97s citation_failed
+  e2e s03      1.20s answered
+  e2e s04      2.54s answered
+  e2e s05      1.42s answered
+  e2e s07      1.84s answered
+  e2e s08      2.87s answered
+  e2e s09      2.96s answered
+  e2e s10     24.89s HTTPStatusError: Server error '503 Servi
+  e2e s11      3.60s citation_failed
+  e2e s12      1.23s abstained
+  e2e s13      1.48s abstained
+  e2e s14      1.85s abstained
+  e2e h01      2.41s answered
+  e2e h02      2.25s answered
+  e2e h03      1.52s answered
+  e2e h04      2.17s answered
+  e2e h05      1.35s answered
+  e2e h06      1.38s answered
+  e2e h07      2.49s answered
+  e2e h08      1.77s answered
+PROBLEM: 1 e2e request(s) failed: ['s10']
+
+results: /data/results/hosted-30dc6f07e968-k5/suite-20261130T162404Z-B-seed42
+# Part B evaluation: b261130t1624-b-r1
+
+- Data kind: **real**  (generation by ['hosted'])
+- Index: B  collection `rahbar-a3-candidate`  index_id `30dc6f07e968`
+- Seed: 42   levels: module, component, e2e
+- Golden set: eval/golden/golden-pre-e4.jsonl, 38 questions for this index (human 8, synthetic 13 of which reviewed 8, origin not recorded 17)
+
+| Metric | Value |
+| --- | --- |
+| B2 paraphrase pairs, mean cosine | 0.8605 |
+| B2 unrelated pairs, mean cosine | 0.4807 |
+| B2 similarity gap | 0.3798 |
+| B2 embedding ms per chunk (batched) | 676.16 |
+| B2 embedding ms per call (single chunk, p50) | 681.32 |
+| B2 determinism: max abs difference | 0.0 |
+| B3 recall@3 | 0.9429 |
+| B3 recall@5 | 0.9429 |
+| B3 MRR | 0.8143 |
+| B3 nDCG@5 | 0.8479 |
+| B3 recall@5 with typos | 0.9429 |
+| B3 MRR with typos | 0.7938 |
+| B3 nDCG@5 with typos | 0.8315 |
+| B4 grounded answer rate (answerable) | 0.7941 |
+| B4 expected answer found (answerable) | 0.6471 |
+| B4 citation validity | 1.0 |
+| B4 abstention correctness (unanswerable) | 1.0 |
+| B4 false abstention rate (answerable) | 0.2059 |
+| B4 faithful rate (proxy) | 1.0 |
+| B4 unfaithful rate (proxy) | 0.0 |
+| B4 latency p50 (s) | 1.926 |
+| B4 latency p95 (s) | 3.793 |
+
+| Stage | p50 ms | p95 ms | n |
+| --- | --- | --- | --- |
+| citation_check | 0.19 | 17.1 | 37 |
+| generation | 1367.12 | 1982.616 | 37 |
+| relevance_floor | 0.01 | 0.02 | 37 |
+| retrieval | 434.67 | 1363.86 | 37 |
+| total | 1831.08 | 4423.6915 | 38 |
+
+## Problems
+- 1 e2e request(s) failed: ['s10']
+
+run manifest: /data/results/hosted-30dc6f07e968-k5/run.json (exit code 1)

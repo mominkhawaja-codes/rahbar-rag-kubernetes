@@ -1,8 +1,7 @@
 # Evaluation Job handoff (Assignment 03, F2 and F3)
 
-For Rafay, who owns the cluster side. Everything below is written from the code in this repository.
-**Not verified on Kubernetes or in Docker:** the image has not been built, and no Job has been run. The
-Python behind it is covered by offline tests (`eval/tests/test_job.py`, `test_release_gate.py`, `test_suite.py`).
+The Kubernetes manifests wire up this handoff. The evaluator image build and a live Job run
+remain pending. The Python runner has offline test coverage (`eval/tests/test_job.py`, `test_release_gate.py`, `test_suite.py`).
 
 ## 1. What is delivered
 
@@ -36,15 +35,14 @@ configmap                          # prints the ConfigMap built from eval/releas
 Examples (one Job at a time; each `run` of the e2e level takes about 20 minutes: 38 hosted requests, one every 31 s):
 
 ```yaml
-args: ["run", "--label", "ref-k5",  "--top-k", "5"]          # baseline: stable settings
+args: ["run", "--label", "ref-k5",  "--top-k", "5"]          # reference: stable settings on the candidate collection
 args: ["run", "--label", "cand-k4", "--top-k", "4"]          # the candidate
 args: ["run", "--label", "cand-k1", "--top-k", "1", "--levels", "module,component"]   # retrieval-only candidate
 args: ["gate", "--baseline", "ref-k5", "--candidate", "cand-k4"]
 args: ["gate", "--baseline", "ref-k5", "--candidate", "cand-k4", "--report-name", "after-threshold-edit"]
 ```
 
-Environment (the manifest already provides `EVAL_API_URL`, `EVAL_RESULTS_DIR`, `EVAL_GATE_CONFIG_DIR`,
-`EMBED_MODEL`, `OLLAMA_URL`):
+The Job manifest provides these evaluation inputs:
 
 | Variable | Used by | Meaning |
 | --- | --- | --- |
@@ -86,13 +84,12 @@ Both the reference (stable settings) and the candidate API are started with the 
 `LLM_PROVIDER=hosted` (Groq `openai/gpt-oss-20b`, `HOSTED_JSON_MODE=json_schema`), `TEMPERATURE=0`, `LLM_SEED=42`,
 `CACHE_BACKEND=none` (the suite fails if any answer comes from the cache), `TOP_K=<N>`, `TRACE_DIR=<a volume>`.
 
-- **Traces must reach the evaluator.** Faithfulness, stage latency, the `top_k` check and the index identity all come
-  from the API's trace file. `k8s/overlays/a3-candidate` currently sets the candidate's `TRACE_DIR` to `""` (stdout only):
-  the candidate then needs a trace volume (a PVC the evaluator can also mount read-only, on the same node for a
-  ReadWriteOnce claim). Without it `run` exits 2 and, if forced, the gate would fail on missing faithfulness.
-- **The evaluator needs egress to Chroma** (`chroma`, TCP 8000) for the module and component levels. The
-  `a3-evaluator-egress` NetworkPolicy allows only the API pods and Ollama (11434); either add Chroma or run the e2e
-  level alone (then the gate cannot pass: component rules need component results).
+- **Traces reach the evaluator** through the `a3-traces-candidate` PVC.
+  The API writes to `/data/traces`, and the Job mounts it read-only at the
+  same path. Schedule both on the same Minikube node for this ReadWriteOnce
+  claim. Faithfulness, stage latency, `top_k`, and index identity use those files.
+- **Evaluator network access** covers `api-candidate` and Chroma on TCP 8000,
+  plus the existing Ollama endpoint for embedding measurements.
 - **Same collection for the two sides of a comparison** (section 5).
 
 ## 5. Index identity: why the native evidence does not carry over
@@ -128,8 +125,7 @@ is FAIL on retrieval, with the e2e rules reported as not evaluable.
 
 ## 6. The gate ConfigMap and the F2 demonstration
 
-Apply `eval/handoff/a3-release-gate.configmap.yaml` (namespace `rahbar-a3`; it replaces the empty `a3-release-gate` in
-`k8s/eval-job.yaml`). The key is `release-gate.yaml`, mounted read-only at `/etc/rahbar/release-gate`. The rules and
+Apply `eval/handoff/a3-release-gate.configmap.yaml` in namespace `rahbar-a3` before enabling a Job. The key is `release-gate.yaml`, mounted read-only at `/etc/rahbar/release-gate`. The rules and
 the reason for each value are in `eval/release-gate.yaml` and `docs/RELEASE-GATE.md`; they were fixed before the
 candidates were measured and were not tuned.
 
@@ -148,13 +144,28 @@ updates in the running pod after about a minute; creating a new Job after `kubec
 | failing | 1 | FAIL (`gate-topk1.json`) | recall@5, recall@5 with typos and MRR violated (0.6857); e2e not run |
 | not used | 3 | not gated | typo recall@5 dropped 0.0572 against a 0.05 limit |
 
-## 8. What only Rafay can do
+## 8. Controlled cluster validation
 
-- Build or load the image and set it, the `args` and the unique Job names in `k8s/eval-job.yaml` (keep the Job suspended
-  until the inputs are ready); apply the ConfigMap above.
-- Give the API under test the section 4 settings, a trace volume the evaluator can read, and the Chroma egress rule.
-- Build the candidate collection with the indexer Job (separate writable lake, state, quarantine, archive, report
-  paths) and check its document set, index id, embedding model and dimension (they are in every trace).
-- Run the Jobs one at a time, record the gate Job status, edit the ConfigMap for F2, set `maxUnavailable: 0`, promote,
-  `rollout undo`, and capture the trace afterwards; take the F5 resource samples from the evaluator pod.
-- Confirm that the evaluator runs as UID 10001 with a read-only root filesystem and that `/data/results` is writable.
+Follow the [Kubernetes guide](../k8s/README.md#f2-evaluation-job-and-f3-candidate-preparation)
+to build and load the images, prepare the separate candidate collection, and
+validate PVC permissions. The Job is suspended. Use the separate
+`a3-hosted-k5` and `a3-hosted-k4` overlays for hosted runs on the same
+frozen candidate index. Set the evaluator Service URL and trace claim for
+the matching overlay. The Job checks the live retrieval setting and
+single-attempt generation through `/readyz`, then reserves its fixed label
+on the results PVC before sending any questions. Keep those reservations
+to prevent a duplicate run. Record Job exits and PVC artifacts and collect
+F5 samples during the required Jobs.
+
+The example Jobs pin the verified candidate index through
+`EVAL_HOSTED_INDEX_ID`. On a fresh build, set this variable to the verified
+new index ID and use `hosted-<index-id>-k5` and `hosted-<index-id>-k4`.
+For a separately approved retry on the same index, use a fresh shared
+`EVAL_RESULTS_DIR` subdirectory for the comparison and gate so the existing
+run artifacts retain their reserved labels.
+
+The current evaluator image packages the frozen golden questions but omits
+`corpus/batch_b/_index.json`, which the B1 coverage report uses to recognize
+Batch B evidence. This explains the coverage warning in the Kubernetes
+retrieval log. An offline comparison against the repository manifest found
+15 Batch B-applicable frozen cases citing listed Batch B documents.

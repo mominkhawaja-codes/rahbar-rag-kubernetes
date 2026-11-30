@@ -349,91 +349,142 @@ multiple API replicas. Full tracing and evaluation can be configured separately.
 
 ## F2 evaluation Job and F3 candidate preparation
 
-These manifests are scaffolds for Part B/C integration. The evaluation Job
-is suspended, uses a sentinel image tag, and has a placeholder command that
-fails. The gate ConfigMap is empty. The candidate Deployment has zero
-replicas and a sentinel image tag. Enable them only after the actual Part B/C
-code, versioned artifacts, gate configuration, and candidate collection are ready.
+The evaluation Job is shipped suspended, and the candidate API starts at
+zero replicas. The [evaluator handoff](../docs/EVALUATION-JOB.md) defines the
+runner's inputs, output layout, and exit codes.
 
-### Evaluation Job
+### Prepare before the first cluster run
 
-`k8s/eval-job.yaml` declares `a3-eval`, the `a3-eval-results` results claim,
-the `a3-release-gate` ConfigMap, and NetworkPolicies for stable and candidate
-API access. The evaluator can also reach host Ollama for Part B embedding
-measurements. Only the Job mounts `/data/results` and the read-only gate
-directory `/etc/rahbar/release-gate`. The collector can read the resulting
-artifacts from the PVC after the pod exits.
+Use `kubectl kustomize k8s/overlays/a3-candidate` to render the candidate.
+It uses its own Service and `a3-traces-candidate` PVC. Build the merged
+API as `rahbar-api:a3-eval` with `api/Dockerfile` and the evaluator as
+`rahbar-eval:a3` with `eval/Dockerfile` from the repository root. Load both
+tags into the RAHBAR Minikube profile before starting either workload.
 
-Before creating a runnable Job, fill in a per-run copy with the actual
-evaluator image, command and arguments, and a unique Job name. The manifest
-provides `EVAL_API_URL`, `EVAL_RESULTS_DIR`, and `EVAL_GATE_CONFIG_DIR` for
-that wiring. Point the baseline run at `http://api` and the candidate run at
-`http://api-candidate`. Add the real C2 configuration file to the ConfigMap
-using the gate's schema and agreed thresholds. Leave the Job suspended until
-these inputs are set. Job pod templates are immutable after execution starts.
+Populate only `rahbar-a3-candidate` in a separate indexer Job using a
+read-only verified Batch B corpus snapshot copied into a separate writable
+lake. Use separate state, quarantine, archive, and report paths. Check its
+document set, index ID, embedding model, and dimensions. Keep the candidate
+collection frozen for all evaluation Jobs in a comparison.
 
-The Job process must save the timestamped result and the gate decision on the
-PVC, including on a gate failure. Use the actual suite and gate commands and
-propagate their exit status to the container. Compare matching evaluation
-conditions across baseline and candidate, including the cache policy. For F2,
-run again with one C2 threshold changed via the ConfigMap and retain both Job
-results and statuses. The indexer's verification thresholds serve a different
-purpose and stay in `rahbar-config`.
+### Candidate snapshot verification exception
 
-### Candidate and promotion
+The candidate at index `30dc6f07e968` matched all 642 Batch B chunk IDs,
+text hashes, metadata, and document versions. Exact vector fingerprint
+verification **failed for 72 vectors**. Across eight sampled mismatches,
+the largest coordinate difference was `1.49e-8` and the lowest cosine
+similarity was `0.9999999999999992`. The Chroma write log matched the export
+bytes for five sampled vectors, which points to precision changes in the
+cosine index. Four active-only retrieval probes returned the same top-five
+IDs in the same order. This exception permits a non-generative smoke test.
+The full evaluation and release-gate result remain pending.
 
-Inspect the candidate with `kubectl kustomize k8s/overlays/a3-candidate`.
-It reuses the A3 API template to render `a3-cache-api-candidate` and the
-`api-candidate` Service. Its selector, in-memory cache, and
-`rahbar-a3-candidate` collection are separate from the stable API. Candidate
-traces go to stdout. The stable API retains its trace PVC.
+### Deploy for controlled validation
 
-Once the selected Part C change is known, populate only
-`rahbar-a3-candidate`. Use the existing indexer in a separate Job with a
-read-only snapshot of the verified corpus and separate writable lake, state,
-quarantine, archive, and report paths. Pin `CHROMA_COLLECTION` on that writer
-and verify the candidate's document set, index ID, embedding model, and
-dimensions before starting the candidate API. Keep `rahbar-a3` and its state
-intact. Use the matching commit-SHA API image, loaded into Minikube or pulled
-from the existing CI registry as appropriate, in place of the sentinel tag.
+When approved for live validation, install the candidate overlay, apply
+`eval/handoff/a3-release-gate.configmap.yaml`, and apply `k8s/eval-job.yaml`.
+The latter installs the results PVC and network rules alongside the
+suspended Job. Start the candidate API only after its image, collection,
+and existing `rahbar-a3-hosted` Secret are ready. Verify Service readiness,
+non-root storage permissions, and PVC co-location on Minikube before
+enabling evaluation.
 
-Evaluate the candidate through its Service. Record a failed gate and leave
-the stable Deployment at its prior revision. For an approved candidate, first
-pin the stable image, collection, and embedding settings in the Deployment
-pod template or versioned ConfigMaps so a rollback can restore them. The
-current stable Deployment uses `Recreate`. Set a rolling strategy with
-`maxUnavailable: 0` for the controlled promotion, and verify capacity for
-one surge pod. Update the existing stable Deployment's image and index
-settings after approval and watch `kubectl rollout status`. Keep the previous
-collection and image available for the separate undo demonstration. Use
-`kubectl rollout undo` on the stable Deployment, then capture a fresh trace
-showing the restored collection and embedding version.
+### Run the reference, candidate, and gate
 
-### Integration handoff for Momin
+Both hosted runs read `rahbar-a3-candidate` at index `30dc6f07e968`.
+The `a3-hosted-k5` and `a3-hosted-k4` overlays use separate Services,
+Deployments, and trace PVCs. Both Deployments start at zero replicas.
+They set `HOSTED_SINGLE_ATTEMPT=true`, `CACHE_BACKEND=none`,
+`TEMPERATURE=0`, and `LLM_SEED=42`. The evaluator verifies the serving
+API's `/readyz` evaluation settings before asking any questions. It pins
+the frozen 38-question dataset and a minimum 31-second interval.
 
-- [ ] Supply the exact Part B command and arguments, Python dependencies,
-  required assets, and the build context or immutable evaluator image.
-- [ ] Identify the golden dataset and baseline result by repository path and
-  revision. Record the corpus snapshot and model pins used for the baseline.
-- [ ] Provide the result JSON schema and output naming pattern under
-  `/data/results`, including the gate decision artifact on rejection.
-- [ ] Specify the concurrency, minimum request interval, request timeout,
-  rate-limit retry behavior, and overall Job deadline.
-- [ ] Provide the Part C gate command, its baseline and candidate inputs,
-  and exit codes for pass, rejection, and execution error. Only a successful
-  gate may authorize promotion.
-- [ ] Supply the reviewed threshold filename, schema, names, units, and
-  approved values for the `a3-release-gate` ConfigMap. Identify one threshold
-  change that demonstrates the gate outcome changing.
-- [ ] Identify the passing and failing candidate revisions, the exact image,
-  collection and embedding pins, the evaluation acceptance conditions, and
-  the previous stable revision to retain for the promotion and undo demo.
+Build and load the hosted-evaluation images from the repository root:
 
-Agree on the candidate corpus snapshot and separate writable indexing paths,
-image loading or registry access, and any network or Secret access the runner
-needs beyond the two API Services and Ollama. Use one Job at a time on the
-single-node Minikube setup. Confirm the evaluator can run as UID/GID 10001,
-write only to the results claim and temporary directory, and retain results
-without filename collisions. Check capacity for the stable API surge pod before
-promotion. F5 still needs live CPU and memory samples from the evaluator and
-the next required indexer Job.
+```powershell
+docker build -t rahbar-api:a3-hosted-eval api
+docker build -f eval/Dockerfile -t rahbar-eval:a3-hosted-eval .
+minikube -p minikube image load rahbar-api:a3-hosted-eval
+minikube -p minikube image load rahbar-eval:a3-hosted-eval
+```
+
+Apply the two overlays and the evaluator network policies. On a fresh cluster
+the suspended evaluator scaffold can also be applied. If `a3-eval` already
+exists, leave it suspended and use the updated template for a fresh Job name.
+For each approved run scale only its Deployment
+(`a3-cache-api-candidate-k5` or `a3-cache-api-candidate-k4`) to one and wait
+for readiness.
+
+For each run or gate, copy the Job resource from `k8s/eval-job.yaml`, set
+a unique `metadata.name`, and replace `args` as below before creating it.
+Set `spec.suspend: false` only for the approved Job. Keep `backoffLimit: 0`
+and `restartPolicy: Never`. The hosted Job reserves the two labels below on
+the results PVC before execution. Leave the reservations in place even if a
+run fails. The k4 Job requires successful k5 evidence.
+
+| Step | `EVAL_API_URL` / trace claim | Job arguments |
+| --- | --- | --- |
+| Reference | `http://api-candidate-k5` / `a3-traces-candidate-k5` (scaffold defaults) | `["run", "--label", "hosted-30dc6f07e968-k5", "--top-k", "5"]` |
+| Candidate | `http://api-candidate-k4` / `a3-traces-candidate-k4` | `["run", "--label", "hosted-30dc6f07e968-k4", "--top-k", "4"]` |
+| Compare | Scaffold mounts can be retained | `["gate", "--baseline", "hosted-30dc6f07e968-k5", "--candidate", "hosted-30dc6f07e968-k4"]` |
+
+The evaluator mounts the candidate trace PVC read-only at `/data/traces`.
+It writes fresh run and gate reports to the `a3-eval-results` PVC at
+`/data/results`. The delivered C2 ConfigMap exposes `release-gate.yaml`
+read-only under `/etc/rahbar/release-gate`. The image entrypoint forwards
+gate exit codes directly: `0` for PASS, `1` for FAIL, and `2` for ERROR.
+Native results under `eval/results` remain historical evidence. The gate
+uses the fresh PVC results, checks index identity, and rejects a comparison
+with a different index ID.
+
+For F2, rerun the gate against the same PVC results with a new report name
+after an approved threshold edit. For F3, leave the stable Deployment at
+its prior revision if the gate rejects the candidate. Before a future
+promotion, pin the stable image, collection, and embedding settings in the
+pod template or versioned ConfigMaps. Enable a rolling strategy with
+`maxUnavailable: 0` and verify capacity for one surge pod. Keep the old
+image and collection available for `kubectl rollout undo` and confirm the
+restored pins in a fresh trace. Capture live evaluator and indexer Job
+resource samples for F5.
+
+### Isolated rollback demonstration
+
+Use a fresh deployment name or a fresh `rahbar-a3` namespace with the A3
+pipeline already deployed. The [rollout demo](demos/a3-rollout.yaml) uses
+local embeddings, stub generation, and read-only Chroma retrieval.
+
+```powershell
+Invoke-A3 create -f k8s/demos/a3-rollout.yaml
+$demo = 'deployment/a3-part-f-rag-rollout'
+Invoke-A3 rollout status $demo --timeout=110s
+Invoke-A3 set env $demo CHROMA_COLLECTION=rahbar-a3-part-f-intentionally-missing
+Invoke-A3 rollout status $demo --timeout=110s
+Invoke-A3 get endpointslice -l kubernetes.io/service-name=a3-part-f-rag-rollout
+Invoke-A3 rollout undo $demo --to-revision=1
+Invoke-A3 rollout status $demo --timeout=110s
+```
+
+The faulty rollout should exceed its progress deadline while the prior
+endpoint remains Ready. If the controller still reports the failed revision
+immediately after undo, check that the Deployment's observed generation
+has caught up and read the restored rollout status.
+
+Generate a fresh query trace on the restored deployment and pause the demo:
+
+```powershell
+$probe = @'
+import httpx
+reply = httpx.post("http://127.0.0.1:8000/api/ask",
+    json={"question": "What CGPA puts a student on academic warning?"},
+    headers={"X-Request-ID": "part-f-rollout-after-undo"}, timeout=35)
+reply.raise_for_status()
+print(reply.json()["request_id"])
+'@
+$probe | kubectl --context minikube -n rahbar-a3 exec -i $demo -- python -
+Invoke-A3 logs $demo --tail=15
+Invoke-A3 scale $demo --replicas=0
+```
+
+The [Part F evidence index](../eval/results/a3-part-f-2026-11-30/README.md)
+records the actual rollback, the restored collection and embedding digest,
+and the pending gate-controlled release work.

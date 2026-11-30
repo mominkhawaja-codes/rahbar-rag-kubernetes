@@ -9,15 +9,6 @@ spec:
     requests:
       storage: 128Mi
 ---
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: a3-release-gate
-  namespace: rahbar-a3
-# Fill in the file and keys expected by the Part C2 gate before enabling the Job.
-# No threshold values have been approved for this scaffold.
-data: {}
----
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -41,15 +32,21 @@ spec:
         seccompProfile: {type: RuntimeDefault}
       containers:
         - name: evaluator
-          # Set the actual Part B suite image and command before creating a runnable Job.
-          image: rahbar-eval:part-b-not-configured
+          # Build with eval/Dockerfile. Its ENTRYPOINT is python /app/eval/job.py.
+          image: rahbar-eval:a3-hosted-eval
           imagePullPolicy: Never
-          command: ["/bin/sh", "-ec"]
-          args: ['echo "Part B evaluator and Part C gate are not configured" >&2; exit 64']
+          args: [run, --label, hosted-30dc6f07e968-k5, --top-k, "5", --index, B, --seed, "42"]
           env:
-            - {name: EVAL_API_URL, value: "http://api"}
+            - {name: EVAL_API_URL, value: "http://api-candidate-k5"}
+            - {name: EVAL_HOSTED_INDEX_ID, value: "30dc6f07e968"}
+            - {name: EVAL_TRACE_DIR, value: /data/traces}
+            - {name: EVAL_GOLDEN, value: /app/eval/golden/golden-pre-e4.jsonl}
+            - {name: EVAL_MIN_REQUEST_INTERVAL, value: "31"}
             - {name: EVAL_RESULTS_DIR, value: /data/results}
             - {name: EVAL_GATE_CONFIG_DIR, value: /etc/rahbar/release-gate}
+            - {name: CHROMA_HOST, value: chroma}
+            - {name: CHROMA_PORT, value: "8000"}
+            - {name: CHROMA_COLLECTION, value: rahbar-a3-candidate}
             - name: EMBED_MODEL
               valueFrom:
                 configMapKeyRef: {name: rahbar-config, key: EMBED_MODEL}
@@ -66,12 +63,16 @@ spec:
             capabilities: {drop: [ALL]}
           volumeMounts:
             - {name: results, mountPath: /data/results}
+            - {name: traces, mountPath: /data/traces, readOnly: true}
             - {name: gate, mountPath: /etc/rahbar/release-gate, readOnly: true}
             - {name: tmp, mountPath: /tmp}
       volumes:
         - name: results
           persistentVolumeClaim: {claimName: a3-eval-results}
+        - name: traces
+          persistentVolumeClaim: {claimName: a3-traces-candidate-k5, readOnly: true}
         - name: gate
+          # Apply eval/handoff/a3-release-gate.configmap.yaml before running the Job.
           configMap: {name: a3-release-gate}
         - name: tmp
           emptyDir: {}
@@ -87,10 +88,9 @@ spec:
   policyTypes: [Egress]
   egress:
     - to:
-        - podSelector:
-            matchLabels: {app: api}
-            matchExpressions:
-              - {key: validation, operator: In, values: [cache-invalidation, part-c-candidate]}
+        - podSelector: {matchLabels: {app: api, validation: part-c-candidate}}
+        - podSelector: {matchLabels: {app: api, validation: part-c-hosted}}
+        - podSelector: {matchLabels: {app: chroma}}
       ports: [{protocol: TCP, port: 8000}]
     - to:
         - ipBlock: {cidr: 0.0.0.0/0}
@@ -105,7 +105,21 @@ spec:
   podSelector:
     matchLabels: {app: api}
     matchExpressions:
-      - {key: validation, operator: In, values: [cache-invalidation, part-c-candidate]}
+      - {key: validation, operator: In, values: [part-c-candidate, part-c-hosted]}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {matchLabels: {app: a3-evaluator}}
+      ports: [{protocol: TCP, port: 8000}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: a3-evaluator-to-chroma
+  namespace: rahbar-a3
+spec:
+  podSelector:
+    matchLabels: {app: chroma}
   policyTypes: [Ingress]
   ingress:
     - from:

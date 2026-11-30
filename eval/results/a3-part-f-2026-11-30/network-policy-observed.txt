@@ -1,0 +1,18 @@
+UTC capture time 2026-11-30T16:57:03.2646719Z
+NAME          READY   DESIRED
+calico-node   1       1
+
+[a3-part-f-net-allow app=a3-evaluator]
+{"target": "api-candidate:80/readyz", "dns": ["10.101.76.77"], "http_status": 200, "error": null, "expected": "allow"}
+{"target": "chroma:8000/api/v2/heartbeat", "dns": ["10.108.101.211"], "http_status": 200, "error": null, "expected": "allow"}
+exit_code=
+
+[a3-part-f-net-deny app=a3-part-f-netprobe]
+{"target": "api-candidate:80/readyz", "dns": ["10.101.76.77"], "http_status": null, "error": "TimeoutError", "expected": "deny"}
+{"target": "chroma:8000/api/v2/heartbeat", "dns": ["10.108.101.211"], "http_status": null, "error": "TimeoutError", "expected": "deny"}
+exit_code=0
+
+[Terminal Pod status after the kubelet recorded both exits]
+NAME                  PHASE       EXIT
+a3-part-f-net-allow   Succeeded   0
+a3-part-f-net-deny    Succeeded   0
