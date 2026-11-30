@@ -1,0 +1,229 @@
+[
+    {
+        "name":  "default-deny-all",
+        "spec":  {
+                     "podSelector":  {
+
+                                     },
+                     "policyTypes":  [
+                                         "Ingress",
+                                         "Egress"
+                                     ]
+                 }
+    },
+    {
+        "name":  "allow-dns",
+        "spec":  {
+                     "egress":  [
+                                    {
+                                        "ports":  [
+                                                      {
+                                                          "port":  53,
+                                                          "protocol":  "UDP"
+                                                      },
+                                                      {
+                                                          "port":  53,
+                                                          "protocol":  "TCP"
+                                                      }
+                                                  ],
+                                        "to":  [
+                                                   {
+                                                       "namespaceSelector":  {
+                                                                                 "matchLabels":  {
+                                                                                                     "kubernetes.io/metadata.name":  "kube-system"
+                                                                                                 }
+                                                                             },
+                                                       "podSelector":  {
+                                                                           "matchLabels":  {
+                                                                                               "k8s-app":  "kube-dns"
+                                                                                           }
+                                                                       }
+                                                   }
+                                               ]
+                                    }
+                                ],
+                     "podSelector":  {
+
+                                     },
+                     "policyTypes":  [
+                                         "Egress"
+                                     ]
+                 }
+    },
+    {
+        "name":  "a3-evaluator-egress",
+        "spec":  {
+                     "egress":  [
+                                    {
+                                        "ports":  [
+                                                      {
+                                                          "port":  8000,
+                                                          "protocol":  "TCP"
+                                                      }
+                                                  ],
+                                        "to":  [
+                                                   {
+                                                       "podSelector":  {
+                                                                           "matchLabels":  {
+                                                                                               "app":  "api",
+                                                                                               "validation":  "part-c-candidate"
+                                                                                           }
+                                                                       }
+                                                   },
+                                                   {
+                                                       "podSelector":  {
+                                                                           "matchLabels":  {
+                                                                                               "app":  "api",
+                                                                                               "validation":  "part-c-hosted"
+                                                                                           }
+                                                                       }
+                                                   },
+                                                   {
+                                                       "podSelector":  {
+                                                                           "matchLabels":  {
+                                                                                               "app":  "chroma"
+                                                                                           }
+                                                                       }
+                                                   }
+                                               ]
+                                    },
+                                    {
+                                        "ports":  [
+                                                      {
+                                                          "port":  11434,
+                                                          "protocol":  "TCP"
+                                                      }
+                                                  ],
+                                        "to":  [
+                                                   {
+                                                       "ipBlock":  {
+                                                                       "cidr":  "0.0.0.0/0"
+                                                                   }
+                                                   }
+                                               ]
+                                    }
+                                ],
+                     "podSelector":  {
+                                         "matchLabels":  {
+                                                             "app":  "a3-evaluator"
+                                                         }
+                                     },
+                     "policyTypes":  [
+                                         "Egress"
+                                     ]
+                 }
+    },
+    {
+        "name":  "a3-evaluator-to-api",
+        "spec":  {
+                     "ingress":  [
+                                     {
+                                         "from":  [
+                                                      {
+                                                          "podSelector":  {
+                                                                              "matchLabels":  {
+                                                                                                  "app":  "a3-evaluator"
+                                                                                              }
+                                                                          }
+                                                      }
+                                                  ],
+                                         "ports":  [
+                                                       {
+                                                           "port":  8000,
+                                                           "protocol":  "TCP"
+                                                       }
+                                                   ]
+                                     }
+                                 ],
+                     "podSelector":  {
+                                         "matchExpressions":  [
+                                                                  {
+                                                                      "key":  "validation",
+                                                                      "operator":  "In",
+                                                                      "values":  [
+                                                                                     "part-c-candidate",
+                                                                                     "part-c-hosted"
+                                                                                 ]
+                                                                  }
+                                                              ],
+                                         "matchLabels":  {
+                                                             "app":  "api"
+                                                         }
+                                     },
+                     "policyTypes":  [
+                                         "Ingress"
+                                     ]
+                 }
+    },
+    {
+        "name":  "a3-evaluator-to-chroma",
+        "spec":  {
+                     "ingress":  [
+                                     {
+                                         "from":  [
+                                                      {
+                                                          "podSelector":  {
+                                                                              "matchLabels":  {
+                                                                                                  "app":  "a3-evaluator"
+                                                                                              }
+                                                                          }
+                                                      }
+                                                  ],
+                                         "ports":  [
+                                                       {
+                                                           "port":  8000,
+                                                           "protocol":  "TCP"
+                                                       }
+                                                   ]
+                                     }
+                                 ],
+                     "podSelector":  {
+                                         "matchLabels":  {
+                                                             "app":  "chroma"
+                                                         }
+                                     },
+                     "policyTypes":  [
+                                         "Ingress"
+                                     ]
+                 }
+    },
+    {
+        "name":  "chroma-ingress",
+        "spec":  {
+                     "ingress":  [
+                                     {
+                                         "from":  [
+                                                      {
+                                                          "podSelector":  {
+                                                                              "matchExpressions":  [
+                                                                                                       {
+                                                                                                           "key":  "app",
+                                                                                                           "operator":  "In",
+                                                                                                           "values":  [
+                                                                                                                          "api",
+                                                                                                                          "indexer"
+                                                                                                                      ]
+                                                                                                       }
+                                                                                                   ]
+                                                                          }
+                                                      }
+                                                  ],
+                                         "ports":  [
+                                                       {
+                                                           "port":  8000,
+                                                           "protocol":  "TCP"
+                                                       }
+                                                   ]
+                                     }
+                                 ],
+                     "podSelector":  {
+                                         "matchLabels":  {
+                                                             "app":  "chroma"
+                                                         }
+                                     },
+                     "policyTypes":  [
+                                         "Ingress"
+                                     ]
+                 }
+    }
+]

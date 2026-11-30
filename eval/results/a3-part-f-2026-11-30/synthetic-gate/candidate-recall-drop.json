@@ -1,0 +1,61 @@
+{
+  "evidence_label": "SYNTHETIC / OFFLINE DEMONSTRATION",
+  "run_id": "synthetic-offline-candidate-recall-drop",
+  "seed": 42,
+  "levels": [
+    "module",
+    "component",
+    "e2e"
+  ],
+  "problems": [],
+  "provenance": {
+    "data_kind": "synthetic",
+    "data_kind_reason": "SYNTHETIC / OFFLINE DEMONSTRATION",
+    "index_id": "synthetic-no-collection",
+    "embedding_model": "synthetic-embedding-metadata",
+    "top_k": 4,
+    "golden": {
+      "questions_for_index": 1
+    }
+  },
+  "module": {
+    "pairs": {
+      "gap": 0.4
+    },
+    "determinism": {
+      "max_abs_difference": 0
+    }
+  },
+  "component": {
+    "clean": {
+      "recall@5": 0.91,
+      "mrr": 0.8
+    },
+    "noisy": {
+      "recall@5": 0.9
+    }
+  },
+  "e2e": {
+    "errors": 0,
+    "generation_failed_ids": [],
+    "cached_answers": [],
+    "outcomes": {
+      "answered": 1,
+      "citation_failed": 0
+    },
+    "grounded_answer_rate": 1,
+    "abstention_correctness": 1,
+    "faithfulness": {
+      "faithful_rate": 1,
+      "unfaithful_rate": 0
+    },
+    "latency_seconds": {
+      "p95": 1
+    },
+    "per_question": [
+      {
+        "id": "synthetic-q01"
+      }
+    ]
+  }
+}

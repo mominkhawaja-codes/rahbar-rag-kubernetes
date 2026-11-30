@@ -1,0 +1,103 @@
+{
+    "spec":  {
+                 "backoffLimit":  0,
+                 "activeDeadlineSeconds":  100,
+                 "template":  {
+                                  "metadata":  {
+                                                   "labels":  {
+                                                                  "app":  "a3-part-f-resources"
+                                                              }
+                                               },
+                                  "spec":  {
+                                               "securityContext":  {
+                                                                       "runAsUser":  10001,
+                                                                       "seccompProfile":  {
+                                                                                              "type":  "RuntimeDefault"
+                                                                                          },
+                                                                       "runAsNonRoot":  true,
+                                                                       "runAsGroup":  10001
+                                                                   },
+                                               "containers":  [
+                                                                  {
+                                                                      "securityContext":  {
+                                                                                              "allowPrivilegeEscalation":  false,
+                                                                                              "readOnlyRootFilesystem":  true,
+                                                                                              "capabilities":  {
+                                                                                                                   "drop":  [
+                                                                                                                                "ALL"
+                                                                                                                            ]
+                                                                                                               }
+                                                                                          },
+                                                                      "name":  "evaluator",
+                                                                      "resources":  {
+                                                                                        "limits":  {
+                                                                                                       "cpu":  "250m",
+                                                                                                       "memory":  "192Mi"
+                                                                                                   },
+                                                                                        "requests":  {
+                                                                                                         "cpu":  "25m",
+                                                                                                         "memory":  "32Mi"
+                                                                                                     }
+                                                                                    },
+                                                                      "imagePullPolicy":  "Never",
+                                                                      "image":  "rahbar-eval:a3-hosted-eval",
+                                                                      "command":  [
+                                                                                      "python",
+                                                                                      "-c",
+                                                                                      "import json, resource, subprocess, sys, time\nkind=sys.argv[1]\nargv=sys.argv[2:]\nstarted=time.perf_counter()\nresult=subprocess.run(argv,capture_output=True,text=True,check=False)\nwall=(time.perf_counter()-started)*1000\nusage=resource.getrusage(resource.RUSAGE_CHILDREN)\ncpu=(usage.ru_utime+usage.ru_stime)*1000\nif result.returncode != 0:\n    print(result.stderr,file=sys.stderr)\nprint(json.dumps(dict(component=kind,command=argv,scope=\u0027CLI startup only\u0027,exit_code=result.returncode,\n    wall_ms=round(wall,2),cpu_ms=round(cpu,2),mean_mcpu=round(1000*cpu/wall,1),\n    peak_rss_kib=usage.ru_maxrss,first_output_line=next(iter(result.stdout.splitlines()),\u0027\u0027))))\nraise SystemExit(result.returncode)",
+                                                                                      "evaluator",
+                                                                                      "python",
+                                                                                      "/app/eval/job.py",
+                                                                                      "--help"
+                                                                                  ]
+                                                                  }
+                                                              ],
+                                               "enableServiceLinks":  false,
+                                               "automountServiceAccountToken":  false,
+                                               "initContainers":  [
+                                                                      {
+                                                                          "securityContext":  {
+                                                                                                  "allowPrivilegeEscalation":  false,
+                                                                                                  "readOnlyRootFilesystem":  true,
+                                                                                                  "capabilities":  {
+                                                                                                                       "drop":  [
+                                                                                                                                    "ALL"
+                                                                                                                                ]
+                                                                                                                   }
+                                                                                              },
+                                                                          "name":  "indexer",
+                                                                          "resources":  {
+                                                                                            "limits":  {
+                                                                                                           "cpu":  "250m",
+                                                                                                           "memory":  "192Mi"
+                                                                                                       },
+                                                                                            "requests":  {
+                                                                                                             "cpu":  "25m",
+                                                                                                             "memory":  "32Mi"
+                                                                                                         }
+                                                                                        },
+                                                                          "imagePullPolicy":  "Never",
+                                                                          "image":  "rahbar-indexer:a3-candidate",
+                                                                          "command":  [
+                                                                                          "python",
+                                                                                          "-c",
+                                                                                          "import json, resource, subprocess, sys, time\nkind=sys.argv[1]\nargv=sys.argv[2:]\nstarted=time.perf_counter()\nresult=subprocess.run(argv,capture_output=True,text=True,check=False)\nwall=(time.perf_counter()-started)*1000\nusage=resource.getrusage(resource.RUSAGE_CHILDREN)\ncpu=(usage.ru_utime+usage.ru_stime)*1000\nif result.returncode != 0:\n    print(result.stderr,file=sys.stderr)\nprint(json.dumps(dict(component=kind,command=argv,scope=\u0027CLI startup only\u0027,exit_code=result.returncode,\n    wall_ms=round(wall,2),cpu_ms=round(cpu,2),mean_mcpu=round(1000*cpu/wall,1),\n    peak_rss_kib=usage.ru_maxrss,first_output_line=next(iter(result.stdout.splitlines()),\u0027\u0027))))\nraise SystemExit(result.returncode)",
+                                                                                          "indexer",
+                                                                                          "python",
+                                                                                          "-m",
+                                                                                          "pipeline.run",
+                                                                                          "--help"
+                                                                                      ]
+                                                                      }
+                                                                  ],
+                                               "restartPolicy":  "Never"
+                                           }
+                              }
+             },
+    "metadata":  {
+                     "namespace":  "rahbar-a3",
+                     "name":  "a3-part-f-resource-preflight"
+                 },
+    "apiVersion":  "batch/v1",
+    "kind":  "Job"
+}

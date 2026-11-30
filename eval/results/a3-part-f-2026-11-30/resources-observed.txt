@@ -1,0 +1,13 @@
+UTC capture time 2026-11-30T16:53:49.7468940Z
+
+[Metrics Server per-container sample (includes currently active pods only)]
+POD                                      NAME     CPU(cores)   MEMORY(bytes)   
+a3-cache-api-949b9684c-jhbh5             api      29m          99Mi            
+a3-cache-api-candidate-675587989-gd67v   api      27m          118Mi           
+a3-part-f-rollout-b44989d8f-6sckf        api      340m         45Mi            
+chroma-0                                 chroma   5m           142Mi           
+command_exit=0
+
+[Historical candidate-indexer and retrieval evaluator Metrics Server availability]
+error: Metrics not available for pod rahbar-a3/a3-hosted-reference-k5-gt45n, age: 29m50.5468534s
+command_exit=1

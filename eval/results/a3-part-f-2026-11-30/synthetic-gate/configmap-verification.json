@@ -1,0 +1,9 @@
+{
+    "evidence_label":  "SYNTHETIC / OFFLINE DEMONSTRATION",
+    "isolated_restored":  true,
+    "live_matches_before":  true,
+    "live_resource_version_matches":  true,
+    "before_clean_recall_max_drop":  0.02,
+    "edited_clean_recall_max_drop":  0.04,
+    "restored_clean_recall_max_drop":  0.02
+}

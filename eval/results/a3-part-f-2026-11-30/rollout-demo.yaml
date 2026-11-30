@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a3-part-f-rollout
+  namespace: rahbar-a3
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 70
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: a3-part-f-rollout}
+  template:
+    metadata:
+      labels: {app: a3-part-f-rollout}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: rahbar-api:a3-hosted-eval
+          imagePullPolicy: Never
+          ports: [{name: http, containerPort: 8000}]
+          env:
+            - {name: RETRIEVER, value: stub}
+            - {name: LLM_PROVIDER, value: stub}
+            - {name: CACHE_BACKEND, value: none}
+            - {name: TOP_K, value: "5"}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 3
+            timeoutSeconds: 3
+          resources:
+            requests: {cpu: 50m, memory: 96Mi}
+            limits: {cpu: 400m, memory: 256Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: a3-part-f-rollout
+  namespace: rahbar-a3
+spec:
+  selector: {app: a3-part-f-rollout}
+  ports: [{name: http, port: 80, targetPort: http}]

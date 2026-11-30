@@ -1,0 +1,35 @@
+MET     answerable, with document and page: 34 of 15  (35 answerable; pages checked against the source by a person: 0; 4 of these are synthetic candidates still pending review)
+MET     unanswerable (correct behaviour is to abstain): 5 of 5  (1 of these are synthetic candidates still pending review)
+MET     hard (paraphrased, several chunks, or Batch B): 11 of 5  (4 of these are synthetic candidates still pending review)
+PENDING Batch B coverage (evidence in a Batch B document): 0 of 1
+MET     written by hand by the group (origin human): 8 of 8
+MET     synthetic questions reviewed by hand: 8 of 8  (13 synthetic; pending review: 5)
+INFO    origin not recorded (neither human nor synthetic): 19  labelled only by someone who knows who wrote them
+
+=== run 1 of 1: b261130t1529-b-r1 (module, component)
+
+results: /data/results/k8s-retrieval-k5-30dc6f07e968/suite-20261130T152952Z-B-seed42
+# Part B evaluation: b261130t1529-b-r1
+
+- Data kind: **real**  (embeddings from Ollama and retrieval from Chroma; no generation)
+- Index: B  collection `rahbar-a3-candidate`  index_id `30dc6f07e968`
+- Seed: 42   levels: module, component
+- Golden set: eval/golden/golden-pre-e4.jsonl, 38 questions for this index (human 8, synthetic 13 of which reviewed 8, origin not recorded 17)
+
+| Metric | Value |
+| --- | --- |
+| B2 paraphrase pairs, mean cosine | 0.8605 |
+| B2 unrelated pairs, mean cosine | 0.4807 |
+| B2 similarity gap | 0.3798 |
+| B2 embedding ms per chunk (batched) | 921.3 |
+| B2 embedding ms per call (single chunk, p50) | 1535.53 |
+| B2 determinism: max abs difference | 0.0 |
+| B3 recall@3 | 0.9429 |
+| B3 recall@5 | 0.9429 |
+| B3 MRR | 0.8143 |
+| B3 nDCG@5 | 0.8479 |
+| B3 recall@5 with typos | 0.9429 |
+| B3 MRR with typos | 0.7938 |
+| B3 nDCG@5 with typos | 0.8315 |
+
+run manifest: /data/results/k8s-retrieval-k5-30dc6f07e968/run.json (exit code 0)

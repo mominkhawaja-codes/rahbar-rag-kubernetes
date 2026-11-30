@@ -1,0 +1,57 @@
+
+[server dry run]
+deployment.apps/a3-part-f-rag-rollout
+service/a3-part-f-rag-rollout
+networkpolicy.networking.k8s.io/a3-part-f-rag-rollout-egress
+command_exit=0
+
+[start isolated RAG rollout demonstration]
+deployment.apps/a3-part-f-rag-rollout created
+service/a3-part-f-rag-rollout created
+networkpolicy.networking.k8s.io/a3-part-f-rag-rollout-egress created
+command_exit=0
+
+[initial rollout Ready]
+Waiting for deployment "a3-part-f-rag-rollout" rollout to finish: 0 of 1 updated replicas are available...
+deployment "a3-part-f-rag-rollout" successfully rolled out
+command_exit=0
+{"http": 200, "provider": "stub", "outcome": "answered", "request_id": "part-f-rollout-before-fault"}
+
+[fault: use absent collection name on the disposable release]
+deployment.apps/a3-part-f-rag-rollout env updated
+command_exit=0
+
+[faulty rollout (expected nonzero)]
+Waiting for deployment "a3-part-f-rag-rollout" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "a3-part-f-rag-rollout" rollout to finish: 1 old replicas are pending termination...
+error: deployment "a3-part-f-rag-rollout" exceeded its progress deadline
+command_exit=1
+
+[readiness failures]
+62s         Warning   Unhealthy   pod/a3-part-f-rag-rollout-59bf58c866-xc2fb       Readiness probe failed: Get "http://10.244.120.98:8000/readyz": dial tcp 10.244.120.98:8000: connect: connection refused
+44s         Warning   Unhealthy   pod/a3-part-f-rag-rollout-59bf58c866-xc2fb       Readiness probe failed: Get "http://10.244.120.98:8000/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+3s          Warning   Unhealthy   pod/a3-part-f-rag-rollout-59bf58c866-xc2fb       Readiness probe failed: HTTP probe failed with statuscode: 503
+118s        Warning   Unhealthy   pod/a3-part-f-rag-rollout-699c5f9669-b496x       Readiness probe failed: Get "http://10.244.120.102:8000/readyz": dial tcp 10.244.120.102:8000: connect: connection refused
+94s         Warning   Unhealthy   pod/a3-part-f-rag-rollout-699c5f9669-b496x       Readiness probe failed: Get "http://10.244.120.102:8000/readyz": context deadline exceeded (Client.Timeout exceeded while awaiting headers)
+command_exit=0
+
+[undo to healthy revision]
+deployment.apps/a3-part-f-rag-rollout rolled back
+command_exit=0
+
+[post-undo readiness]
+Waiting for deployment spec update to be observed...
+error: deployment "a3-part-f-rag-rollout" exceeded its progress deadline
+command_exit=1
+
+[post-undo readiness after controller convergence]
+deployment "a3-part-f-rag-rollout" successfully rolled out
+{"http": 200, "provider": "stub", "outcome": "answered", "request_id": "part-f-rollout-after-undo"}
+
+[rollout history]
+deployment.apps/a3-part-f-rag-rollout 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+
+deployment.apps/a3-part-f-rag-rollout scaled

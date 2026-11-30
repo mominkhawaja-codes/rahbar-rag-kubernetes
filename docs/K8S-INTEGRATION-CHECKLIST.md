@@ -266,3 +266,8 @@ the trace lines, and running the tools there (assignment F4).
 - The incremental path and Batch B were validated natively with real embeddings and OCR on
   the real corpus (section 6.1), but not on Kubernetes: volumes, `fsGroup`, retries and the
   Job's memory with the incremental path are untested there.
+# Part F evidence status
+
+See the [30 November 2026 completion checklist](../eval/results/a3-part-f-2026-11-30/README.md)
+for completed demonstrations, the failed hosted reference, and the deferred
+evaluation, release-gate and resource measurements.

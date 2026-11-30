@@ -1,0 +1,2 @@
+{"component": "indexer", "command": ["python", "-m", "pipeline.run", "--help"], "scope": "CLI startup only", "exit_code": 0, "wall_ms": 4607.89, "cpu_ms": 1157.1, "mean_mcpu": 251.1, "peak_rss_kib": 22228, "first_output_line": "usage: run.py [-h] [--dummy] [--dry-run] [--verify-only] [--no-quarantine]"}
+{"component": "evaluator", "command": ["python", "/app/eval/job.py", "--help"], "scope": "CLI startup only", "exit_code": 0, "wall_ms": 7521.3, "cpu_ms": 1890.68, "mean_mcpu": 251.4, "peak_rss_kib": 31128, "first_output_line": "usage: job.py [-h] {run,gate,configmap} ..."}

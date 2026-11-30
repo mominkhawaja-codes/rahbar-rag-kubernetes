@@ -1,0 +1,6 @@
+# HTTP 200 from stable API /metrics via kubectl exec
+rahbar_requests_total{path="/healthz",status="200"} 576.0
+rahbar_requests_total{path="/readyz",status="200"} 2280.0
+rahbar_requests_total{path="/readyz",status="503"} 3.0
+rahbar_retrieval_seconds_count 0.0
+rahbar_generation_seconds_count 0.0

@@ -1,0 +1,191 @@
+UTC capture: 2026-11-30T17:25:44.0879395Z
+
+> kubectl --context minikube -n rahbar-a3 get all,pvc,configmap,cronjob,job
+NAME                                         READY   STATUS      RESTARTS        AGE
+pod/a3-cache-api-949b9684c-jhbh5             1/1     Running     3 (4h10m ago)   2d7h
+pod/a3-cache-api-candidate-675587989-gd67v   1/1     Running     0               122m
+pod/a3-cache-index-change-01-59mlc           0/1     Completed   0               2d10h
+pod/a3-eval-smoke-01-9cpbk                   0/1     Completed   0               121m
+pod/a3-hosted-reference-k5-gt45n             0/1     Error       0               61m
+pod/a3-part-f-net-allow                      0/1     Completed   0               28m
+pod/a3-part-f-net-deny                       0/1     Completed   0               28m
+pod/a3-part-f-resource-preflight-zfpl5       0/1     Completed   0               34s
+pod/a3-retrieval-k5-01-wrflx                 0/1     Completed   0               116m
+pod/candidate-index-01-ct9ng                 0/1     Completed   0               138m
+pod/chroma-0                                 1/1     Running     3 (4h10m ago)   2d8h
+pod/lake-tools                               0/1     Unknown     0               2d21h
+
+NAME                            TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/a3-part-f-rag-rollout   ClusterIP   10.96.168.227    <none>        80/TCP     29m
+service/a3-part-f-rollout       ClusterIP   10.105.150.151   <none>        80/TCP     32m
+service/api                     ClusterIP   10.96.99.90      <none>        80/TCP     2d7h
+service/api-candidate           ClusterIP   10.101.76.77     <none>        80/TCP     122m
+service/api-candidate-k4        ClusterIP   10.109.245.193   <none>        80/TCP     70m
+service/api-candidate-k5        ClusterIP   10.109.206.83    <none>        80/TCP     70m
+service/chroma                  ClusterIP   10.108.101.211   <none>        8000/TCP   2d21h
+service/chroma-headless         ClusterIP   None             <none>        8000/TCP   2d21h
+
+NAME                                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/a3-cache-api                1/1     1            1           2d10h
+deployment.apps/a3-cache-api-candidate      1/1     1            1           122m
+deployment.apps/a3-cache-api-candidate-k4   0/0     0            0           70m
+deployment.apps/a3-cache-api-candidate-k5   0/0     0            0           70m
+deployment.apps/a3-part-f-rag-rollout       0/0     0            0           29m
+deployment.apps/a3-part-f-rollout           0/0     0            0           32m
+
+NAME                                                   DESIRED   CURRENT   READY   AGE
+replicaset.apps/a3-cache-api-694f5646b9                0         0         0       2d7h
+replicaset.apps/a3-cache-api-949b9684c                 1         1         1       2d7h
+replicaset.apps/a3-cache-api-candidate-675587989       1         1         1       122m
+replicaset.apps/a3-cache-api-candidate-k4-676d79cb45   0         0         0       70m
+replicaset.apps/a3-cache-api-candidate-k5-68bc5b496d   0         0         0       70m
+replicaset.apps/a3-cache-api-cfd7b5bbb                 0         0         0       2d10h
+replicaset.apps/a3-part-f-rag-rollout-59bf58c866       0         0         0       28m
+replicaset.apps/a3-part-f-rag-rollout-699c5f9669       0         0         0       29m
+replicaset.apps/a3-part-f-rollout-565b979b96           0         0         0       32m
+replicaset.apps/a3-part-f-rollout-b44989d8f            0         0         0       32m
+replicaset.apps/a3-part-f-rollout-b8dff47b8            0         0         0       31m
+
+NAME                      READY   AGE
+statefulset.apps/chroma   1/1     2d21h
+
+NAME                    SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/reindex   0 3 * * 0   <none>     True      0        <none>          2d21h
+
+NAME                                     STATUS      COMPLETIONS   DURATION   AGE
+job.batch/a3-cache-index-change-01       Complete    1/1           38s        2d10h
+job.batch/a3-eval                        Suspended   0/1                      122m
+job.batch/a3-eval-smoke-01               Complete    1/1           15s        121m
+job.batch/a3-hosted-reference-k5         Failed      0/1           61m        61m
+job.batch/a3-part-f-resource-preflight   Complete    1/1           28s        35s
+job.batch/a3-retrieval-k5-01             Complete    1/1           3m42s      116m
+job.batch/candidate-index-01             Complete    1/1           43s        138m
+job.batch/indexer                        Failed      0/1           2d21h      2d21h
+
+NAME                                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/a3-eval-results          Bound    pvc-4f63bca0-adb2-48c2-a173-a0347aa3f38a   128Mi      RWO            standard       <unset>                 122m
+persistentvolumeclaim/a3-traces                Bound    pvc-2dd27490-8178-49b5-a361-950890da3323   128Mi      RWO            standard       <unset>                 2d7h
+persistentvolumeclaim/a3-traces-candidate      Bound    pvc-6cd58251-61d2-4b8c-b403-122236d4284f   128Mi      RWO            standard       <unset>                 122m
+persistentvolumeclaim/a3-traces-candidate-k4   Bound    pvc-d4bb8be1-2258-4c9a-a201-a14cf4b1c1d0   128Mi      RWO            standard       <unset>                 70m
+persistentvolumeclaim/a3-traces-candidate-k5   Bound    pvc-0ba75e54-e38a-44cc-98b3-373e50229dfd   128Mi      RWO            standard       <unset>                 70m
+persistentvolumeclaim/data-chroma-0            Bound    pvc-25e1741f-5038-492e-b4c1-c23b90f9f786   2Gi        RWO            standard       <unset>                 2d21h
+persistentvolumeclaim/ragops-candidate-data    Bound    pvc-83077f04-56fc-4a81-a56c-10914f765118   1Gi        RWO            standard       <unset>                 139m
+persistentvolumeclaim/ragops-data              Bound    pvc-9335c82e-c1f5-45af-848a-7aa5cfe48293   1Gi        RWO            standard       <unset>                 2d21h
+
+NAME                         DATA   AGE
+configmap/a3-release-gate    1      122m
+configmap/kube-root-ca.crt   1      2d21h
+configmap/rahbar-config      30     2d21h
+command_exit=0
+
+> kubectl --context minikube -n rahbar-a3 get endpointslice -l kubernetes.io/service-name in (api,api-candidate,chroma)
+NAME                  ADDRESSTYPE   PORTS   ENDPOINTS        AGE
+api-9gz5t             IPv4          8000    10.244.120.96    2d7h
+api-candidate-wwjwn   IPv4          8000    10.244.120.100   122m
+chroma-xc54c          IPv4          8000    10.244.120.70    2d21h
+command_exit=0
+
+> kubectl --context minikube -n rahbar-a3 rollout history deployment/a3-part-f-rag-rollout
+deployment.apps/a3-part-f-rag-rollout 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+
+command_exit=0
+
+> kubectl --context minikube -n rahbar-a3 get networkpolicy
+NAME                               POD-SELECTOR                                             AGE
+a3-cache-api-egress                app=api,validation=cache-invalidation                    2d10h
+a3-cache-api-egress-candidate      app=api,validation=part-c-candidate                      122m
+a3-cache-api-egress-candidate-k4   app=api,validation=part-c-hosted                         70m
+a3-cache-api-egress-candidate-k5   app=api,validation=part-c-hosted                         70m
+a3-evaluator-egress                app=a3-evaluator                                         122m
+a3-evaluator-to-api                app=api,validation in (part-c-candidate,part-c-hosted)   122m
+a3-evaluator-to-chroma             app=chroma                                               122m
+a3-part-f-rag-rollout-egress       app=api,validation=part-f-rollout-demo                   29m
+allow-dns                          <none>                                                   2d21h
+chroma-ingress                     app=chroma                                               2d21h
+default-deny-all                   <none>                                                   2d21h
+indexer-egress                     app=indexer                                              2d21h
+command_exit=0
+
+> kubectl --context minikube -n rahbar-a3 get pod a3-part-f-net-allow a3-part-f-net-deny
+NAME                  READY   STATUS      RESTARTS   AGE
+a3-part-f-net-allow   0/1     Completed   0          28m
+a3-part-f-net-deny    0/1     Completed   0          28m
+command_exit=0
+
+> kubectl --context minikube -n rahbar-a3 logs a3-part-f-net-allow --tail=2
+{"target": "api-candidate:80/readyz", "dns": ["10.101.76.77"], "http_status": 200, "error": null, "expected": "allow"}
+{"target": "chroma:8000/api/v2/heartbeat", "dns": ["10.108.101.211"], "http_status": 200, "error": null, "expected": "allow"}
+command_exit=0
+
+> kubectl --context minikube -n rahbar-a3 logs a3-part-f-net-deny --tail=2
+{"target": "api-candidate:80/readyz", "dns": ["10.101.76.77"], "http_status": null, "error": "TimeoutError", "expected": "deny"}
+{"target": "chroma:8000/api/v2/heartbeat", "dns": ["10.108.101.211"], "http_status": null, "error": "TimeoutError", "expected": "deny"}
+command_exit=0
+
+> kubectl --context minikube -n rahbar-a3 logs job/a3-cache-index-change-01 --tail=10
+Defaulted container "indexer" out of: indexer, wait-for-chroma (init)
+HTTP Request: POST http://chroma:8000/api/v2/tenants/default_tenant/databases/default_database/collections/fae06d6f-5449-4113-b2f1-b398cf483bdd/get "HTTP/1.1 200 OK"
+HTTP Request: POST http://chroma:8000/api/v2/tenants/default_tenant/databases/default_database/collections/fae06d6f-5449-4113-b2f1-b398cf483bdd/get "HTTP/1.1 200 OK"
+HTTP Request: POST http://chroma:8000/api/v2/tenants/default_tenant/databases/default_database/collections/fae06d6f-5449-4113-b2f1-b398cf483bdd/get "HTTP/1.1 200 OK"
+HTTP Request: POST http://chroma:8000/api/v2/tenants/default_tenant/databases/default_database/collections/fae06d6f-5449-4113-b2f1-b398cf483bdd/get "HTTP/1.1 200 OK"
+HTTP Request: POST http://chroma:8000/api/v2/tenants/default_tenant/databases/default_database/collections/fae06d6f-5449-4113-b2f1-b398cf483bdd/get "HTTP/1.1 200 OK"
+HTTP Request: POST http://chroma:8000/api/v2/tenants/default_tenant/databases/default_database/collections/fae06d6f-5449-4113-b2f1-b398cf483bdd/get "HTTP/1.1 200 OK"
+HTTP Request: GET http://chroma:8000/api/v2/tenants/default_tenant/databases/default_database/collections/fae06d6f-5449-4113-b2f1-b398cf483bdd/count "HTTP/1.1 200 OK"
+HTTP Request: PUT http://chroma:8000/api/v2/tenants/default_tenant/databases/default_database/collections/fae06d6f-5449-4113-b2f1-b398cf483bdd "HTTP/1.1 200 OK"
+{"ts": "2026-11-28T06:39:03Z", "logger": "rahbar.indexer", "msg": "ingest finished", "mode": "incremental", "reason": "state and collection found", "documents": {"total": 14, "added": 0, "changed": 1, "unchanged": 13, "deleted": 0, "rejected": 0, "metadata_updated": 0, "newly_archived": 0, "restored": 0}, "chunks": {"embedded": 6, "upserted": 6, "deleted": 0, "metadata_updated": 0, "total_after": 642}, "verification_embeddings": 6, "orphans_removed": 0, "index_id": "e15c5f0ab556", "index_id_changed": true, "report": "/data/reports/ingest-20261128T063903Z.json"}
+{"ts": "2026-11-28T06:39:03Z", "logger": "rahbar.indexer", "msg": "indexer finished", "chunks": 642, "seconds": 19.9}
+command_exit=0
+
+> kubectl --context minikube -n rahbar-a3 logs job/a3-retrieval-k5-01 --tail=25
+results: /data/results/k8s-retrieval-k5-30dc6f07e968/suite-20261130T152952Z-B-seed42
+# Part B evaluation: b261130t1529-b-r1
+
+- Data kind: **real**  (embeddings from Ollama and retrieval from Chroma; no generation)
+- Index: B  collection `rahbar-a3-candidate`  index_id `30dc6f07e968`
+- Seed: 42   levels: module, component
+- Golden set: eval/golden/golden-pre-e4.jsonl, 38 questions for this index (human 8, synthetic 13 of which reviewed 8, origin not recorded 17)
+
+| Metric | Value |
+| --- | --- |
+| B2 paraphrase pairs, mean cosine | 0.8605 |
+| B2 unrelated pairs, mean cosine | 0.4807 |
+| B2 similarity gap | 0.3798 |
+| B2 embedding ms per chunk (batched) | 921.3 |
+| B2 embedding ms per call (single chunk, p50) | 1535.53 |
+| B2 determinism: max abs difference | 0.0 |
+| B3 recall@3 | 0.9429 |
+| B3 recall@5 | 0.9429 |
+| B3 MRR | 0.8143 |
+| B3 nDCG@5 | 0.8479 |
+| B3 recall@5 with typos | 0.9429 |
+| B3 MRR with typos | 0.7938 |
+| B3 nDCG@5 with typos | 0.8315 |
+
+run manifest: /data/results/k8s-retrieval-k5-30dc6f07e968/run.json (exit code 0)
+command_exit=0
+
+> kubectl --context minikube -n rahbar-a3 top pod --containers
+POD                                      NAME     CPU(cores)   MEMORY(bytes)   
+a3-cache-api-949b9684c-jhbh5             api      21m          101Mi           
+a3-cache-api-candidate-675587989-gd67v   api      20m          127Mi           
+chroma-0                                 chroma   4m           151Mi           
+command_exit=0
+
+> kubectl --context minikube -n rahbar-a3 top pod --containers -l job-name=candidate-index-01
+error: Metrics not available for pod rahbar-a3/candidate-index-01-ct9ng, age: 2h18m32.3927537s
+command_exit=1
+
+> kubectl --context minikube -n rahbar-a3 top pod --containers -l job-name=a3-cache-index-change-01
+error: Metrics not available for pod rahbar-a3/a3-cache-index-change-01-59mlc, age: 58h47m26.7572066s
+command_exit=1
+
+> kubectl --context minikube -n rahbar-a3 top pod --containers -l job-name=a3-retrieval-k5-01
+error: Metrics not available for pod rahbar-a3/a3-retrieval-k5-01-wrflx, age: 1h56m10.0948741s
+command_exit=1
+
+> kubectl --context minikube -n rahbar-a3 get job a3-part-f-resource-preflight
+NAME                           STATUS     COMPLETIONS   DURATION   AGE
+a3-part-f-resource-preflight   Complete   1/1           28s        93s

@@ -1,0 +1,74 @@
+kubectl --context minikube -n rahbar-a3 get all,pvc,configmap,cronjob,job
+NAME                                         READY   STATUS      RESTARTS        AGE
+pod/a3-cache-api-949b9684c-jhbh5             1/1     Running     3 (3h45m ago)   2d7h
+pod/a3-cache-api-candidate-675587989-gd67v   1/1     Running     0               98m
+pod/a3-cache-index-change-01-59mlc           0/1     Completed   0               2d10h
+pod/a3-eval-smoke-01-9cpbk                   0/1     Completed   0               97m
+pod/a3-hosted-reference-k5-gt45n             0/1     Error       0               37m
+pod/a3-part-f-net-allow                      0/1     Completed   0               4m18s
+pod/a3-part-f-net-deny                       0/1     Completed   0               3m56s
+pod/a3-retrieval-k5-01-wrflx                 0/1     Completed   0               91m
+pod/candidate-index-01-ct9ng                 0/1     Completed   0               114m
+pod/chroma-0                                 1/1     Running     3 (3h45m ago)   2d8h
+pod/lake-tools                               0/1     Unknown     0               2d20h
+
+NAME                            TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)    AGE
+service/a3-part-f-rag-rollout   ClusterIP   10.96.168.227    <none>        80/TCP     5m7s
+service/a3-part-f-rollout       ClusterIP   10.105.150.151   <none>        80/TCP     8m14s
+service/api                     ClusterIP   10.96.99.90      <none>        80/TCP     2d7h
+service/api-candidate           ClusterIP   10.101.76.77     <none>        80/TCP     98m
+service/api-candidate-k4        ClusterIP   10.109.245.193   <none>        80/TCP     45m
+service/api-candidate-k5        ClusterIP   10.109.206.83    <none>        80/TCP     45m
+service/chroma                  ClusterIP   10.108.101.211   <none>        8000/TCP   2d20h
+service/chroma-headless         ClusterIP   None             <none>        8000/TCP   2d20h
+
+NAME                                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/a3-cache-api                1/1     1            1           2d10h
+deployment.apps/a3-cache-api-candidate      1/1     1            1           98m
+deployment.apps/a3-cache-api-candidate-k4   0/0     0            0           45m
+deployment.apps/a3-cache-api-candidate-k5   0/0     0            0           45m
+deployment.apps/a3-part-f-rag-rollout       0/0     0            0           5m7s
+deployment.apps/a3-part-f-rollout           0/0     0            0           8m14s
+
+NAME                                                   DESIRED   CURRENT   READY   AGE
+replicaset.apps/a3-cache-api-694f5646b9                0         0         0       2d7h
+replicaset.apps/a3-cache-api-949b9684c                 1         1         1       2d7h
+replicaset.apps/a3-cache-api-candidate-675587989       1         1         1       98m
+replicaset.apps/a3-cache-api-candidate-k4-676d79cb45   0         0         0       45m
+replicaset.apps/a3-cache-api-candidate-k5-68bc5b496d   0         0         0       45m
+replicaset.apps/a3-cache-api-cfd7b5bbb                 0         0         0       2d10h
+replicaset.apps/a3-part-f-rag-rollout-59bf58c866       0         0         0       4m17s
+replicaset.apps/a3-part-f-rag-rollout-699c5f9669       0         0         0       5m7s
+replicaset.apps/a3-part-f-rollout-565b979b96           0         0         0       7m44s
+replicaset.apps/a3-part-f-rollout-b44989d8f            0         0         0       8m14s
+replicaset.apps/a3-part-f-rollout-b8dff47b8            0         0         0       7m26s
+
+NAME                      READY   AGE
+statefulset.apps/chroma   1/1     2d20h
+
+NAME                    SCHEDULE    TIMEZONE   SUSPEND   ACTIVE   LAST SCHEDULE   AGE
+cronjob.batch/reindex   0 3 * * 0   <none>     True      0        <none>          2d20h
+
+NAME                                 STATUS      COMPLETIONS   DURATION   AGE
+job.batch/a3-cache-index-change-01   Complete    1/1           38s        2d10h
+job.batch/a3-eval                    Suspended   0/1                      98m
+job.batch/a3-eval-smoke-01           Complete    1/1           15s        97m
+job.batch/a3-hosted-reference-k5     Failed      0/1           37m        37m
+job.batch/a3-retrieval-k5-01         Complete    1/1           3m42s      91m
+job.batch/candidate-index-01         Complete    1/1           43s        114m
+job.batch/indexer                    Failed      0/1           2d20h      2d20h
+
+NAME                                           STATUS   VOLUME                                     CAPACITY   ACCESS MODES   STORAGECLASS   VOLUMEATTRIBUTESCLASS   AGE
+persistentvolumeclaim/a3-eval-results          Bound    pvc-4f63bca0-adb2-48c2-a173-a0347aa3f38a   128Mi      RWO            standard       <unset>                 98m
+persistentvolumeclaim/a3-traces                Bound    pvc-2dd27490-8178-49b5-a361-950890da3323   128Mi      RWO            standard       <unset>                 2d7h
+persistentvolumeclaim/a3-traces-candidate      Bound    pvc-6cd58251-61d2-4b8c-b403-122236d4284f   128Mi      RWO            standard       <unset>                 98m
+persistentvolumeclaim/a3-traces-candidate-k4   Bound    pvc-d4bb8be1-2258-4c9a-a201-a14cf4b1c1d0   128Mi      RWO            standard       <unset>                 45m
+persistentvolumeclaim/a3-traces-candidate-k5   Bound    pvc-0ba75e54-e38a-44cc-98b3-373e50229dfd   128Mi      RWO            standard       <unset>                 45m
+persistentvolumeclaim/data-chroma-0            Bound    pvc-25e1741f-5038-492e-b4c1-c23b90f9f786   2Gi        RWO            standard       <unset>                 2d20h
+persistentvolumeclaim/ragops-candidate-data    Bound    pvc-83077f04-56fc-4a81-a56c-10914f765118   1Gi        RWO            standard       <unset>                 115m
+persistentvolumeclaim/ragops-data              Bound    pvc-9335c82e-c1f5-45af-848a-7aa5cfe48293   1Gi        RWO            standard       <unset>                 2d20h
+
+NAME                         DATA   AGE
+configmap/a3-release-gate    1      98m
+configmap/kube-root-ca.crt   1      2d20h
+configmap/rahbar-config      30     2d20h

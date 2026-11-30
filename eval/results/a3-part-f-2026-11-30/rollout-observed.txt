@@ -1,0 +1,40 @@
+
+[server dry run]
+deployment.apps/a3-part-f-rollout
+service/a3-part-f-rollout
+command_exit=0
+
+[create isolated deployment and service]
+deployment.apps/a3-part-f-rollout created
+service/a3-part-f-rollout created
+command_exit=0
+
+[initial rollout]
+Waiting for deployment "a3-part-f-rollout" rollout to finish: 0 out of 1 new replicas have been updated...
+Waiting for deployment "a3-part-f-rollout" rollout to finish: 0 of 1 updated replicas are available...
+deployment "a3-part-f-rollout" successfully rolled out
+command_exit=0
+
+[healthy configuration change]
+deployment.apps/a3-part-f-rollout env updated
+command_exit=0
+
+[healthy configuration rollout]
+Waiting for deployment "a3-part-f-rollout" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "a3-part-f-rollout" rollout to finish: 1 old replicas are pending termination...
+deployment "a3-part-f-rollout" successfully rolled out
+command_exit=0
+
+[inject faulty readiness path]
+deployment.apps/a3-part-f-rollout patched
+command_exit=0
+
+[faulty rollout status (expected nonzero)]
+
+[undo to known healthy revision]
+deployment.apps/a3-part-f-rollout rolled back
+command_exit=0
+deployment "a3-part-f-rollout" successfully rolled out
+READY   POD
+true    a3-part-f-rollout-565b979b96-2fnx7
+deployment.apps/a3-part-f-rollout scaled

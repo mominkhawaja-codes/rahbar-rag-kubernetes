@@ -1,0 +1,1 @@
+{"trace_id": "b261130t1624-b-r1-s10", "outcome": "error", "error": "RetrievalUnavailable: chroma query failed: timed out", "generation_status": "not reached", "attempts": 0}

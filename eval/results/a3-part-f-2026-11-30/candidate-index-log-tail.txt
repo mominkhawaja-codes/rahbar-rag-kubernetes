@@ -1,0 +1,1 @@
+{"event": "candidate snapshot indexed", "chunks": 642, "documents": 14, "collection": "rahbar-a3-candidate", "embed_model": "nomic-embed-text", "source_sha256": "1c8572ddd2a212c5a8c7a7c4e90dcb2f60aa8e3ccb7bbf616b82c15b08c368de", "new_embeddings": 0}

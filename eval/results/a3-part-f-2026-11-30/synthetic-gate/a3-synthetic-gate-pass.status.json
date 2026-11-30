@@ -1,0 +1,17 @@
+{
+    "evidence_label":  "SYNTHETIC / OFFLINE DEMONSTRATION",
+    "job":  "a3-synthetic-gate-pass",
+    "pod":  "a3-synthetic-gate-pass-6lnbg",
+    "job_condition":  "Complete",
+    "container_exit_code":  0,
+    "restarts":  0,
+    "decision":  "PASS",
+    "gate_exit_code":  0,
+    "checks":  11,
+    "failed_rules":  [
+
+                     ],
+    "config_sha256":  "805c22c743ec07a076e2b898620cc5bb02d34abc85fcb9e387ee3f20ccce8aa5",
+    "baseline_sha256":  "07e878236d2be6565e3b38a4ef5d4b1ec59d242955719e82c84d15830a34e378",
+    "candidate_sha256":  "d7253335521afd72abb8cd6693d884b35a36b4ffc05971f4999f47441e6d3cc8"
+}
