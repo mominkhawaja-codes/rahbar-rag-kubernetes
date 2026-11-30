@@ -3,6 +3,7 @@ added, modified, deleted, rejected, superseded and restored documents. No server
 
 from __future__ import annotations
 
+import copy
 import dataclasses
 import hashlib
 import json
@@ -11,7 +12,7 @@ from typing import Any
 
 import pytest
 
-from pipeline.config import IndexerSettings, get_settings
+from pipeline.config import CANDIDATE_COLLECTION, IndexerSettings, get_settings
 from pipeline.incremental import (
     ACTIVE,
     ARCHIVED,
@@ -21,6 +22,8 @@ from pipeline.incremental import (
     restore_from_archive,
     set_document_status,
 )
+from pipeline.store import get_client
+from pipeline.write_guard import CollectionWriteError
 
 
 # ---------------------------------------------------------------- fake chroma
@@ -72,6 +75,8 @@ class FakeClient:
         return self.collections[name]
 
     def create_collection(self, name: str, metadata: dict[str, Any]) -> FakeCollection:
+        if name in self.collections:
+            raise ValueError(f"collection {name} already exists")
         self.collections[name] = FakeCollection(self, name, metadata)
         return self.collections[name]
 
@@ -142,6 +147,105 @@ def three_documents(lake: Path) -> None:
 
 
 # ---------------------------------------------------------------- tests
+@pytest.mark.parametrize("collection", [None, "", "rahbar-a3", "rahbar-a3-candidate__staging"])
+def test_candidate_only_requires_explicit_candidate_collection(monkeypatch, collection) -> None:
+    monkeypatch.setenv("INDEXER_WRITE_MODE", "candidate-only")
+    if collection is None:
+        monkeypatch.delenv("CHROMA_COLLECTION", raising=False)
+    else:
+        monkeypatch.setenv("CHROMA_COLLECTION", collection)
+    with pytest.raises(ValueError, match=f"requires CHROMA_COLLECTION={CANDIDATE_COLLECTION}"):
+        get_settings()
+
+
+def test_standard_mode_keeps_the_stable_client(monkeypatch) -> None:
+    monkeypatch.delenv("INDEXER_WRITE_MODE", raising=False)
+    monkeypatch.setenv("CHROMA_COLLECTION", "rahbar-a3")
+    settings = get_settings()
+    backend = FakeClient()
+    assert get_client(settings, backend) is backend
+    backend.create_collection(settings.collection, {})
+    backend.delete_collection(settings.collection)
+    assert not backend.collections
+
+
+def test_candidate_only_rejects_other_collection_operations(env) -> None:
+    _, settings, backend, _ = env
+    stable = backend.create_collection("rahbar-a3", {"index_id": "stable"})
+    settings = dataclasses.replace(settings, collection=CANDIDATE_COLLECTION,
+                                   write_mode="candidate-only")
+    guard = get_client(settings, backend)
+    for name in ("rahbar-a3", f"{CANDIDATE_COLLECTION}__staging", "other"):
+        with pytest.raises(CollectionWriteError, match="rejected collection"):
+            guard.get_collection(name)
+        with pytest.raises(CollectionWriteError, match="rejected collection"):
+            guard.create_collection(name, metadata={})
+        with pytest.raises(CollectionWriteError, match="rejected collection"):
+            guard.delete_collection(name)
+    candidate = guard.create_collection(CANDIDATE_COLLECTION, metadata={})
+    with pytest.raises(CollectionWriteError, match="rejected collection"):
+        candidate.modify(name="rahbar-a3", metadata={"index_id": "candidate"})
+    assert backend.collections["rahbar-a3"] is stable
+    assert stable.metadata == {"index_id": "stable"}
+    guard.delete_collection(CANDIDATE_COLLECTION)
+    assert set(backend.collections) == {"rahbar-a3"}
+
+
+def test_candidate_only_checks_a_collection_returned_under_the_wrong_name(env) -> None:
+    _, settings, backend, _ = env
+    stable = backend.create_collection("rahbar-a3", {})
+    backend.collections[CANDIDATE_COLLECTION] = stable
+    settings = dataclasses.replace(settings, collection=CANDIDATE_COLLECTION,
+                                   write_mode="candidate-only")
+    with pytest.raises(CollectionWriteError, match="rahbar-a3"):
+        get_client(settings, backend).get_collection(CANDIDATE_COLLECTION)
+
+
+@pytest.mark.parametrize("method", ["add", "upsert", "update", "delete", "modify"])
+def test_candidate_only_checks_the_target_on_each_mutation(env, method) -> None:
+    _, settings, backend, _ = env
+    settings = dataclasses.replace(settings, collection=CANDIDATE_COLLECTION,
+                                   write_mode="candidate-only")
+    candidate = backend.create_collection(CANDIDATE_COLLECTION, {})
+    collection = get_client(settings, backend).get_collection(CANDIDATE_COLLECTION)
+    candidate.name = "rahbar-a3"
+    with pytest.raises(CollectionWriteError, match="rahbar-a3"):
+        getattr(collection, method)()
+
+
+def test_candidate_only_build_update_delete_archive_and_restore(env) -> None:
+    lake, settings, backend, embedder = env
+    stable_settings = dataclasses.replace(settings, collection="rahbar-a3")
+    write_doc(lake, "guide.md", "tuition", sections=2)
+    ingest(stable_settings, client=backend, embed_fn=embedder)
+    stable = backend.get_collection(stable_settings.collection)
+    stable_rows = copy.deepcopy(stable.rows)
+    stable_metadata = stable.metadata.copy()
+    settings = dataclasses.replace(settings, collection=CANDIDATE_COLLECTION,
+                                   write_mode="candidate-only")
+    result = ingest(settings, client=backend, embed_fn=embedder)
+    assert result["mode"] == "full"
+    assert set(backend.collections) == {stable_settings.collection, CANDIDATE_COLLECTION}
+    candidate = backend.get_collection(CANDIDATE_COLLECTION)
+    assert candidate.count() > 0
+    with pytest.raises(ValueError, match="already exists"):
+        ingest(settings, client=backend, embed_fn=embedder, force_full=True)
+    assert backend.get_collection(CANDIDATE_COLLECTION) is candidate
+
+    set_document_status(settings, "guide.md", ARCHIVED, backend)
+    assert all(row["meta"]["superseded"] for row in candidate.rows.values())
+    restore_from_archive(settings, "guide.md", client=backend, embed_fn=embedder)
+    assert all(not row["meta"]["superseded"] for row in candidate.rows.values())
+    write_doc(lake, "guide.md", "tuition", sections=3)
+    assert ingest(settings, client=backend, embed_fn=embedder)["documents"]["changed"] == ["guide.md"]
+    (lake / "guide.md").unlink()
+    write_doc(lake, "replacement.md", "registration")
+    result = ingest(settings, client=backend, embed_fn=embedder)
+    assert result["documents"]["deleted"] == ["guide.md"]
+    assert {row["meta"]["source"] for row in candidate.rows.values()} == {"replacement.md"}
+    assert stable.rows == stable_rows and stable.metadata == stable_metadata
+
+
 def test_unchanged_rerun_embeds_zero_chunks_and_zero_verification_texts(env) -> None:
     lake = env[0]
     three_documents(lake)

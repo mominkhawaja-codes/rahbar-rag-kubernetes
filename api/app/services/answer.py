@@ -70,6 +70,7 @@ def generation_parameters(provider: LLMProvider, settings: Settings) -> dict[str
     if provider.name == "hosted":
         return {"model": settings.llm_model, "temperature": settings.temperature,
                 "response_format": settings.hosted_json_mode,
+                "single_attempt": settings.hosted_single_attempt,
                 "endpoint": settings.hosted_base_url, "timeout_s": settings.llm_timeout,
                 "seed": settings.llm_seed if settings.llm_seed is not None else "not set"}
     return {"note": f"provider {provider.name!r} calls no model"}

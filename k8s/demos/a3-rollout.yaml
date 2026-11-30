@@ -1,0 +1,76 @@
+# Disposable rollout demonstration. Chroma and Ollama are used only for retrieval.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: a3-part-f-rag-rollout
+  namespace: rahbar-a3
+spec:
+  replicas: 1
+  progressDeadlineSeconds: 70
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  selector:
+    matchLabels: {app: api, validation: part-f-rollout-demo}
+  template:
+    metadata:
+      labels: {app: api, validation: part-f-rollout-demo}
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: rahbar-api:a3-hosted-eval
+          imagePullPolicy: Never
+          ports: [{name: http, containerPort: 8000}]
+          env:
+            - {name: RETRIEVER, value: chroma}
+            - {name: CHROMA_COLLECTION, value: rahbar-a3-candidate}
+            - {name: EMBED_MODEL, value: nomic-embed-text}
+            - {name: LLM_PROVIDER, value: stub}
+            - {name: CACHE_BACKEND, value: none}
+            - name: OLLAMA_URL
+              valueFrom:
+                configMapKeyRef: {name: rahbar-config, key: OLLAMA_URL}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 3
+            timeoutSeconds: 5
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 384Mi}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: [ALL]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: a3-part-f-rag-rollout
+  namespace: rahbar-a3
+spec:
+  selector: {app: api, validation: part-f-rollout-demo}
+  ports: [{name: http, port: 80, targetPort: http}]
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: a3-part-f-rag-rollout-egress
+  namespace: rahbar-a3
+spec:
+  podSelector:
+    matchLabels: {app: api, validation: part-f-rollout-demo}
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector: {matchLabels: {app: chroma}}
+      ports: [{protocol: TCP, port: 8000}]
+    - to:
+        - ipBlock: {cidr: 0.0.0.0/0}
+      ports: [{protocol: TCP, port: 11434}]

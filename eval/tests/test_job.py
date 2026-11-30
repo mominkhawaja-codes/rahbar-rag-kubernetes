@@ -9,6 +9,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from httpx import Request, Response
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -103,6 +104,36 @@ def test_component_only_needs_no_api_and_bad_labels_or_golden_are_refused(env, m
     assert job.main(["run", "--label", "gate", "--top-k", "4"]) == 2
     monkeypatch.setenv("EVAL_GOLDEN", str(env / "nope.jsonl"))
     assert job.main(["run", "--label", "d", "--top-k", "4", "--levels", "component"]) == 2
+
+
+def test_hosted_comparison_admits_only_two_frozen_runs_with_matching_api_settings(env, monkeypatch) -> None:
+    monkeypatch.setenv("EVAL_HOSTED_INDEX_ID", "idx")
+    monkeypatch.setenv("EMBED_MODEL", "nomic-embed-text")
+    observed = {"single_attempt": True, "top_k": 5, "seed": 42, "temperature": 0,
+                "cache": "none", "collection": "rahbar-a3-candidate", "index_id": "idx",
+                "embed_model": "nomic-embed-text"}
+
+    def fake_ready(url, *, timeout):
+        return Response(200, json={"evaluation": observed}, request=Request("GET", url))
+
+    monkeypatch.setattr(job.httpx, "get", fake_ready)
+    reference = ["run", "--label", "hosted-idx-k5", "--top-k", "5"]
+    candidate = ["run", "--label", "hosted-idx-k4", "--top-k", "4"]
+    seen = fake_suite(monkeypatch)
+    assert job.main(candidate) == 2
+    assert job.main([*reference, "--label", "another-label"]) == 2
+    monkeypatch.setenv("EVAL_MIN_REQUEST_INTERVAL", "30")
+    assert job.main(reference) == 2
+    monkeypatch.setenv("EVAL_MIN_REQUEST_INTERVAL", "31")
+    assert "argv" not in seen
+    assert job.main(reference) == 0
+    assert job.main(reference) == 2
+    seen = fake_suite(monkeypatch)
+    assert job.main(candidate) == 2
+    assert "argv" not in seen
+    observed.update(top_k=4)
+    assert job.main(candidate) == 0
+    assert job.main(candidate) == 2
 
 
 # ------------------------------------------------------------------ gate

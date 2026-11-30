@@ -92,4 +92,5 @@ class HostedProvider:
 
     def generate(self, question: str, passages: list[Passage]) -> Answer:
         return generate_with_retry(self._call, question, passages,
-                                   include_schema=self.settings.hosted_json_mode != "json_schema")
+                                   include_schema=self.settings.hosted_json_mode != "json_schema",
+                                   retry_invalid=not self.settings.hosted_single_attempt)

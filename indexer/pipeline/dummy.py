@@ -42,8 +42,11 @@ def fake_vector(text: str, dim: int = DUMMY_DIM) -> list[float]:
     return [v / norm for v in values]
 
 
-def write_dummy_index(settings: IndexerSettings, client: Any) -> int:
+def write_dummy_index(settings: IndexerSettings, client: Any = None) -> int:
     """Rebuild the collection with the three dummy chunks. Safe to run twice."""
+    from .store import get_client
+
+    client = get_client(settings, client)
     try:
         client.delete_collection(settings.collection)
     except Exception:  # the collection did not exist yet

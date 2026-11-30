@@ -103,7 +103,7 @@ def _traced(call: Callable[[list[dict[str, str]]], str]) -> Callable[[list[dict[
 
 
 class GenerationFailed(RuntimeError):
-    """The model could not produce a valid Answer, even after the retry."""
+    """The model could not produce a valid Answer."""
 
 
 def parse_answer(raw: str) -> Answer:
@@ -116,16 +116,17 @@ def parse_answer(raw: str) -> Answer:
 
 
 def generate_with_retry(call: Callable[[list[dict[str, str]]], str], question: str,
-                        passages: list[Passage], *, include_schema: bool = True) -> Answer:
-    """Call the model; on invalid output, retry once with the validation error shown to
-    it. A second failure raises GenerationFailed, which the service turns into the safe
-    fallback answer. Timeouts and HTTP errors propagate to the same fallback."""
+                        passages: list[Passage], *, include_schema: bool = True,
+                        retry_invalid: bool = True) -> Answer:
+    """Validate the reply and optionally retry once before raising for the safe fallback."""
     messages = build_messages(question, passages, include_schema=include_schema)
     call = _traced(call)
     raw = call(messages)
     try:
         return parse_answer(raw)
     except (ValidationError, ValueError) as first:
+        if not retry_invalid:
+            raise GenerationFailed(f"invalid output on the only attempt: {str(first)[:300]}") from first
         log.warning("invalid model output; retrying once",
                     extra={"error": str(first)[:300], "attempt": 1})
         retry = messages + [

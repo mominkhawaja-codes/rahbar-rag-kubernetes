@@ -11,7 +11,7 @@ import httpx
 import pytest
 from conftest import FixedRetriever, passage
 
-from app.config import Settings
+from app.config import Settings, get_settings
 from app.providers.llm import get_provider
 from app.providers.llm.hosted import HostedProvider, HostedProviderError
 from app.providers.llm.ollama import OllamaProvider
@@ -148,6 +148,48 @@ def test_hosted_rate_limit_falls_back_without_retry_or_cache(
         assert response.citations == []
         assert not response.cached
     assert len(calls) == 2
+
+
+@pytest.mark.parametrize(("status", "content", "reason"), [
+    (200, "not JSON", "GenerationFailed"),
+    (200, '{"answer": "missing fields"}', "GenerationFailed"),
+    (429, "", "HostedRateLimited"),
+])
+def test_hosted_single_attempt_preserves_fallback_and_trace(
+    monkeypatch: pytest.MonkeyPatch, tmp_path, status: int, content: str, reason: str,
+) -> None:
+    from app.providers.llm import hosted
+
+    monkeypatch.setenv("HOSTED_SINGLE_ATTEMPT", "true")
+    calls = _capture(monkeypatch, hosted, {"choices": [{"message": {"content": content}}]}, status)
+    settings = replace(get_settings(), llm_provider="hosted", hosted_base_url="https://llm.example/v1",
+                       llm_api_key="test-key-not-real", trace_dir=str(tmp_path), trace_stdout=False)
+    retriever = FixedRetriever([passage(1, 0.9, text="Attendance is required.")])
+    response = answer_question("Is attendance required?", retriever, HostedProvider(settings), settings)
+
+    assert len(calls) == 1
+    assert response.outcome == "generation_failed"
+    assert not response.answered_from_context and not response.citations
+    trace = json.loads(next(tmp_path.glob("traces-*.jsonl")).read_text(encoding="utf-8"))
+    assert trace["generation"]["fallback_reason"] == reason
+    assert trace["generation"]["parameters"]["single_attempt"] is True
+    assert len(trace["prompt"]["attempts"]) == 1
+
+
+def test_hosted_defaults_to_retrying_invalid_output_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    from app.providers.llm import hosted
+
+    monkeypatch.delenv("HOSTED_SINGLE_ATTEMPT", raising=False)
+    replies = iter(["not JSON", VALID])
+
+    def fake_post(url: str, **kwargs: Any) -> httpx.Response:
+        return httpx.Response(200, json={"choices": [{"message": {"content": next(replies)}}]})
+
+    monkeypatch.setattr(hosted.httpx, "post", fake_post)
+    settings = replace(get_settings(), hosted_base_url="https://llm.example/v1",
+                       llm_api_key="test-key-not-real")
+    assert not settings.hosted_single_attempt
+    assert HostedProvider(settings).generate("Q?", [passage(1, 0.9)]).answer == "80 percent."
 
 
 def test_hosted_cache_is_scoped_to_endpoint_and_response_format() -> None:

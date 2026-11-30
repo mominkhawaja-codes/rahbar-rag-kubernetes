@@ -299,9 +299,8 @@ def main() -> int:
     try:
         if args.dummy:
             from .dummy import write_dummy_index
-            from .store import get_client
 
-            count = write_dummy_index(settings, get_client(settings))
+            count = write_dummy_index(settings)
         else:
             count = run_pipeline(settings, force_full=args.full_rebuild)
     except NotImplementedError as exc:

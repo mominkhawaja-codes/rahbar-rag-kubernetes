@@ -37,6 +37,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+import httpx
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import release_gate  # noqa: E402
@@ -45,6 +47,7 @@ import run_suite  # noqa: E402
 SETUP = 2
 LABEL = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$")
 DEFAULT_GOLDEN = Path(__file__).resolve().parent / "golden" / "golden-pre-e4.jsonl"
+FROZEN_B_SHA256 = "3714e5fd445f1810da5582c56f7ecbfcda7c4075734ff147687094be5871339b"
 CONFIG_NAME = "release-gate.yaml"
 
 
@@ -75,6 +78,39 @@ def suite_results(label_dir: Path) -> Path | None:
         return None
 
 
+def hosted_preflight(args: argparse.Namespace, root: Path, golden_sha: str, interval: str,
+                     index_id: str, api: str) -> str | None:
+    """Limit this comparison to one run per k on the frozen 38-question population."""
+    label_prefix = f"hosted-{index_id}-k"
+    if (args.index != "B" or args.seed != 42 or args.top_k not in (5, 4)
+            or args.label != f"{label_prefix}{args.top_k}" or golden_sha != FROZEN_B_SHA256):
+        return "hosted comparison requires the frozen Batch B dataset, seed 42, and its reserved k5/k4 labels"
+    try:
+        if not float(interval) >= 31:
+            return "hosted comparison requires a request interval of at least 31 seconds"
+        if args.top_k == 4:
+            reference = root / f"{label_prefix}5"
+            manifest = json.loads((reference / "run.json").read_text(encoding="utf-8"))
+            results = suite_results(reference)
+            if manifest["exit_code"] != 0 or results is None or not results.is_file():
+                return "hosted candidate requires completed reference evidence"
+    except (OSError, ValueError, KeyError):
+        return "invalid pacing or missing reference evidence"
+
+    expected = {
+        "single_attempt": True, "top_k": args.top_k, "temperature": 0, "seed": 42, "cache": "none",
+        "collection": os.environ.get("CHROMA_COLLECTION"), "index_id": index_id,
+        "embed_model": os.environ.get("EMBED_MODEL"),
+    }
+    try:
+        readiness = httpx.get(f"{api.rstrip('/')}/readyz", timeout=10).raise_for_status().json()
+    except (httpx.HTTPError, ValueError) as exc:
+        return f"evaluation API readiness check failed: {type(exc).__name__}"
+    if not isinstance(readiness, dict) or readiness.get("evaluation") != expected:
+        return "evaluation API settings differ from the Job (check top_k, single-attempt mode and index)"
+    return None
+
+
 def cmd_run(args: argparse.Namespace) -> int:
     if not LABEL.match(args.label) or args.label == "gate":
         return fail_setup("--label must be letters, digits, dot, dash or underscore (at most 63 characters); "
@@ -86,20 +122,31 @@ def cmd_run(args: argparse.Namespace) -> int:
         return fail_setup(f"{label_dir} already exists: a label is used once, so results are never overwritten")
     if not golden.exists():
         return fail_setup(f"golden file {golden} not found (set EVAL_GOLDEN)")
+    golden_sha = sha256_text(golden)
+    min_interval = os.environ.get("EVAL_MIN_REQUEST_INTERVAL") or "31"
     suite_args = ["--index", args.index, "--levels", ",".join(levels), "--seed", str(args.seed),
                   "--top-k", str(args.top_k), "--golden", str(golden), "--results-dir", str(label_dir),
-                  "--min-request-interval", os.environ.get("EVAL_MIN_REQUEST_INTERVAL") or "31"]
+                  "--min-request-interval", min_interval]
     if "e2e" in levels:
         trace_dir = os.environ.get("EVAL_TRACE_DIR")
-        if not os.environ.get("EVAL_API_URL") or not trace_dir:
+        api = os.environ.get("EVAL_API_URL")
+        if not api or not trace_dir:
             return fail_setup("the e2e level needs EVAL_API_URL and EVAL_TRACE_DIR (the API's trace volume, mounted "
                               "here): without traces there is no faithfulness, top_k or index check")
-        suite_args += ["--api", os.environ["EVAL_API_URL"], "--trace-dir", trace_dir]
+        hosted_index_id = os.environ.get("EVAL_HOSTED_INDEX_ID")
+        if hosted_index_id:
+            problem = hosted_preflight(args, root, golden_sha, min_interval, hosted_index_id, api)
+            if problem:
+                return fail_setup(problem)
+        suite_args += ["--api", api, "--trace-dir", trace_dir]
     if {"module", "component"} & set(levels):
         suite_args += ["--chroma-host", os.environ.get("CHROMA_HOST", "chroma"),
                        "--chroma-port", os.environ.get("CHROMA_PORT", "8000")]
     try:
-        label_dir.parent.mkdir(parents=True, exist_ok=True)
+        label_dir.mkdir(parents=True)
+    except FileExistsError:
+        return fail_setup(f"{label_dir} already exists: refusing to repeat the run")
+    try:
         code = run_suite.main(suite_args)
     except SystemExit as exc:                       # argparse rejecting a flag value
         code = SETUP if exc.code not in (0, None) else 0
@@ -107,11 +154,10 @@ def cmd_run(args: argparse.Namespace) -> int:
     manifest: dict[str, Any] = {
         "label": args.label, "exit_code": code, "finished": datetime.now(UTC).isoformat(),
         "suite_dir": suite_dir.name if suite_dir else None, "index": args.index, "levels": levels,
-        "seed": args.seed, "top_k": args.top_k, "min_request_interval": suite_args[suite_args.index("--min-request-interval") + 1],
+        "seed": args.seed, "top_k": args.top_k, "min_request_interval": min_interval,
         "api": os.environ.get("EVAL_API_URL"), "trace_dir": os.environ.get("EVAL_TRACE_DIR"),
         "chroma_collection": os.environ.get("CHROMA_COLLECTION"), "embed_model": os.environ.get("EMBED_MODEL"),
-        "golden": {"path": str(golden), "sha256": sha256_text(golden)}}
-    label_dir.mkdir(parents=True, exist_ok=True)
+        "golden": {"path": str(golden), "sha256": golden_sha}}
     (label_dir / "run.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(f"run manifest: {label_dir / 'run.json'} (exit code {code})")
     return code

@@ -49,4 +49,17 @@ def readyz(request: Request, response: Response) -> dict[str, object]:
         log.warning("not ready", extra={"failed": failed,
                                         "errors": {n: checks[n].get("error") for n in failed}})
         return {"status": "not ready", "failed": failed, "checks": checks}
-    return {"status": "ready", "checks": checks}
+    result: dict[str, object] = {"status": "ready", "checks": checks}
+    settings = request.app.state.settings
+    if settings.hosted_single_attempt and settings.llm_provider == "hosted":
+        result["evaluation"] = {
+            "single_attempt": True,
+            "top_k": settings.top_k,
+            "seed": settings.llm_seed,
+            "temperature": settings.temperature,
+            "cache": request.app.state.cache.name,
+            "collection": settings.collection,
+            "index_id": request.app.state.retriever.index_id(),
+            "embed_model": settings.embed_model,
+        }
+    return result

@@ -6,6 +6,8 @@ import os
 import tempfile
 from dataclasses import dataclass
 
+CANDIDATE_COLLECTION = "rahbar-a3-candidate"
+
 
 @dataclass(frozen=True)
 class IndexerSettings:
@@ -29,6 +31,13 @@ class IndexerSettings:
     # the quarantine they default to a writable temp location; Part F mounts a PVC here.
     state_dir: str = ""
     archive_dir: str = ""
+    write_mode: str = "standard"
+
+    def __post_init__(self) -> None:
+        if self.write_mode not in ("standard", "candidate-only"):
+            raise ValueError("INDEXER_WRITE_MODE must be standard or candidate-only")
+        if self.write_mode == "candidate-only" and self.collection != CANDIDATE_COLLECTION:
+            raise ValueError(f"candidate-only mode requires CHROMA_COLLECTION={CANDIDATE_COLLECTION}")
 
 
 def get_settings() -> IndexerSettings:
@@ -49,4 +58,5 @@ def get_settings() -> IndexerSettings:
         verify_enabled=os.environ.get("VERIFY_ENABLED", "true").lower() != "false",
         state_dir=os.environ.get("STATE_DIR", os.path.join(scratch, "state")),
         archive_dir=os.environ.get("ARCHIVE_DIR", os.path.join(scratch, "archive")),
+        write_mode=os.environ.get("INDEXER_WRITE_MODE", "standard"),
     )

@@ -5,6 +5,6 @@ nameSuffix: -candidate
 resources:
   - ../a3-api
 images:
-  - {name: rahbar-api, newTag: part-c-image-required}
+  - {name: rahbar-api, newTag: a3-eval}
 patches:
   - path: candidate.yaml

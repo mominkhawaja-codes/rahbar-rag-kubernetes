@@ -174,6 +174,7 @@ def ingest(settings: IndexerSettings, client: Any = None, embed_fn: EmbedFn | No
     from .chunk import chunk
     from .embed import embed, embedding_text
     from .store import get_client, store
+    from .write_guard import CollectionWriteError
 
     started = time.perf_counter()
     sources = runner.discover_sources(settings.corpus_dir, settings.quarantine_dir)
@@ -183,7 +184,7 @@ def ingest(settings: IndexerSettings, client: Any = None, embed_fn: EmbedFn | No
         if not src.path.exists():
             raise SystemExit(f"listed in _index.json but missing: {src.path}")
 
-    client = client or get_client(settings)
+    client = get_client(settings, client)
     base_embed: EmbedFn = embed_fn or (lambda texts: embed(texts, settings))
     spent = {"verification": 0, "chunks": 0}
 
@@ -203,6 +204,8 @@ def ingest(settings: IndexerSettings, client: Any = None, embed_fn: EmbedFn | No
             try:
                 collection = client.get_collection(settings.collection)
                 mode, reason = "incremental", "state and collection found"
+            except CollectionWriteError:
+                raise
             except Exception:  # noqa: BLE001 - the collection is gone: rebuild it
                 reason = "the collection named in the state does not exist"
     if mode == "full":
@@ -397,7 +400,7 @@ def set_document_status(settings: IndexerSettings, source: str, status: str,
     state = load_state(settings.state_dir)
     if state is None or source not in state.documents:
         raise SystemExit(f"{source!r} is not in the index state ({settings.state_dir})")
-    client = client or get_client(settings)
+    client = get_client(settings, client)
     collection = client.get_collection(settings.collection)
 
     target = state.documents[source]
