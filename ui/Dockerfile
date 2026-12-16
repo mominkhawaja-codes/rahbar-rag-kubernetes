@@ -8,7 +8,7 @@
 # Alpine 3.21, which is end-of-life; Trivy found 67 fixable HIGH/CRITICAL issues in it.
 # `apk upgrade` applies Alpine fixes published after this digest was built.
 
-FROM ghcr.io/nginx/nginx-unprivileged:1.30.8-alpine3.24-slim@sha256:04c98c78c1de60ddeada00d7d2207dcd146ecd07b61b9941c9a5799cfb258d28
+FROM ghcr.io/nginx/nginx-unprivileged:1.31.11-alpine3.24-slim@sha256:9a8911e851d2d43483d4972312b9b46da6f05afb5ac5d28e77ddcf0710d829dc
 USER root
 RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/nginx.conf
